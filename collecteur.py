@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Collecteur H2H Rugby à XV.
 
-Version 1.0.1 du 21/12/2026. Rédigé avec Claude.
+Version 1.0.2 du 21/12/2026. Rédigé avec Claude.
+1.0.2 : corrections officielles vérifiées (etat/corrections-scores.json) pour départager les sources.
 1.0.1 : score en désaccord entre les sources -> match « D » (incertain, exclu des statistiques) ;
         match passé sans score chez Highlightly -> score de rugby-data ; rapport des matchs non retrouvés.
 
@@ -38,7 +39,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSION = "1.0.1 du 21/12/2026"
+VERSION = "1.0.2 du 21/12/2026"
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DONNEES = os.path.join(RACINE, "donnees")
 ETAT = os.path.join(RACINE, "etat")
@@ -547,7 +548,19 @@ def rugby_data(etat_rd):
 
 
 # ---------------------------------------------------------------- fusion
-def fusionner(store, rd, alias_manuels, faits, stats):
+def lire_corrections():
+    """etat/corrections-scores.json : scores officiels vérifiés à la main, pour départager les sources."""
+    res = {}
+    for c in (lire_json(os.path.join(ETAT, "corrections-scores.json"), {}) or {}).get("corrections", []):
+        try:
+            cle = (c["competition"], c["date"], norm(c["domicile"]), norm(c["exterieur"]))
+            res[cle] = {"score": [int(c["score"][0]), int(c["score"][1])], "source": c.get("source", ""), "c": c}
+        except (KeyError, ValueError, TypeError, IndexError):
+            J.alerte(f"Correction illisible : {c}")
+    return res
+
+
+def fusionner(store, rd, alias_manuels, faits, stats, corrections):
     """Construit les matchs de l'appli.
     Clé d'équipe : « h<id> » (Highlightly) ou « r:<nom normalisé> » (rugby-data seul).
     Pour une compétition-saison couverte par Highlightly, la base est Highlightly ; rugby-data n'apporte
@@ -605,6 +618,7 @@ def fusionner(store, rd, alias_manuels, faits, stats):
             par_equipes[(code, v[0][:10], f"h{v[3]}", f"h{v[4]}")] = mid
     rattaches = {}                   # mid -> (essais_d, essais_e)
     douteux = {}                     # mid -> score rugby-data (désaccord : match exclu des statistiques)
+    corriges = {}                    # mid -> (correction, score écarté, essais)
     completes = {}                   # mid -> (sd, se, ed, ee) : match passé sans score chez Highlightly
     non_retrouves = Counter()
     exemples_non_retrouves = []
@@ -626,6 +640,19 @@ def fusionner(store, rd, alias_manuels, faits, stats):
         if mid:
             v = store["matchs"][code][mid]
             if v[7] == "T" and sd is not None and (v[5], v[6]) != (sd, se):
+                corr = corrections.get((code, jour[:10], norm(dom), norm(ext)))
+                if corr and corr["score"] in ([v[5], v[6]], [sd, se]):
+                    # score officiel vérifié : il départage les deux sources
+                    bon_rd = corr["score"] == [sd, se]
+                    corriges[mid] = (corr, [sd, se] if not bon_rd else [v[5], v[6]],
+                                     (ed, ee) if bon_rd else (None, None))
+                    corr["utilisee"] = True
+                    stats["scores_corriges_par_source_officielle"] += 1
+                    continue
+                if corr:
+                    corr["utilisee"] = True
+                    J.alerte(f"Correction ignorée ({corr['score'][0]}-{corr['score'][1]}) : ni Highlightly "
+                             f"({v[5]}-{v[6]}) ni rugby-data ({sd}-{se}) ne donnent ce score, {dom} - {ext} du {jour[:10]}")
                 ecarts.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} : Highlightly {v[5]}-{v[6]}, rugby-data {sd}-{se}")
                 stats["ecarts_de_score"] += 1
                 douteux[mid] = [sd, se]
@@ -653,7 +680,10 @@ def fusionner(store, rd, alias_manuels, faits, stats):
             ed, ee = rattaches.get(mid, (None, None))
             saison = libelle_saison(code, int(v[1])) if v[1] is not None else None
             sd, se, etat, src, autre = v[5], v[6], v[7], ("hr" if mid in rattaches else "h"), None
-            if mid in douteux:
+            if mid in corriges:
+                corr, ecarte, (ed, ee) = corriges[mid]
+                sd, se, etat, src, autre = corr["score"][0], corr["score"][1], "T", "o", ecarte
+            elif mid in douteux:
                 etat, autre = "D", douteux[mid]          # « D » : sources en désaccord, exclu des statistiques
             elif mid in completes:
                 sd, se, ed, ee = completes[mid]
@@ -698,7 +728,13 @@ def main():
 
     if etat_ok == "OK":
         ecrire_chiffre_si_change(os.path.join(ETAT, "hl-base.json"), store, sel, empreintes)
-        matchs, equipes, ecarts, inconnus = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats)
+        corrections = lire_corrections()
+        matchs, equipes, ecarts, inconnus = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats, corrections)
+        for corr in corrections.values():
+            if not corr.get("utilisee"):
+                c = corr["c"]
+                J.alerte(f"Correction sans désaccord correspondant (date ou noms différents ?) : "
+                         f"{c.get('domicile')} - {c.get('exterieur')} du {c.get('date')}")
         fichiers = {}
         for code, lignes in matchs.items():
             e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, f"matchs-{code}.json"),
@@ -708,6 +744,8 @@ def main():
                                              "etats": {"T": "terminé", "A": "à venir", "E": "en cours",
                                                        "R": "reporté ou annulé", "D": "score incertain (sources en désaccord)",
                                                        "X": "inconnu"},
+                                             "sources": {"h": "Highlightly", "r": "rugby-data", "hr": "les deux, concordantes",
+                                                         "o": "score officiel vérifié (corrections-scores.json)"},
                                              "matchs": lignes},
                                             sel, empreintes)
             fichiers[f"matchs-{code}.json"] = e
@@ -780,6 +818,9 @@ def main():
     lignes = [f"{PAR_CODE[c][1]} : {controle[(c, False)]} sur {controle[(c, False)] + controle[(c, True)]}"
               for c in sorted({c for c, _ in controle}) if controle[(c, False)]]
     r.append("- saison Highlightly différente de la convention de date : " + ("; ".join(lignes) if lignes else "aucune"))
+    n_corr = stats.get("scores_corriges_par_source_officielle", 0)
+    r += ["", f"## Scores départagés par une source officielle vérifiée ({n_corr})", "",
+          "Fichier `etat/corrections-scores.json`. Le score officiel n'est appliqué que s'il est celui de l'une des deux sources.", ""]
     r += ["", f"## Écarts de score entre les sources ({len(ecarts)})", "",
           "Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.", ""]
     r += [f"- {e}" for e in ecarts[:40]]
