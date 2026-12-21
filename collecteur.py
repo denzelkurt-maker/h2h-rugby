@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Collecteur H2H Rugby à XV.
 
-Version 1.0.0 du 21/12/2026. Rédigé avec Claude.
+Version 1.0.1 du 21/12/2026. Rédigé avec Claude.
+1.0.1 : score en désaccord entre les sources -> match « D » (incertain, exclu des statistiques) ;
+        match passé sans score chez Highlightly -> score de rugby-data ; rapport des matchs non retrouvés.
 
 Sources :
   - Highlightly Rugby API (offre gratuite, 100 requêtes par jour) : saison en cours, programme,
@@ -36,7 +38,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSION = "1.0.0 du 21/12/2026"
+VERSION = "1.0.1 du 21/12/2026"
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DONNEES = os.path.join(RACINE, "donnees")
 ETAT = os.path.join(RACINE, "etat")
@@ -602,6 +604,11 @@ def fusionner(store, rd, alias_manuels, faits, stats):
         for mid, v in ms.items():
             par_equipes[(code, v[0][:10], f"h{v[3]}", f"h{v[4]}")] = mid
     rattaches = {}                   # mid -> (essais_d, essais_e)
+    douteux = {}                     # mid -> score rugby-data (désaccord : match exclu des statistiques)
+    completes = {}                   # mid -> (sd, se, ed, ee) : match passé sans score chez Highlightly
+    non_retrouves = Counter()
+    exemples_non_retrouves = []
+    hier = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
     ecarts = []
     for code, jour, dom, ext, sd, se, ed, ee, prefixe in rd:
         kd, ke = cle_rd(dom), cle_rd(ext)
@@ -621,28 +628,45 @@ def fusionner(store, rd, alias_manuels, faits, stats):
             if v[7] == "T" and sd is not None and (v[5], v[6]) != (sd, se):
                 ecarts.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} : Highlightly {v[5]}-{v[6]}, rugby-data {sd}-{se}")
                 stats["ecarts_de_score"] += 1
+                douteux[mid] = [sd, se]
                 continue
-            if ed is not None and v[7] == "T":
+            if v[7] != "T" and sd is not None and v[0][:10] <= hier:
+                completes[mid] = (sd, se, ed, ee)        # Highlightly sans score, rugby-data en a un
+                stats["score_complete_par_rugby_data"] += 1
+            elif ed is not None and v[7] == "T":
                 rattaches[mid] = (ed, ee)
             stats["rd_rattache_a_hl"] += 1
         elif (code, an) in couvert:
             stats["rd_non_retrouve_chez_hl"] += 1   # saison lue chez Highlightly : pas de doublon possible
+            non_retrouves[(code, libelle_saison(code, an))] += 1
+            if len(exemples_non_retrouves) < 25:
+                exemples_non_retrouves.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} "
+                                              f"({sd if sd is not None else '?'}-{se if se is not None else '?'})"
+                                              f"{'' if not (kd.startswith('r:') or ke.startswith('r:')) else ' [équipe non rattachée]'}")
         else:
             ident = "r" + hashlib.sha1(f"{code}|{jour[:10]}|{dom}|{ext}".encode("utf-8")).hexdigest()[:10]
             matchs[code].append([ident, jour, libelle_saison(code, an), None, kd, ke,
-                                 sd, se, "T" if sd is not None else "X", ed, ee, "r"])
+                                 sd, se, "T" if sd is not None else "X", ed, ee, "r", None])
             stats["rd_seul"] += 1
     for code, ms in store["matchs"].items():
         for mid, v in ms.items():
             ed, ee = rattaches.get(mid, (None, None))
             saison = libelle_saison(code, int(v[1])) if v[1] is not None else None
-            matchs[code].append([f"h{mid}", v[0], saison, v[2], f"h{v[3]}", f"h{v[4]}", v[5], v[6], v[7], ed, ee,
-                                 "hr" if mid in rattaches else "h"])
+            sd, se, etat, src, autre = v[5], v[6], v[7], ("hr" if mid in rattaches else "h"), None
+            if mid in douteux:
+                etat, autre = "D", douteux[mid]          # « D » : sources en désaccord, exclu des statistiques
+            elif mid in completes:
+                sd, se, ed, ee = completes[mid]
+                etat, src = "T", "r"
+            matchs[code].append([f"h{mid}", v[0], saison, v[2], f"h{v[3]}", f"h{v[4]}", sd, se, etat, ed, ee,
+                                 src, autre])
     for code in matchs:
         matchs[code].sort(key=lambda r: r[1])
     equipes = {f"h{i}": n for i, n in store["equipes"].items()}
     equipes.update(noms_rd)
     stats["noms_appris"] = len(appris)
+    stats["matchs_score_incertain"] = len(douteux)
+    J.chiffres["non_retrouves"] = (non_retrouves, exemples_non_retrouves)
     return matchs, equipes, ecarts, inconnus
 
 
@@ -680,7 +704,11 @@ def main():
             e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, f"matchs-{code}.json"),
                                             {"v": 1, "champs": ["id", "date", "saison", "journee", "dom", "ext",
                                                                 "score_dom", "score_ext", "etat", "essais_dom",
-                                                                "essais_ext", "source"], "matchs": lignes},
+                                                                "essais_ext", "source", "score_autre_source"],
+                                             "etats": {"T": "terminé", "A": "à venir", "E": "en cours",
+                                                       "R": "reporté ou annulé", "D": "score incertain (sources en désaccord)",
+                                                       "X": "inconnu"},
+                                             "matchs": lignes},
                                             sel, empreintes)
             fichiers[f"matchs-{code}.json"] = e
         e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, "equipes.json"), {"v": 1, "equipes": equipes}, sel, empreintes)
@@ -752,7 +780,15 @@ def main():
     lignes = [f"{PAR_CODE[c][1]} : {controle[(c, False)]} sur {controle[(c, False)] + controle[(c, True)]}"
               for c in sorted({c for c, _ in controle}) if controle[(c, False)]]
     r.append("- saison Highlightly différente de la convention de date : " + ("; ".join(lignes) if lignes else "aucune"))
-    r += ["", f"## Écarts de score entre les sources ({len(ecarts)})", ""] + [f"- {e}" for e in ecarts[:40]]
+    r += ["", f"## Écarts de score entre les sources ({len(ecarts)})", "",
+          "Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.", ""]
+    r += [f"- {e}" for e in ecarts[:40]]
+    nr, ex = J.chiffres.get("non_retrouves", (Counter(), []))
+    r += ["", f"## Matchs rugby-data non retrouvés chez Highlightly ({sum(nr.values())})", "",
+          "Saisons entièrement lues chez Highlightly : ces matchs ne sont pas ajoutés (risque de doublon).", ""]
+    r += [f"- {PAR_CODE[c][1]} {s} : {n}" for (c, s), n in sorted(nr.items())]
+    if ex:
+        r += ["", "Exemples :", ""] + [f"- {e}" for e in ex]
     r += ["", "## Noms rugby-data non rattachés à une équipe Highlightly (les 40 plus fréquents)", "",
           "Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui correspond à une équipe actuelle "
           "s'ajoute dans `etat/alias-equipes.json`.", ""]
