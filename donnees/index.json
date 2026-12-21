@@ -1,0 +1,132 @@
+{
+ "version_collecteur": "1.0.0 du 21/12/2026",
+ "collecte": "2026-12-21T21:06Z",
+ "format_chiffrement": "h2h-tml-1",
+ "fichiers": {
+  "matchs-urc.json": "3cda5775978b10eb",
+  "matchs-tests.json": "f20f463ac659c112",
+  "matchs-chal.json": "0a5e12d642e9d01a",
+  "matchs-ccup.json": "04494fe3c5e42bf5",
+  "matchs-6n.json": "138a51b9ecf7891d",
+  "matchs-jpn.json": "5b3daee7b3a0cd5c",
+  "matchs-prem.json": "48ec773eef4004cf",
+  "matchs-trc.json": "504a1c97b9f9893c",
+  "matchs-cdm.json": "16ae723910f3a053",
+  "matchs-sr.json": "47ba40da5f8f7bf6",
+  "matchs-top14.json": "3c4ae6e56d3cf8ea",
+  "matchs-prod2.json": "046b28d4c8ef10d2",
+  "equipes.json": "081520db84db092f",
+  "classements.json": "b98f63825f1b9c7c"
+ },
+ "competitions": [
+  {
+   "code": "top14",
+   "nom": "Top 14",
+   "zone": "France",
+   "type_saison": "saison",
+   "matchs": 2827
+  },
+  {
+   "code": "prod2",
+   "nom": "Pro D2",
+   "zone": "France",
+   "type_saison": "saison",
+   "matchs": 1610
+  },
+  {
+   "code": "prem",
+   "nom": "Premiership",
+   "zone": "Angleterre",
+   "type_saison": "saison",
+   "matchs": 912
+  },
+  {
+   "code": "urc",
+   "nom": "URC (ex-Celtic League, Pro12, Pro14)",
+   "zone": "Celtes",
+   "type_saison": "saison",
+   "matchs": 3125
+  },
+  {
+   "code": "ccup",
+   "nom": "Champions Cup",
+   "zone": "Europe",
+   "type_saison": "saison",
+   "matchs": 476
+  },
+  {
+   "code": "chal",
+   "nom": "Challenge Cup",
+   "zone": "Europe",
+   "type_saison": "saison",
+   "matchs": 381
+  },
+  {
+   "code": "6n",
+   "nom": "Six Nations (ex-Home Nations, Five Nations)",
+   "zone": "Europe",
+   "type_saison": "annee",
+   "matchs": 1327
+  },
+  {
+   "code": "trc",
+   "nom": "Rugby Championship (ex-Tri-Nations)",
+   "zone": "Hémisphère Sud",
+   "type_saison": "annee",
+   "matchs": 200
+  },
+  {
+   "code": "nc",
+   "nom": "Nations Championship",
+   "zone": "Monde",
+   "type_saison": "annee",
+   "matchs": 0
+  },
+  {
+   "code": "sr",
+   "nom": "Super Rugby",
+   "zone": "Hémisphère Sud",
+   "type_saison": "annee",
+   "matchs": 2101
+  },
+  {
+   "code": "cdm",
+   "nom": "Coupe du monde",
+   "zone": "Monde",
+   "type_saison": "annee",
+   "matchs": 429
+  },
+  {
+   "code": "tests",
+   "nom": "Tests internationaux",
+   "zone": "Monde",
+   "type_saison": "annee",
+   "matchs": 1947
+  },
+  {
+   "code": "pnc",
+   "nom": "Pacific Nations Cup",
+   "zone": "Pacifique",
+   "type_saison": "annee",
+   "matchs": 0
+  },
+  {
+   "code": "jpn",
+   "nom": "Japan League One (ex-Top League)",
+   "zone": "Japon",
+   "type_saison": "saison",
+   "matchs": 18
+  },
+  {
+   "code": "sra",
+   "nom": "Super Rugby Américas (ex-Súper Liga Americana)",
+   "zone": "Amériques",
+   "type_saison": "annee",
+   "matchs": 0
+  }
+ ],
+ "sources": [
+  "Highlightly Rugby API (chiffré)",
+  "rugby-data (MIT)"
+ ]
+}

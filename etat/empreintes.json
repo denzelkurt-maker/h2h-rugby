@@ -1,0 +1,17 @@
+{
+ "etat/hl-base.json": "816ea13a02eb8d51",
+ "donnees/matchs-urc.json": "3cda5775978b10eb",
+ "donnees/matchs-tests.json": "f20f463ac659c112",
+ "donnees/matchs-chal.json": "0a5e12d642e9d01a",
+ "donnees/matchs-ccup.json": "04494fe3c5e42bf5",
+ "donnees/matchs-6n.json": "138a51b9ecf7891d",
+ "donnees/matchs-jpn.json": "5b3daee7b3a0cd5c",
+ "donnees/matchs-prem.json": "48ec773eef4004cf",
+ "donnees/matchs-trc.json": "504a1c97b9f9893c",
+ "donnees/matchs-cdm.json": "16ae723910f3a053",
+ "donnees/matchs-sr.json": "47ba40da5f8f7bf6",
+ "donnees/matchs-top14.json": "3c4ae6e56d3cf8ea",
+ "donnees/matchs-prod2.json": "046b28d4c8ef10d2",
+ "donnees/equipes.json": "081520db84db092f",
+ "donnees/classements.json": "b98f63825f1b9c7c"
+}
