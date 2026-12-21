@@ -1,9 +1,9 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 21/12/2026 21:11 UTC, durée 1 s
-- Version du collecteur : 1.0.1 du 21/12/2026
+- Date : 21/12/2026 23:55 UTC, durée 1 s
+- Version du collecteur : 1.0.2 du 21/12/2026
 - État : **OK**
-- Highlightly : 1 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- Highlightly : 1 requêtes, quota restant 14 sur 100, arrêt : réserve atteinte (quota restant 14)
 - rugby-data : inchangé (14796 matchs dans le périmètre)
 
 ## Matchs par compétition
@@ -28,28 +28,27 @@
 
 ## Contrôles
 
-- ecarts_de_score : 8
+- ecarts_de_score : 1
 - hl_dates_incompletes : 9
 - hl_matchs_par_date : 17
-- matchs_score_incertain : 8
+- matchs_score_incertain : 1
 - noms_appris : 35
 - rd_non_retrouve_chez_hl : 148
 - rd_rattache_a_hl : 2155
 - rd_seul : 12485
+- scores_corriges_par_source_officielle : 7
 - saison Highlightly différente de la convention de date : aucune
 
-## Écarts de score entre les sources (8)
+## Scores départagés par une source officielle vérifiée (7)
+
+Fichier `etat/corrections-scores.json`. Le score officiel n'est appliqué que s'il est celui de l'une des deux sources.
+
+
+## Écarts de score entre les sources (1)
 
 Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.
 
-- Pro D2 2026-01-23 Nevers - Mont-de-Marsan : Highlightly 29-26, rugby-data 29-29
-- Pro D2 2026-01-30 Aurillac - Valence-Romans : Highlightly 32-21, rugby-data 32-28
-- Pro D2 2026-01-30 Biarritz - Grenoble : Highlightly 22-15, rugby-data 25-15
-- Pro D2 2026-02-13 Beziers - Grenoble : Highlightly 23-17, rugby-data 26-17
-- Pro D2 2026-02-27 Nevers - Grenoble : Highlightly 26-20, rugby-data 26-27
-- Top 14 2021-09-12 Toulouse - Toulon : Highlightly 41-10, rugby-data 41-13
 - Top 14 2023-05-06 Lyon - Perpignan : Highlightly 41-31, rugby-data 39-31
-- Top 14 2025-03-30 Racing 92 - Bordeaux-Begles : Highlightly 1-31, rugby-data 36-31
 
 ## Matchs rugby-data non retrouvés chez Highlightly (148)
 
@@ -134,5 +133,5 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   0.8s  rugby-data inchangé (6aebab7) : copie locale
+   0.9s  rugby-data inchangé (6aebab7) : copie locale
 ```
