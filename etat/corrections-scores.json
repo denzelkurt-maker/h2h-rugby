@@ -1,12 +1,93 @@
 {
  "_mode_emploi": "Scores officiels vérifiés à la main sur le site de la ligue. competition = code du collecteur ; date, domicile et exterieur exactement comme dans la section « Écarts de score » du rapport ; score = [domicile, extérieur].",
  "corrections": [
-  {"competition": "prod2", "date": "2026-01-23", "domicile": "Nevers", "exterieur": "Mont-de-Marsan", "score": [29, 29], "source": "LNR prod2.lnr.fr, J18, vérifié le 21/12/2026"},
-  {"competition": "prod2", "date": "2026-01-30", "domicile": "Aurillac", "exterieur": "Valence-Romans", "score": [32, 28], "source": "LNR prod2.lnr.fr, J19, vérifié le 21/12/2026"},
-  {"competition": "prod2", "date": "2026-01-30", "domicile": "Biarritz", "exterieur": "Grenoble", "score": [25, 15], "source": "LNR prod2.lnr.fr, J19, vérifié le 21/12/2026"},
-  {"competition": "prod2", "date": "2026-02-13", "domicile": "Beziers", "exterieur": "Grenoble", "score": [26, 17], "source": "LNR prod2.lnr.fr, J20, vérifié le 21/12/2026"},
-  {"competition": "prod2", "date": "2026-02-27", "domicile": "Nevers", "exterieur": "Grenoble", "score": [26, 27], "source": "LNR prod2.lnr.fr, J22, vérifié le 21/12/2026"},
-  {"competition": "top14", "date": "2021-09-12", "domicile": "Toulouse", "exterieur": "Toulon", "score": [41, 10], "source": "LNR top14.lnr.fr, J2 2021-22, vérifié le 21/12/2026"},
-  {"competition": "top14", "date": "2025-03-30", "domicile": "Racing 92", "exterieur": "Bordeaux-Begles", "score": [36, 31], "source": "LNR top14.lnr.fr, J20 2024-25, vérifié le 21/12/2026"}
+  {
+   "competition": "prod2",
+   "date": "2026-01-23",
+   "domicile": "Nevers",
+   "exterieur": "Mont-de-Marsan",
+   "score": [
+    29,
+    29
+   ],
+   "source": "LNR prod2.lnr.fr, J18, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "prod2",
+   "date": "2026-01-30",
+   "domicile": "Aurillac",
+   "exterieur": "Valence-Romans",
+   "score": [
+    32,
+    28
+   ],
+   "source": "LNR prod2.lnr.fr, J19, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "prod2",
+   "date": "2026-01-30",
+   "domicile": "Biarritz",
+   "exterieur": "Grenoble",
+   "score": [
+    25,
+    15
+   ],
+   "source": "LNR prod2.lnr.fr, J19, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "prod2",
+   "date": "2026-02-13",
+   "domicile": "Beziers",
+   "exterieur": "Grenoble",
+   "score": [
+    26,
+    17
+   ],
+   "source": "LNR prod2.lnr.fr, J20, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "prod2",
+   "date": "2026-02-27",
+   "domicile": "Nevers",
+   "exterieur": "Grenoble",
+   "score": [
+    26,
+    27
+   ],
+   "source": "LNR prod2.lnr.fr, J22, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "top14",
+   "date": "2021-09-12",
+   "domicile": "Toulouse",
+   "exterieur": "Toulon",
+   "score": [
+    41,
+    10
+   ],
+   "source": "LNR top14.lnr.fr, J2 2021-22, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "top14",
+   "date": "2025-03-30",
+   "domicile": "Racing 92",
+   "exterieur": "Bordeaux-Begles",
+   "score": [
+    36,
+    31
+   ],
+   "source": "LNR top14.lnr.fr, J20 2024-25, vérifié le 21/12/2026"
+  },
+  {
+   "competition": "top14",
+   "date": "2023-05-06",
+   "domicile": "Lyon",
+   "exterieur": "Perpignan",
+   "score": [
+    41,
+    31
+   ],
+   "source": "LNR top14.lnr.fr, J24 2022-23, vérifié le 22/12/2026"
+  }
  ]
 }
