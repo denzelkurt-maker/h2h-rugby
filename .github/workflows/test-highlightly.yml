@@ -1,0 +1,30 @@
+name: Test Highlightly
+
+# Lancement a la main uniquement (Actions > Test Highlightly > Run workflow).
+# 14 requetes au plus sur le quota gratuit de 100 par jour.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test de l'API
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python test_highlightly.py
+      - name: Enregistrer le compte rendu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rapport/test-highlightly.md
+          git commit -m "Test Highlightly du $(date -u +%d/%m/%Y)" || echo "Rien a enregistrer"
+          git push
