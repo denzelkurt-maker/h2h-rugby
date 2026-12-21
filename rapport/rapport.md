@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 21/12/2026 21:06 UTC, durée 39 s
-- Version du collecteur : 1.0.0 du 21/12/2026
+- Date : 21/12/2026 21:11 UTC, durée 1 s
+- Version du collecteur : 1.0.1 du 21/12/2026
 - État : **OK**
-- Highlightly : 75 requêtes, quota restant 16 sur 100, arrêt : réserve atteinte (quota restant 16)
-- rugby-data : relu (14796 matchs dans le périmètre)
+- Highlightly : 1 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- rugby-data : inchangé (14796 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -29,9 +29,9 @@
 ## Contrôles
 
 - ecarts_de_score : 8
-- hl_classements_lus : 13
-- hl_matchs_par_date : 47
-- hl_saisons_rattrapees : 14
+- hl_dates_incompletes : 9
+- hl_matchs_par_date : 17
+- matchs_score_incertain : 8
 - noms_appris : 35
 - rd_non_retrouve_chez_hl : 148
 - rd_rattache_a_hl : 2155
@@ -39,6 +39,8 @@
 - saison Highlightly différente de la convention de date : aucune
 
 ## Écarts de score entre les sources (8)
+
+Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.
 
 - Pro D2 2026-01-23 Nevers - Mont-de-Marsan : Highlightly 29-26, rugby-data 29-29
 - Pro D2 2026-01-30 Aurillac - Valence-Romans : Highlightly 32-21, rugby-data 32-28
@@ -48,6 +50,41 @@
 - Top 14 2021-09-12 Toulouse - Toulon : Highlightly 41-10, rugby-data 41-13
 - Top 14 2023-05-06 Lyon - Perpignan : Highlightly 41-31, rugby-data 39-31
 - Top 14 2025-03-30 Racing 92 - Bordeaux-Begles : Highlightly 1-31, rugby-data 36-31
+
+## Matchs rugby-data non retrouvés chez Highlightly (148)
+
+Saisons entièrement lues chez Highlightly : ces matchs ne sont pas ajoutés (risque de doublon).
+
+- Pro D2 2026-27 : 64
+- Top 14 2026-27 : 84
+
+Exemples :
+
+- Pro D2 2027-01-22 Biarritz - Nevers (?-?)
+- Pro D2 2027-01-22 Colomiers - Aurillac (?-?)
+- Pro D2 2027-01-22 Narbonne - Dax (?-?)
+- Pro D2 2027-01-22 Nissa Rugby - Brive (?-?)
+- Pro D2 2027-01-22 Oyonnax - Beziers (?-?)
+- Pro D2 2027-01-22 Agen - Montauban (?-?)
+- Pro D2 2027-01-22 Provence - Grenoble (?-?)
+- Pro D2 2027-01-22 Soyaux Angouleme - Valence-Romans (?-?)
+- Pro D2 2027-01-29 Aurillac - Oyonnax (?-?)
+- Pro D2 2027-01-29 Beziers - Provence (?-?)
+- Pro D2 2027-01-29 Brive - Narbonne (?-?)
+- Pro D2 2027-01-29 Dax - Agen (?-?)
+- Pro D2 2027-01-29 Grenoble - Nissa Rugby (?-?)
+- Pro D2 2027-01-29 Montauban - Soyaux Angouleme (?-?)
+- Pro D2 2027-01-29 Nevers - Colomiers (?-?)
+- Pro D2 2027-01-29 Valence-Romans - Biarritz (?-?)
+- Pro D2 2027-02-12 Provence - Dax (?-?)
+- Pro D2 2027-02-12 Soyaux Angouleme - Nevers (?-?)
+- Pro D2 2027-02-12 Aurillac - Beziers (?-?)
+- Pro D2 2027-02-12 Colomiers - Valence-Romans (?-?)
+- Pro D2 2027-02-12 Grenoble - Brive (?-?)
+- Pro D2 2027-02-12 Narbonne - Biarritz (?-?)
+- Pro D2 2027-02-12 Nissa Rugby - Agen (?-?)
+- Pro D2 2027-02-12 Oyonnax - Montauban (?-?)
+- Pro D2 2027-02-19 Agen - Narbonne (?-?)
 
 ## Noms rugby-data non rattachés à une équipe Highlightly (les 40 plus fréquents)
 
@@ -97,36 +134,5 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   0.3s  Saisons Highlightly top14 (14400) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   0.6s  Saisons Highlightly prod2 (15251) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   1.0s  Saisons Highlightly prem (11847) : [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   1.3s  Saisons Highlightly urc (65460) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   1.7s  Saisons Highlightly ccup (46738) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   2.1s  Saisons Highlightly chal (45036) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   2.4s  Saisons Highlightly 6n (44185) : [2021, 2022, 2023, 2024, 2025, 2026]
-   2.8s  Saisons Highlightly trc (73119) : [2020, 2021, 2022, 2023, 2024, 2025]
-   3.3s  Saisons Highlightly nc (124179) : [2026]
-   3.7s  Saisons Highlightly sr (61205) : [2021, 2022, 2023, 2024, 2025, 2026]
-   4.0s  Saisons Highlightly cdm (59503) : [2023, 2027]
-   4.6s  Saisons Highlightly tests (72268) : [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-   5.1s  Saisons Highlightly tests (79927) : [2020]
-   5.4s  Saisons Highlightly pnc (77374) : [2022, 2023, 2024, 2025, 2026]
-   5.7s  Saisons Highlightly jpn (23761) : [2021, 2022, 2023, 2024, 2025, 2026]
-   6.3s  Saisons Highlightly sra (35675) : [2021, 2022, 2023, 2024, 2025, 2026]
-  11.4s  Rattrapage top14 2026 : 98 matchs
-  12.5s  Rattrapage top14 2025 : 188 matchs (saison close)
-  13.6s  Rattrapage top14 2024 : 188 matchs (saison close)
-  14.6s  Rattrapage top14 2023 : 188 matchs (saison close)
-  15.9s  Rattrapage top14 2022 : 187 matchs (saison close)
-  16.9s  Rattrapage top14 2021 : 188 matchs (saison close)
-  18.2s  Rattrapage top14 2020 : 188 matchs (saison close)
-  18.9s  Rattrapage prod2 2026 : 136 matchs
-  20.2s  Rattrapage prod2 2025 : 246 matchs (saison close)
-  21.7s  Rattrapage prod2 2024 : 246 matchs (saison close)
-  23.3s  Rattrapage prod2 2023 : 246 matchs (saison close)
-  25.1s  Rattrapage prod2 2022 : 246 matchs (saison close)
-  26.3s  Rattrapage prod2 2021 : 245 matchs (saison close)
-  27.9s  Rattrapage prod2 2020 : 245 matchs (saison close)
-  28.2s  rugby-data : clonage partiel du dossier json
-  38.5s  rugby-data relu : affiches_a_determiner=48, essais_certains=6961, fichiers_hors_perimetre=23, matchs=14796, matchs_incomplets=151
+   0.8s  rugby-data inchangé (6aebab7) : copie locale
 ```
