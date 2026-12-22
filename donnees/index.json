@@ -1,22 +1,22 @@
 {
  "version_collecteur": "1.0.2 du 21/12/2026",
- "collecte": "2026-12-21T23:55Z",
+ "collecte": "2026-12-22T12:58Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
-  "matchs-urc.json": "b031b12a5f1d49e1",
-  "matchs-tests.json": "2cf4e6592f549bda",
-  "matchs-chal.json": "5ece193529ba3688",
-  "matchs-ccup.json": "5a9a6522fa9f3ee6",
-  "matchs-6n.json": "b4d5f1d817116de7",
+  "matchs-urc.json": "b8ae8d456635b7b7",
+  "matchs-tests.json": "aada9c7c65cfb80c",
+  "matchs-chal.json": "cf3e31b59518424a",
+  "matchs-ccup.json": "a4f368a53e3c9dea",
+  "matchs-6n.json": "6a3b8e046a2c0814",
   "matchs-jpn.json": "a872794701b40a68",
-  "matchs-prem.json": "57541f6a772a4a48",
+  "matchs-prem.json": "3a85f107d8188f58",
   "matchs-trc.json": "40452b04179df77b",
-  "matchs-cdm.json": "22f7d2e8acf2b5be",
-  "matchs-sr.json": "ab0bf91354bb3998",
-  "matchs-top14.json": "e9953c4cdd7e9b05",
+  "matchs-cdm.json": "619838049bb6ac50",
+  "matchs-sr.json": "26210aed858e1366",
+  "matchs-top14.json": "72464a4a31124447",
   "matchs-prod2.json": "010cc1336a68cd15",
-  "equipes.json": "9d604df1168ed146",
-  "classements.json": "b98f63825f1b9c7c"
+  "equipes.json": "d73c3ea276079737",
+  "classements.json": "c5d1ad1c24b7a22c"
  },
  "competitions": [
   {
@@ -38,28 +38,28 @@
    "nom": "Premiership",
    "zone": "Angleterre",
    "type_saison": "saison",
-   "matchs": 912
+   "matchs": 846
   },
   {
    "code": "urc",
    "nom": "URC (ex-Celtic League, Pro12, Pro14)",
    "zone": "Celtes",
    "type_saison": "saison",
-   "matchs": 3125
+   "matchs": 3029
   },
   {
    "code": "ccup",
    "nom": "Champions Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 476
+   "matchs": 470
   },
   {
    "code": "chal",
    "nom": "Challenge Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 381
+   "matchs": 374
   },
   {
    "code": "6n",
