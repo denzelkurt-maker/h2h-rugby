@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Collecteur H2H Rugby à XV.
 
-Version 1.0.2 du 21/12/2026. Rédigé avec Claude.
+Version 1.1.0 du 22/12/2026. Rédigé avec Claude.
+1.1.0 : feuilles de match de la saison en cours (Highlightly /matches/{id}) en priorité sur le rattrapage ;
+        listes des joueurs par équipe et par saison (Highlightly, sinon rugby-data) ; matchs « attribués »
+        (état F) ; un match rugby-data absent de Highlightly est gardé, sauf doublon probable.
 1.0.2 : corrections officielles vérifiées (etat/corrections-scores.json) pour départager les sources.
 1.0.1 : score en désaccord entre les sources -> match « D » (incertain, exclu des statistiques) ;
         match passé sans score chez Highlightly -> score de rugby-data ; rapport des matchs non retrouvés.
@@ -39,7 +42,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSION = "1.0.2 du 21/12/2026"
+VERSION = "1.1.0 du 22/12/2026"
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DONNEES = os.path.join(RACINE, "donnees")
 ETAT = os.path.join(RACINE, "etat")
@@ -83,6 +86,8 @@ COMPETITIONS = [
 PAR_CODE = {c[0]: c for c in COMPETITIONS}
 PAR_HL = {hid: c[0] for c in COMPETITIONS for hid in c[3]}
 PAR_RD = {p: c[0] for c in COMPETITIONS for p in c[4]}
+# feuilles de match lues chez Highlightly (saison en cours), dans cet ordre de priorité
+FEUILLES_COMPETITIONS = ["top14", "prod2", "prem", "urc", "ccup", "chal", "6n", "nc", "trc", "sr"]
 INCONNUES = {"tbc", "tbd", "to be confirmed", "to be determined", "unknown", "a determiner"}
 
 README = """# H2H Rugby
@@ -99,8 +104,8 @@ Application personnelle et non commerciale de statistiques de rugby à XV mascul
 
 | Source | Usage | Licence |
 |---|---|---|
-| [Highlightly Rugby API](https://highlightly.net) | Résultats, programme et classements officiels depuis 2020. **Fichiers chiffrés** (`donnees/*.json` sauf `index.json`, `etat/hl-*.json`) : usage dans sa propre application, sans redistribution | Conditions Highlightly |
-| [rugby-data](https://github.com/transientlunatic/rugby-data) (Daniel Williams et contributeurs) | Historique des matchs depuis 1871, nombre d'essais | Licence MIT du projet |
+| [Highlightly Rugby API](https://highlightly.net) | Résultats, programme, classements officiels et feuilles de match depuis 2020. **Fichiers chiffrés** (`donnees/*.json` sauf `index.json`, `etat/hl-*.json`) : usage dans sa propre application, sans redistribution | Conditions Highlightly |
+| [rugby-data](https://github.com/transientlunatic/rugby-data) (Daniel Williams et contributeurs) | Historique des matchs depuis 1871, nombre d'essais, compositions des saisons passées | Licence MIT du projet |
 
 Aucun classement n'est calculé : seuls les classements publiés sont repris. Aucun lien avec les ligues, fédérations ou clubs cités, dont les noms sont utilisés à titre descriptif.
 """
@@ -242,6 +247,8 @@ def annee_saison(code, jour):
 
 def etat_hl(description):
     d = norm(description)
+    if "award" in d:
+        return "F"          # match attribué sur tapis vert
     if d in ("finished", "after extra time", "after penalties", "aet", "ft", "ended") or d.startswith("finished"):
         return "T"
     if "not started" in d or d in ("scheduled", "tbd", "time to be defined"):
@@ -351,9 +358,9 @@ def ranger_match_hl(store, m, stats):
     st = m.get("state") or {}
     etat = etat_hl(st.get("description"))
     sd, se = score_hl(st.get("score"))
-    if etat != "T":
+    if etat not in ("T", "F"):
         sd = se = None
-    elif sd is None:
+    elif etat == "T" and sd is None:
         etat = "X"
         stats["hl_termine_sans_score_lisible"] += 1
     if etat == "X":
@@ -405,6 +412,9 @@ def collecter_highlightly(hl, store, etat_bf, stats):
             continue
         lire_classement(hl, store, code, ids, saison, aujourdhui, stats)
 
+    # 3 bis. Feuilles de match de la saison en cours (priorité [toi, 22/12/2026]), du plus récent au plus ancien
+    lire_feuilles(hl, store, aujourdhui, stats)
+
     # 4. Rattrapage de l'historique, du plus récent au plus ancien
     faits = etat_bf.setdefault("faits", {})
     for code, _, _, ids, _, _ in COMPETITIONS:
@@ -431,6 +441,54 @@ def collecter_highlightly(hl, store, etat_bf, stats):
                 faits[cle] = {"le": aujourdhui.isoformat(), "matchs": n, "close": close}
                 stats["hl_saisons_rattrapees"] += 1
                 J.info(f"Rattrapage {code} {s} : {n} matchs{' (saison close)' if close else ''}")
+
+
+def joueurs_feuille(cote):
+    """[numéro, nom, poste, naissance, taille, pays, titulaire]"""
+    res = []
+    for liste, titulaire in (("initialLineup", 1), ("substitutions", 0)):
+        for p in (cote or {}).get(liste) or []:
+            if not isinstance(p, dict) or not p.get("name"):
+                continue
+            res.append([p.get("shirtNumber"), p.get("name"), p.get("position"), str(p.get("birth") or "")[:10] or None,
+                        p.get("height"), p.get("countryName"), titulaire])
+    return res
+
+
+def lire_feuilles(hl, store, aujourdhui, stats):
+    feuilles = store.setdefault("feuilles", {})
+    cands = []
+    for code in FEUILLES_COMPETITIONS:
+        ms = store["matchs"].get(code, {})
+        saisons = [v[1] for v in ms.values() if v[1] is not None]
+        if not saisons:
+            continue
+        en_cours = max(saisons)
+        for mid, v in ms.items():
+            if v[1] == en_cours and v[7] == "T" and mid not in feuilles:
+                cands.append((v[0], code, mid))
+    stats["feuilles_a_lire_avant"] = len(cands)
+    limite_vide = (aujourdhui - timedelta(days=3)).isoformat()
+    for jour, code, mid in sorted(cands, reverse=True):
+        if not hl.possible(1):
+            break
+        rep = hl.get(f"/matches/{mid}")
+        if rep is None:
+            if hl.arret:
+                break
+            continue
+        obj = rep[0] if isinstance(rep, list) and rep else (rep if isinstance(rep, dict) else {})
+        lu = obj.get("lineups") or {}
+        d, e = joueurs_feuille(lu.get("home")), joueurs_feuille(lu.get("away"))
+        if not d and not e:
+            stats["feuilles_vides"] += 1
+            if jour[:10] < limite_vide:          # au-delà de 3 jours, on ne redemande plus
+                feuilles[mid] = {"vide": True, "lu": aujourdhui.isoformat()}
+            continue
+        feuilles[mid] = {"d": d, "e": e, "arbitre": (obj.get("referee") or {}).get("name"),
+                         "stade": (obj.get("venue") or {}).get("name")}
+        stats["feuilles_lues"] += 1
+    stats["feuilles_a_lire_apres"] = sum(1 for _, _, m in cands if m not in feuilles)
 
 
 def lire_classement(hl, store, code, ids, saison, aujourdhui, stats, final=False):
@@ -466,8 +524,10 @@ def rd_tete():
 
 
 def rd_lire(dossier_json):
-    """Compacte rugby-data : [code, date, domicile, extérieur, score_d, score_e, essais_d, essais_e, prefixe]."""
+    """Compacte rugby-data : [code, date, domicile, extérieur, score_d, score_e, essais_d, essais_e, prefixe].
+    Joueurs : {"code|saison|équipe": {"feuilles": n, "j": {nom: [feuilles, titulaire, jaunes, rouges]}}}."""
     res, stats = [], Counter()
+    joueurs = {}
     for f in sorted(os.listdir(dossier_json)):
         if not f.endswith(".json"):
             continue
@@ -505,17 +565,44 @@ def rd_lire(dossier_json):
                 stats["essais_certains"] += 1
             res.append([code, jour, h["team"], a["team"], sd, se, ed, ee, prefixe])
             stats["matchs"] += 1
-    return res, stats
+            saison = libelle_saison(code, annee_saison(code, jour))
+            for cote in (h, a):
+                lu = cote.get("lineup")
+                if not isinstance(lu, dict) or not lu:
+                    continue
+                g = joueurs.setdefault(f"{code}|{saison}|{cote['team']}", {"feuilles": 0, "j": {}})
+                g["feuilles"] += 1
+                stats["feuilles_rugby_data"] += 1
+                for num, pj in lu.items():
+                    if not isinstance(pj, dict) or not pj.get("name"):
+                        continue
+                    x = g["j"].setdefault(pj["name"], [0, 0, 0, 0])
+                    x[0] += 1
+                    x[1] += 1 if str(num).isdigit() and int(num) <= 15 else 0
+                    x[2] += len(pj.get("yellows") or [])
+                    x[3] += len(pj.get("reds") or [])
+    return res, joueurs, stats
 
 
 def rugby_data(etat_rd):
     """Renvoie la liste compacte, relue seulement si le dépôt a changé."""
     chemin_cache = os.path.join(ETAT, "rd-compact.json.gz")
-    tete = rd_tete()
-    if tete and tete == etat_rd.get("tete") and os.path.exists(chemin_cache):
+    chemin_joueurs = os.path.join(ETAT, "rd-joueurs.json.gz")
+
+    def lire_caches():
         with gzip.open(chemin_cache, "rt", encoding="utf-8") as f:
-            J.info(f"rugby-data inchangé ({tete[:7]}) : copie locale")
-            return json.load(f), False
+            lignes = json.load(f)
+        jr = {}
+        if os.path.exists(chemin_joueurs):
+            with gzip.open(chemin_joueurs, "rt", encoding="utf-8") as f:
+                jr = json.load(f)
+        return lignes, jr
+
+    tete = rd_tete()
+    if tete and tete == etat_rd.get("tete") and os.path.exists(chemin_cache) and os.path.exists(chemin_joueurs):
+        J.info(f"rugby-data inchangé ({tete[:7]}) : copie locale")
+        lignes, jr = lire_caches()
+        return lignes, jr, False
     local = os.environ.get("RD_LOCAL")
     tmp = None
     try:
@@ -528,23 +615,25 @@ def rugby_data(etat_rd):
                            check=True, timeout=600)
             subprocess.run(["git", "-C", tmp, "sparse-checkout", "set", "json"], check=True, timeout=900)
             dossier = os.path.join(tmp, "json")
-        lignes, stats = rd_lire(dossier)
+        lignes, jr, stats = rd_lire(dossier)
     except Exception as e:
         J.alerte(f"rugby-data illisible ({type(e).__name__}) : copie précédente conservée")
         if os.path.exists(chemin_cache):
-            with gzip.open(chemin_cache, "rt", encoding="utf-8") as f:
-                return json.load(f), False
-        return [], False
+            lignes, jr = lire_caches()
+            return lignes, jr, False
+        return [], {}, False
     finally:
         if tmp:
             shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(ETAT, exist_ok=True)
     with gzip.open(chemin_cache, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump(lignes, f, ensure_ascii=False, separators=(",", ":"))
+    with gzip.open(chemin_joueurs, "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump(jr, f, ensure_ascii=False, separators=(",", ":"))
     etat_rd["tete"] = tete
     etat_rd["lu"] = datetime.now(timezone.utc).isoformat()[:16]
     J.info("rugby-data relu : " + ", ".join(f"{k}={v}" for k, v in sorted(stats.items())))
-    return lignes, True
+    return lignes, jr, True
 
 
 # ---------------------------------------------------------------- fusion
@@ -657,20 +746,28 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
                 stats["ecarts_de_score"] += 1
                 douteux[mid] = [sd, se]
                 continue
-            if v[7] != "T" and sd is not None and v[0][:10] <= hier:
+            if v[7] in ("A", "E", "X") and sd is not None and v[0][:10] <= hier:
                 completes[mid] = (sd, se, ed, ee)        # Highlightly sans score, rugby-data en a un
                 stats["score_complete_par_rugby_data"] += 1
             elif ed is not None and v[7] == "T":
                 rattaches[mid] = (ed, ee)
             stats["rd_rattache_a_hl"] += 1
-        elif (code, an) in couvert:
-            stats["rd_non_retrouve_chez_hl"] += 1   # saison lue chez Highlightly : pas de doublon possible
+        elif (code, an) in couvert and (sd is None or any(
+                idx.get((code, (date.fromisoformat(jour[:10]) + timedelta(days=d)).isoformat(), sd, se))
+                for d in (0, -1, 1))):
+            # saison lue chez Highlightly : match à venir (sans score), ou même jour et même score chez
+            # Highlightly sous d'autres noms (doublon probable) -> non ajouté
+            if sd is None:
+                stats["rd_a_venir_non_ajoute"] += 1
+                continue
+            stats["rd_doublon_probable_non_ajoute"] += 1
             non_retrouves[(code, libelle_saison(code, an))] += 1
             if len(exemples_non_retrouves) < 25:
-                exemples_non_retrouves.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} "
-                                              f"({sd if sd is not None else '?'}-{se if se is not None else '?'})"
+                exemples_non_retrouves.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} ({sd}-{se})"
                                               f"{'' if not (kd.startswith('r:') or ke.startswith('r:')) else ' [équipe non rattachée]'}")
         else:
+            if (code, an) in couvert:
+                stats["rd_trou_highlightly_comble"] += 1    # match joué absent de Highlightly
             ident = "r" + hashlib.sha1(f"{code}|{jour[:10]}|{dom}|{ext}".encode("utf-8")).hexdigest()[:10]
             matchs[code].append([ident, jour, libelle_saison(code, an), None, kd, ke,
                                  sd, se, "T" if sd is not None else "X", ed, ee, "r", None])
@@ -697,7 +794,64 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
     stats["noms_appris"] = len(appris)
     stats["matchs_score_incertain"] = len(douteux)
     J.chiffres["non_retrouves"] = (non_retrouves, exemples_non_retrouves)
-    return matchs, equipes, ecarts, inconnus
+    return matchs, equipes, ecarts, inconnus, cle_rd
+
+
+def assembler_joueurs(store, rd_joueurs, cle_rd, stats):
+    """Joueurs par équipe, compétition et saison : joueurs inscrits sur au moins une feuille de match.
+    Source retenue pour une équipe-saison : celle qui a le plus de feuilles (Highlightly à égalité)."""
+    hl = {}
+    for code, ms in store["matchs"].items():
+        for mid, v in ms.items():
+            f = (store.get("feuilles") or {}).get(mid)
+            if not f or f.get("vide") or v[1] is None:
+                continue
+            saison = libelle_saison(code, int(v[1]))
+            for cote, eq in (("d", v[3]), ("e", v[4])):
+                lst = f.get(cote) or []
+                if not lst:
+                    continue
+                g = hl.setdefault((code, saison, f"h{eq}"), {"feuilles": 0, "j": {}})
+                g["feuilles"] += 1
+                for num, nom, poste, naiss, taille, pays, tit in lst:
+                    x = g["j"].setdefault(nom, {"postes": Counter(), "naissance": naiss, "taille": taille,
+                                                "pays": pays, "feuilles": 0, "titulaire": 0})
+                    x["feuilles"] += 1
+                    x["titulaire"] += tit
+                    if poste:
+                        x["postes"][poste] += 1
+                    x["naissance"] = x["naissance"] or naiss
+                    x["taille"] = x["taille"] or taille
+                    x["pays"] = x["pays"] or pays
+    rdg = {}
+    for cle, g in (rd_joueurs or {}).items():
+        code, saison, nom_eq = cle.split("|", 2)
+        rdg[(code, saison, cle_rd(nom_eq))] = g
+    sortie = defaultdict(dict)    # code -> {équipe: {saison: {...}}}
+    for k in set(hl) | set(rdg):
+        code, saison, eq = k
+        h, r = hl.get(k), rdg.get(k)
+        lh = {norm(nom): [nom, x["postes"].most_common(1)[0][0] if x["postes"] else None, x["naissance"], x["taille"],
+                          x["pays"], x["feuilles"], x["titulaire"], None, None] for nom, x in (h or {"j": {}})["j"].items()}
+        lr = {norm(nom): [nom, None, None, None, None, x[0], x[1], x[2], x[3]] for nom, x in (r or {"j": {}})["j"].items()}
+        if h and (not r or h["feuilles"] >= r["feuilles"]):
+            base, autre, bloc = lh, lr, {"source": "h", "feuilles": h["feuilles"]}
+            stats["joueurs_equipes_saisons_highlightly"] += 1
+        else:
+            base, autre, bloc = lr, lh, {"source": "r", "feuilles": r["feuilles"]}
+            stats["joueurs_equipes_saisons_rugby_data"] += 1
+        # l'autre source complète les champs vides du même joueur (même nom) ; les comptes restent ceux de la base
+        for n, ligne in base.items():
+            o = autre.get(n)
+            if o:
+                for i in (1, 2, 3, 4, 7, 8):
+                    if ligne[i] is None and o[i] is not None:
+                        ligne[i] = o[i]
+                stats["joueurs_completes_par_l_autre_source"] += 1
+        bloc["joueurs"] = list(base.values())
+        bloc["joueurs"].sort(key=lambda l: (-l[5], l[0]))
+        sortie[code].setdefault(eq, {})[saison] = bloc
+    return sortie
 
 
 # ---------------------------------------------------------------- programme principal
@@ -724,12 +878,13 @@ def main():
             collecter_highlightly(hl, store, etat_bf, stats)
         else:
             J.alerte("Secret HIGHLIGHTLY_KEY absent : étape Highlightly sautée")
-    rd, rd_relu = rugby_data(etat_rd)
+    rd, rd_joueurs, rd_relu = rugby_data(etat_rd)
 
     if etat_ok == "OK":
         ecrire_chiffre_si_change(os.path.join(ETAT, "hl-base.json"), store, sel, empreintes)
         corrections = lire_corrections()
-        matchs, equipes, ecarts, inconnus = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats, corrections)
+        matchs, equipes, ecarts, inconnus, cle_rd = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats,
+                                                              corrections)
         for corr in corrections.values():
             if not corr.get("utilisee"):
                 c = corr["c"]
@@ -743,6 +898,7 @@ def main():
                                                                 "essais_ext", "source", "score_autre_source"],
                                              "etats": {"T": "terminé", "A": "à venir", "E": "en cours",
                                                        "R": "reporté ou annulé", "D": "score incertain (sources en désaccord)",
+                                                       "F": "attribué sur tapis vert (exclu des statistiques de score)",
                                                        "X": "inconnu"},
                                              "sources": {"h": "Highlightly", "r": "rugby-data", "hr": "les deux, concordantes",
                                                          "o": "score officiel vérifié (corrections-scores.json)"},
@@ -751,6 +907,15 @@ def main():
             fichiers[f"matchs-{code}.json"] = e
         e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, "equipes.json"), {"v": 1, "equipes": equipes}, sel, empreintes)
         fichiers["equipes.json"] = e
+        joueurs = assembler_joueurs(store, rd_joueurs, cle_rd, stats)
+        for code, par_eq in joueurs.items():
+            e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, f"joueurs-{code}.json"), {
+                "v": 1, "champs": ["nom", "poste", "naissance", "taille_cm", "pays", "feuilles_de_match",
+                                   "titularisations", "cartons_jaunes", "cartons_rouges"],
+                "sources": {"h": "Highlightly (feuilles de match)", "r": "rugby-data (compositions)"},
+                "note": "Joueurs inscrits sur au moins une feuille de match de la saison ; pas un effectif officiel.",
+                "equipes": par_eq}, sel, empreintes)
+            fichiers[f"joueurs-{code}.json"] = e
         cls = {code: {s: dict(c, lignes_champs=["rang", "equipe", "joues", "victoires", "nuls", "defaites",
                                                  "points_pour", "points_contre", "points"],
                              groupes=[dict(g, lignes=[[r[0], f"h{r[1]}"] + r[2:] for r in g["lignes"]])
@@ -825,8 +990,13 @@ def main():
           "Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.", ""]
     r += [f"- {e}" for e in ecarts[:40]]
     nr, ex = J.chiffres.get("non_retrouves", (Counter(), []))
-    r += ["", f"## Matchs rugby-data non retrouvés chez Highlightly ({sum(nr.values())})", "",
-          "Saisons entièrement lues chez Highlightly : ces matchs ne sont pas ajoutés (risque de doublon).", ""]
+    r += ["", "## Feuilles de match (saison en cours)", "",
+          f"- lues ce passage : {stats.get('feuilles_lues', 0)} ; vides : {stats.get('feuilles_vides', 0)} ; "
+          f"restant à lire : {stats.get('feuilles_a_lire_apres', '?')} (sur {stats.get('feuilles_a_lire_avant', '?')})",
+          f"- feuilles gardées au total : {sum(1 for f in (store.get('feuilles') or {}).values() if not f.get('vide'))}"]
+    r += ["", f"## Matchs rugby-data écartés comme doublons probables ({sum(nr.values())})", "",
+          "Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. "
+          f"Matchs joués absents de Highlightly, ajoutés depuis rugby-data : {stats.get('rd_trou_highlightly_comble', 0)}.", ""]
     r += [f"- {PAR_CODE[c][1]} {s} : {n}" for (c, s), n in sorted(nr.items())]
     if ex:
         r += ["", "Exemples :", ""] + [f"- {e}" for e in ex]
