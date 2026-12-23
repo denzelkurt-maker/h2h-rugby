@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 22/12/2026 12:58 UTC, durée 23 s
-- Version du collecteur : 1.0.2 du 21/12/2026
+- Date : 23/12/2026 12:41 UTC, durée 58 s
+- Version du collecteur : 1.1.0 du 22/12/2026
 - État : **OK**
-- Highlightly : 79 requêtes, quota restant 17 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : inchangé (14796 matchs dans le périmètre)
+- Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
+- rugby-data : relu (14796 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -12,10 +12,10 @@
 |---|---|---|---|---|---|---|
 | Top 14 | 2827 | 1225 | 1602 | 2011-08-26 | 2026-12-20 | 7 / 7 |
 | Pro D2 | 1610 | 1610 | 0 | 2020-09-03 | 2026-12-18 | 7 / 7 |
-| Premiership | 846 | 768 | 78 | 2019-10-18 | 2026-12-20 | 7 / 7 |
-| URC (ex-Celtic League, Pro12, Pro14) | 3029 | 924 | 2105 | 2001-08-17 | 2026-12-19 | 7 / 7 |
-| Champions Cup | 470 | 400 | 70 | 2019-11-15 | 2026-12-13 | 7 / 7 |
-| Challenge Cup | 374 | 310 | 64 | 2019-11-15 | 2026-12-13 | 7 / 7 |
+| Premiership | 903 | 768 | 135 | 2019-10-18 | 2026-12-20 | 7 / 7 |
+| URC (ex-Celtic League, Pro12, Pro14) | 3044 | 924 | 2120 | 2001-08-17 | 2026-12-19 | 7 / 7 |
+| Champions Cup | 477 | 400 | 77 | 2019-11-15 | 2026-12-13 | 7 / 7 |
+| Challenge Cup | 382 | 311 | 71 | 2019-11-15 | 2026-12-13 | 7 / 7 |
 | Six Nations (ex-Home Nations, Five Nations) | 1327 | 30 | 1297 | 1871-03-27 | 2026-03-14 | 2 / 6 |
 | Rugby Championship (ex-Tri-Nations) | 200 | 0 | 200 | 1996-07-06 | 2020-12-05 | 0 / 6 |
 | Nations Championship | 0 | 0 | 0 | - | - | 0 / 1 |
@@ -29,17 +29,23 @@
 ## Contrôles
 
 - ecarts_de_score : 11
-- hl_classements_lus : 19
-- hl_matchs_par_date : 30
-- hl_saisons_rattrapees : 30
+- feuilles_a_lire_apres : 289
+- feuilles_a_lire_avant : 352
+- feuilles_lues : 63
+- hl_classements_lus : 7
+- hl_matchs_par_date : 24
+- joueurs_completes_par_l_autre_source : 2169
+- joueurs_equipes_saisons_highlightly : 2
+- joueurs_equipes_saisons_rugby_data : 1442
 - matchs_score_incertain : 11
 - noms_appris : 73
-- rd_non_retrouve_chez_hl : 400
+- rd_a_venir_non_ajoute : 269
+- rd_doublon_probable_non_ajoute : 44
 - rd_rattache_a_hl : 4492
-- rd_seul : 9885
-- score_complete_par_rugby_data : 14
+- rd_seul : 9972
+- rd_trou_highlightly_comble : 87
+- score_complete_par_rugby_data : 13
 - scores_corriges_par_source_officielle : 8
-- états de match inconnus : « Awarded » (19)
 - saison Highlightly différente de la convention de date : aucune
 
 ## Scores départagés par une source officielle vérifiée (8)
@@ -63,41 +69,24 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 - Champions Cup 2026-12-13 Racing 92 - Gloucester Rugby : Highlightly 52-22, rugby-data 52-24
 - Premiership 2026-01-24 Harlequins - Leicester Tigers : Highlightly 7-36, rugby-data 7-34
 
-## Matchs rugby-data non retrouvés chez Highlightly (400)
+## Feuilles de match (saison en cours)
 
-Saisons entièrement lues chez Highlightly : ces matchs ne sont pas ajoutés (risque de doublon).
+- lues ce passage : 63 ; vides : 0 ; restant à lire : 289 (sur 352)
+- feuilles gardées au total : 63
 
-- Champions Cup 2020-21 : 7
-- Challenge Cup 2020-21 : 7
-- Challenge Cup 2021-22 : 2
+## Matchs rugby-data écartés comme doublons probables (44)
+
+Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. Matchs joués absents de Highlightly, ajoutés depuis rugby-data : 87.
+
 - Challenge Cup 2024-25 : 1
 - Challenge Cup 2025-26 : 3
-- Challenge Cup 2026-27 : 4
-- Premiership 2020-21 : 57
+- Challenge Cup 2026-27 : 2
 - Premiership 2025-26 : 15
-- Premiership 2026-27 : 53
-- Pro D2 2026-27 : 64
-- Top 14 2026-27 : 84
-- URC (ex-Celtic League, Pro12, Pro14) 2020-21 : 31
-- URC (ex-Celtic League, Pro12, Pro14) 2026-27 : 72
+- Premiership 2026-27 : 7
+- URC (ex-Celtic League, Pro12, Pro14) 2020-21 : 16
 
 Exemples :
 
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-21 Benetton Rugby - Zebre Parma (13-17)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-22 Scarlets - Cardiff Rugby (32-12)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-22 Glasgow Warriors - Edinburgh Rugby (15-30)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-22 Leinster Rugby - Munster Rugby (27-25)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-23 Ospreys - Dragons RFC (20-20)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-23 Connacht Rugby - Ulster Rugby (26-20)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-28 Edinburgh Rugby - Glasgow Warriors (3-15)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-29 Dragons RFC - Scarlets (20-41)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-29 Ulster Rugby - Leinster Rugby (10-28)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-30 Munster Rugby - Connacht Rugby (49-12)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-30 Cardiff Rugby - Ospreys (29-20)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-08-30 Zebre Parma - Benetton Rugby (9-16)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-09-04 Leinster Rugby - Munster Rugby (13-3)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-09-05 Edinburgh Rugby - Ulster Rugby (19-22)
-- URC (ex-Celtic League, Pro12, Pro14) 2020-09-12 Leinster Rugby - Ulster Rugby (27-5)
 - URC (ex-Celtic League, Pro12, Pro14) 2020-10-02 Zebre Parma - Cardiff Rugby (6-16)
 - URC (ex-Celtic League, Pro12, Pro14) 2020-10-10 Cardiff Rugby - Connacht Rugby (29-7)
 - URC (ex-Celtic League, Pro12, Pro14) 2020-10-26 Munster Rugby - Cardiff Rugby (38-27)
@@ -108,6 +97,21 @@ Exemples :
 - URC (ex-Celtic League, Pro12, Pro14) 2020-11-29 Cardiff Rugby - Glasgow Warriors (10-19)
 - URC (ex-Celtic League, Pro12, Pro14) 2020-12-26 Dragons RFC - Cardiff Rugby (12-13)
 - URC (ex-Celtic League, Pro12, Pro14) 2021-01-01 Cardiff Rugby - Ospreys (3-17)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-01-09 Cardiff Rugby - Scarlets (29-20)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-01-22 Scarlets - Cardiff Rugby (10-13)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-02-20 Connacht Rugby - Cardiff Rugby (32-17)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-02-26 Cardiff Rugby - Munster Rugby (11-20)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-03-14 Benetton Rugby - Cardiff Rugby (14-29)
+- URC (ex-Celtic League, Pro12, Pro14) 2021-03-22 Cardiff Rugby - Edinburgh Rugby (34-15)
+- Challenge Cup 2025-05-23 Bath Rugby - Lyon (37-12)
+- Challenge Cup 2026-01-10 Newcastle Falcons - Perpignan (26-19)
+- Challenge Cup 2026-01-16 Dragons RFC - Newcastle Falcons (35-12)
+- Challenge Cup 2026-04-04 Newcastle Falcons - La Rochelle (18-26)
+- Challenge Cup 2026-10-17 Scarlets - Newcastle Falcons (47-14)
+- Challenge Cup 2026-12-12 Newcastle Falcons - Castres (52-38)
+- Premiership 2025-10-17 Newcastle Falcons - Northampton Saints (19-36)
+- Premiership 2025-10-25 Harlequins - Newcastle Falcons (52-14)
+- Premiership 2025-11-28 Newcastle Falcons - Leicester Tigers (17-39)
 
 ## Noms rugby-data non rattachés à une équipe Highlightly (les 40 plus fréquents)
 
@@ -157,35 +161,6 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   4.2s  Rattrapage prem 2026 : 46 matchs
-   4.7s  Rattrapage prem 2025 : 93 matchs (saison close)
-   5.1s  Rattrapage prem 2024 : 93 matchs (saison close)
-   5.6s  Rattrapage prem 2023 : 93 matchs (saison close)
-   6.3s  Rattrapage prem 2022 : 159 matchs (saison close)
-   7.2s  Rattrapage prem 2021 : 159 matchs (saison close)
-   8.1s  Rattrapage prem 2020 : 125 matchs (saison close)
-   8.4s  Rattrapage urc 2026 : 72 matchs
-   9.1s  Rattrapage urc 2025 : 151 matchs (saison close)
-  10.0s  Rattrapage urc 2024 : 151 matchs (saison close)
-  10.6s  Rattrapage urc 2023 : 151 matchs (saison close)
-  11.3s  Rattrapage urc 2022 : 151 matchs (saison close)
-  11.9s  Rattrapage urc 2021 : 151 matchs (saison close)
-  12.5s  Rattrapage urc 2020 : 97 matchs (saison close)
-  12.8s  Rattrapage ccup 2026 : 48 matchs
-  13.2s  Rattrapage ccup 2025 : 63 matchs (saison close)
-  13.7s  Rattrapage ccup 2024 : 63 matchs (saison close)
-  14.3s  Rattrapage ccup 2023 : 63 matchs (saison close)
-  15.4s  Rattrapage ccup 2022 : 63 matchs (saison close)
-  16.9s  Rattrapage ccup 2021 : 71 matchs (saison close)
-  17.5s  Rattrapage ccup 2020 : 39 matchs (saison close)
-  17.9s  Rattrapage chal 2026 : 36 matchs
-  18.5s  Rattrapage chal 2025 : 51 matchs (saison close)
-  18.9s  Rattrapage chal 2024 : 51 matchs (saison close)
-  19.4s  Rattrapage chal 2023 : 51 matchs (saison close)
-  19.9s  Rattrapage chal 2022 : 51 matchs (saison close)
-  20.6s  Rattrapage chal 2021 : 45 matchs (saison close)
-  21.1s  Rattrapage chal 2020 : 29 matchs (saison close)
-  22.0s  Rattrapage 6n 2026 : 15 matchs (saison close)
-  22.6s  Rattrapage 6n 2025 : 15 matchs (saison close)
-  22.8s  rugby-data inchangé (6aebab7) : copie locale
+  42.7s  rugby-data : clonage partiel du dossier json
+  57.5s  rugby-data relu : affiches_a_determiner=48, essais_certains=6961, feuilles_rugby_data=17976, fichiers_hors_perimetre=23, matchs=14796, matchs_incomplets=151
 ```

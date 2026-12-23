@@ -1,22 +1,33 @@
 {
- "version_collecteur": "1.0.2 du 21/12/2026",
- "collecte": "2026-12-22T12:58Z",
+ "version_collecteur": "1.1.0 du 22/12/2026",
+ "collecte": "2026-12-23T12:41Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
-  "matchs-urc.json": "b8ae8d456635b7b7",
-  "matchs-tests.json": "aada9c7c65cfb80c",
-  "matchs-chal.json": "cf3e31b59518424a",
-  "matchs-ccup.json": "a4f368a53e3c9dea",
-  "matchs-6n.json": "6a3b8e046a2c0814",
-  "matchs-jpn.json": "a872794701b40a68",
-  "matchs-prem.json": "3a85f107d8188f58",
-  "matchs-trc.json": "40452b04179df77b",
-  "matchs-cdm.json": "619838049bb6ac50",
-  "matchs-sr.json": "26210aed858e1366",
-  "matchs-top14.json": "72464a4a31124447",
-  "matchs-prod2.json": "010cc1336a68cd15",
-  "equipes.json": "d73c3ea276079737",
-  "classements.json": "c5d1ad1c24b7a22c"
+  "matchs-urc.json": "bbf6c7ddcd2b702e",
+  "matchs-tests.json": "246948e8f9d523b0",
+  "matchs-chal.json": "c7106d76c6ff52d7",
+  "matchs-ccup.json": "75241d859d4eb25d",
+  "matchs-6n.json": "919f823c11659f27",
+  "matchs-jpn.json": "2b48f7df16fcbf4b",
+  "matchs-prem.json": "3057bec0e7ebb490",
+  "matchs-trc.json": "7859a157a881e73d",
+  "matchs-cdm.json": "7036493bc555eb8e",
+  "matchs-sr.json": "0e20a14aea0961e2",
+  "matchs-top14.json": "f7cb6816e900a24b",
+  "matchs-prod2.json": "89bb3edbe7e12366",
+  "equipes.json": "648aaa7ba35df0e2",
+  "joueurs-urc.json": "fbc605b43920d050",
+  "joueurs-top14.json": "64c96d065990112c",
+  "joueurs-tests.json": "ec5a3462c1bab0c4",
+  "joueurs-ccup.json": "863b7c9f1641d3d3",
+  "joueurs-prod2.json": "75cc894f188ac6ad",
+  "joueurs-sr.json": "af360b2c2ad87253",
+  "joueurs-chal.json": "4d3dd4ec086fb9a0",
+  "joueurs-6n.json": "4d82da16f092fa8e",
+  "joueurs-cdm.json": "4a8248d6c29d4cc3",
+  "joueurs-prem.json": "c0cd5b3320765e12",
+  "joueurs-jpn.json": "b23bec9db2e4991b",
+  "classements.json": "f7a2793ce786d802"
  },
  "competitions": [
   {
@@ -38,28 +49,28 @@
    "nom": "Premiership",
    "zone": "Angleterre",
    "type_saison": "saison",
-   "matchs": 846
+   "matchs": 903
   },
   {
    "code": "urc",
    "nom": "URC (ex-Celtic League, Pro12, Pro14)",
    "zone": "Celtes",
    "type_saison": "saison",
-   "matchs": 3029
+   "matchs": 3044
   },
   {
    "code": "ccup",
    "nom": "Champions Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 470
+   "matchs": 477
   },
   {
    "code": "chal",
    "nom": "Challenge Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 374
+   "matchs": 382
   },
   {
    "code": "6n",
