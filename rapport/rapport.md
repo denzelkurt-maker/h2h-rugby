@@ -1,27 +1,27 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 24/12/2026 12:48 UTC, durée 21 s
+- Date : 25/12/2026 12:37 UTC, durée 41 s
 - Version du collecteur : 1.1.0 du 22/12/2026
 - État : **OK**
 - Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : inchangé (14796 matchs dans le périmètre)
+- rugby-data : relu (22768 matchs dans le périmètre)
 
 ## Matchs par compétition
 
 | Compétition | Matchs | dont Highlightly | dont rugby-data seul | Première date | Dernière date terminée | Historique Highlightly (saisons faites / disponibles) |
 |---|---|---|---|---|---|---|
-| Top 14 | 2827 | 1225 | 1602 | 2011-08-26 | 2026-12-20 | 7 / 7 |
+| Top 14 | 3576 | 1225 | 2351 | 2007-10-26 | 2026-12-20 | 7 / 7 |
 | Pro D2 | 1610 | 1610 | 0 | 2020-09-03 | 2026-12-18 | 7 / 7 |
-| Premiership | 903 | 768 | 135 | 2019-10-18 | 2026-12-20 | 7 / 7 |
-| URC (ex-Celtic League, Pro12, Pro14) | 3044 | 924 | 2120 | 2001-08-17 | 2026-12-19 | 7 / 7 |
-| Champions Cup | 477 | 400 | 77 | 2019-11-15 | 2026-12-13 | 7 / 7 |
-| Challenge Cup | 382 | 311 | 71 | 2019-11-15 | 2026-12-13 | 7 / 7 |
+| Premiership | 3899 | 768 | 3131 | 1997-08-23 | 2026-12-20 | 7 / 7 |
+| URC (ex-Celtic League, Pro12, Pro14) | 3134 | 924 | 2210 | 2001-08-17 | 2026-12-19 | 7 / 7 |
+| Champions Cup | 2107 | 400 | 1707 | 1995-10-31 | 2026-12-13 | 7 / 7 |
+| Challenge Cup | 1942 | 311 | 1631 | 1996-10-12 | 2026-12-13 | 7 / 7 |
 | Six Nations (ex-Home Nations, Five Nations) | 1327 | 30 | 1297 | 1871-03-27 | 2026-03-14 | 2 / 6 |
-| Rugby Championship (ex-Tri-Nations) | 200 | 0 | 200 | 1996-07-06 | 2020-12-05 | 0 / 6 |
+| Rugby Championship (ex-Tri-Nations) | 252 | 0 | 252 | 1996-07-06 | 2025-10-04 | 0 / 6 |
 | Nations Championship | 0 | 0 | 0 | - | - | 0 / 1 |
-| Super Rugby | 2101 | 0 | 2101 | 1996-05-18 | 2026-05-30 | 0 / 6 |
+| Super Rugby | 2679 | 0 | 2679 | 1996-05-18 | 2026-05-30 | 0 / 6 |
 | Coupe du monde | 429 | 0 | 429 | 1987-05-22 | 2023-10-28 | 0 / 2 |
-| Tests internationaux | 1947 | 0 | 1947 | 1891-07-30 | 2025-11-29 | 0 / 14 |
+| Tests internationaux | 2264 | 0 | 2264 | 1891-07-30 | 2026-11-29 | 0 / 14 |
 | Pacific Nations Cup | 0 | 0 | 0 | - | - | 0 / 5 |
 | Japan League One (ex-Top League) | 18 | 12 | 6 | 2026-05-23 | 2026-12-20 | 0 / 6 |
 | Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | 0 | - | - | 0 / 6 |
@@ -29,21 +29,21 @@
 ## Contrôles
 
 - ecarts_de_score : 11
-- feuilles_a_lire_apres : 226
-- feuilles_a_lire_avant : 289
-- feuilles_lues : 61
-- feuilles_vides : 2
+- feuilles_a_lire_apres : 163
+- feuilles_a_lire_avant : 226
+- feuilles_lues : 39
+- feuilles_vides : 24
 - hl_classements_lus : 7
-- hl_matchs_par_date : 24
-- joueurs_completes_par_l_autre_source : 2582
-- joueurs_equipes_saisons_highlightly : 2
-- joueurs_equipes_saisons_rugby_data : 1442
+- hl_matchs_par_date : 25
+- joueurs_completes_par_l_autre_source : 2886
+- joueurs_equipes_saisons_highlightly : 23
+- joueurs_equipes_saisons_rugby_data : 3053
 - matchs_score_incertain : 11
 - noms_appris : 73
 - rd_a_venir_non_ajoute : 269
 - rd_doublon_probable_non_ajoute : 44
 - rd_rattache_a_hl : 4492
-- rd_seul : 9972
+- rd_seul : 17944
 - rd_trou_highlightly_comble : 87
 - score_complete_par_rugby_data : 13
 - scores_corriges_par_source_officielle : 8
@@ -72,8 +72,8 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 61 ; vides : 2 ; restant à lire : 226 (sur 289)
-- feuilles gardées au total : 124
+- lues ce passage : 39 ; vides : 24 ; restant à lire : 163 (sur 226)
+- feuilles gardées au total : 163
 
 ## Matchs rugby-data écartés comme doublons probables (44)
 
@@ -118,49 +118,50 @@ Exemples :
 
 Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui correspond à une équipe actuelle s'ajoute dans `etat/alias-equipes.json`.
 
-- New Zealand (Tests internationaux) : 472 matchs
-- Australia (Tests internationaux) : 460 matchs
-- South Africa (Tests internationaux) : 375 matchs
-- Crusaders (Super Rugby) : 324 matchs
-- Waratahs (Super Rugby) : 269 matchs
-- Hurricanes (Super Rugby) : 254 matchs
-- Chiefs (Super Rugby) : 254 matchs
-- Brumbies (Super Rugby) : 252 matchs
-- Highlanders (Super Rugby) : 251 matchs
-- Reds (Super Rugby) : 245 matchs
-- Argentina (Tests internationaux) : 244 matchs
-- Blues (Super Rugby) : 242 matchs
-- Rebels (Super Rugby) : 133 matchs
-- Romania (Tests internationaux) : 126 matchs
-- Force (Super Rugby) : 125 matchs
-- Australia (Rugby Championship (ex-Tri-Nations)) : 119 matchs
-- New Zealand (Rugby Championship (ex-Tri-Nations)) : 119 matchs
+- New Zealand (Tests internationaux) : 490 matchs
+- Australia (Tests internationaux) : 480 matchs
+- Crusaders (Super Rugby) : 399 matchs
+- South Africa (Tests internationaux) : 393 matchs
+- Waratahs (Super Rugby) : 344 matchs
+- Chiefs (Super Rugby) : 330 matchs
+- Hurricanes (Super Rugby) : 329 matchs
+- Brumbies (Super Rugby) : 329 matchs
+- Highlanders (Super Rugby) : 326 matchs
+- Reds (Super Rugby) : 321 matchs
+- Blues (Super Rugby) : 318 matchs
+- Argentina (Tests internationaux) : 264 matchs
+- Rebels (Super Rugby) : 208 matchs
+- Yorkshire Carnegie (Premiership) : 175 matchs
+- Force (Super Rugby) : 169 matchs
+- Romania (Tests internationaux) : 148 matchs
+- Australia (Rugby Championship (ex-Tri-Nations)) : 143 matchs
+- New Zealand (Rugby Championship (ex-Tri-Nations)) : 143 matchs
+- South Africa (Rugby Championship (ex-Tri-Nations)) : 141 matchs
+- Fiji (Tests internationaux) : 116 matchs
 - British & Irish Lions (Tests internationaux) : 115 matchs
-- South Africa (Rugby Championship (ex-Tri-Nations)) : 115 matchs
-- Fiji (Tests internationaux) : 87 matchs
+- Canada (Tests internationaux) : 112 matchs
+- Bourgoin (Top 14) : 104 matchs
+- Japan (Tests internationaux) : 99 matchs
+- United States (Tests internationaux) : 98 matchs
+- Samoa (Tests internationaux) : 91 matchs
+- Jaguares (Super Rugby) : 82 matchs
 - Western Force (Super Rugby) : 81 matchs
-- Canada (Tests internationaux) : 75 matchs
-- Samoa (Tests internationaux) : 73 matchs
+- Sunwolves (Super Rugby) : 78 matchs
+- Tonga (Tests internationaux) : 76 matchs
+- Argentina (Rugby Championship (ex-Tri-Nations)) : 73 matchs
+- Georgia (Tests internationaux) : 70 matchs
 - Borders (URC (ex-Celtic League, Pro12, Pro14)) : 69 matchs
-- United States (Tests internationaux) : 69 matchs
 - Northern Bulls (Super Rugby) : 69 matchs
 - Auckland Blues (Super Rugby) : 68 matchs
 - Queensland Reds (Super Rugby) : 67 matchs
 - ACT Brumbies (Super Rugby) : 67 matchs
 - Wellington Hurricanes (Super Rugby) : 67 matchs
-- Japan (Tests internationaux) : 66 matchs
 - Otago Highlanders (Super Rugby) : 66 matchs
 - Waikato Chiefs (Super Rugby) : 66 matchs
-- New Zealand (Coupe du monde) : 64 matchs
-- Drua (Super Rugby) : 61 matchs
-- Moana Pasifika (Super Rugby) : 61 matchs
-- Australia (Coupe du monde) : 57 matchs
-- Kings (URC (ex-Celtic League, Pro12, Pro14)) : 55 matchs
-- Coastal Sharks (Super Rugby) : 55 matchs
-- Golden Cats (Super Rugby) : 55 matchs
 
 ## Déroulement
 
 ```
-  20.8s  rugby-data inchangé (6aebab7) : copie locale
+  24.9s  rugby-data : clonage partiel du dossier json
+  40.0s  rugby-data relu : affiches_a_determiner=50, essais_certains=12758, feuilles_rugby_data=32849, fichiers_hors_perimetre=110, matchs=22768, matchs_incomplets=64
 ```

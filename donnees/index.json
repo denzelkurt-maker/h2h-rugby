@@ -1,33 +1,34 @@
 {
  "version_collecteur": "1.1.0 du 22/12/2026",
- "collecte": "2026-12-24T12:48Z",
+ "collecte": "2026-12-25T12:37Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
-  "matchs-urc.json": "bbf6c7ddcd2b702e",
-  "matchs-tests.json": "246948e8f9d523b0",
-  "matchs-chal.json": "c7106d76c6ff52d7",
-  "matchs-ccup.json": "75241d859d4eb25d",
-  "matchs-6n.json": "919f823c11659f27",
+  "matchs-urc.json": "29f40265b391884b",
+  "matchs-tests.json": "0b4eadc65fba7132",
+  "matchs-chal.json": "48e3ad124aa1303d",
+  "matchs-ccup.json": "f0c285037d2aa4e3",
+  "matchs-6n.json": "e063fe41d4b9bd1e",
   "matchs-jpn.json": "2b48f7df16fcbf4b",
-  "matchs-prem.json": "3057bec0e7ebb490",
-  "matchs-trc.json": "7859a157a881e73d",
-  "matchs-cdm.json": "7036493bc555eb8e",
-  "matchs-sr.json": "0e20a14aea0961e2",
-  "matchs-top14.json": "dcba4989ddb27d1e",
-  "matchs-prod2.json": "89bb3edbe7e12366",
-  "equipes.json": "648aaa7ba35df0e2",
-  "joueurs-chal.json": "4d3dd4ec086fb9a0",
-  "joueurs-tests.json": "ec5a3462c1bab0c4",
-  "joueurs-sr.json": "af360b2c2ad87253",
-  "joueurs-urc.json": "0babf7fd22c60b44",
-  "joueurs-prod2.json": "b5579ce60d4fb897",
-  "joueurs-ccup.json": "863b7c9f1641d3d3",
-  "joueurs-cdm.json": "4a8248d6c29d4cc3",
-  "joueurs-top14.json": "441c8a2d8a48774f",
-  "joueurs-prem.json": "210f86ebd2979933",
-  "joueurs-6n.json": "4d82da16f092fa8e",
+  "matchs-prem.json": "b887b9019fe470c1",
+  "matchs-trc.json": "3ea39ce0a17f063e",
+  "matchs-cdm.json": "402bf1c747d0857d",
+  "matchs-sr.json": "a981aa72915db233",
+  "matchs-top14.json": "76901d64c6b7c563",
+  "matchs-prod2.json": "8ae2d15ae3e769c6",
+  "equipes.json": "3948c3a23924080e",
+  "joueurs-sr.json": "3315efa969e33653",
+  "joueurs-6n.json": "0105eca2621c434b",
+  "joueurs-tests.json": "7c2e0c6dea14d2db",
+  "joueurs-top14.json": "dd00df8f87a43bde",
+  "joueurs-ccup.json": "b13fa18bd0dbaee9",
+  "joueurs-prem.json": "90ebe6dcf0f7adf3",
+  "joueurs-trc.json": "d5d62b1a61e8771b",
+  "joueurs-urc.json": "5b664b899e74d1c3",
+  "joueurs-cdm.json": "0aa51c519ff7afb3",
+  "joueurs-chal.json": "fb8b28aeb5ce1ffa",
+  "joueurs-prod2.json": "7a18a31b412000c4",
   "joueurs-jpn.json": "b23bec9db2e4991b",
-  "classements.json": "4889b5e5766d682b"
+  "classements.json": "bce6c9df71d0209f"
  },
  "competitions": [
   {
@@ -35,7 +36,7 @@
    "nom": "Top 14",
    "zone": "France",
    "type_saison": "saison",
-   "matchs": 2827
+   "matchs": 3576
   },
   {
    "code": "prod2",
@@ -49,28 +50,28 @@
    "nom": "Premiership",
    "zone": "Angleterre",
    "type_saison": "saison",
-   "matchs": 903
+   "matchs": 3899
   },
   {
    "code": "urc",
    "nom": "URC (ex-Celtic League, Pro12, Pro14)",
    "zone": "Celtes",
    "type_saison": "saison",
-   "matchs": 3044
+   "matchs": 3134
   },
   {
    "code": "ccup",
    "nom": "Champions Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 477
+   "matchs": 2107
   },
   {
    "code": "chal",
    "nom": "Challenge Cup",
    "zone": "Europe",
    "type_saison": "saison",
-   "matchs": 382
+   "matchs": 1942
   },
   {
    "code": "6n",
@@ -84,7 +85,7 @@
    "nom": "Rugby Championship (ex-Tri-Nations)",
    "zone": "Hémisphère Sud",
    "type_saison": "annee",
-   "matchs": 200
+   "matchs": 252
   },
   {
    "code": "nc",
@@ -98,7 +99,7 @@
    "nom": "Super Rugby",
    "zone": "Hémisphère Sud",
    "type_saison": "annee",
-   "matchs": 2101
+   "matchs": 2679
   },
   {
    "code": "cdm",
@@ -112,7 +113,7 @@
    "nom": "Tests internationaux",
    "zone": "Monde",
    "type_saison": "annee",
-   "matchs": 1947
+   "matchs": 2264
   },
   {
    "code": "pnc",
