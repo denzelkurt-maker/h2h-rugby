@@ -1,34 +1,34 @@
 {
  "version_collecteur": "1.1.0 du 22/12/2026",
- "collecte": "2026-12-25T12:37Z",
+ "collecte": "2026-12-26T11:56Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
-  "matchs-urc.json": "29f40265b391884b",
+  "matchs-urc.json": "6dccdf4d85192758",
   "matchs-tests.json": "0b4eadc65fba7132",
-  "matchs-chal.json": "48e3ad124aa1303d",
-  "matchs-ccup.json": "f0c285037d2aa4e3",
+  "matchs-chal.json": "2b1bacc48243fa9b",
+  "matchs-ccup.json": "70368c85478f5172",
   "matchs-6n.json": "e063fe41d4b9bd1e",
-  "matchs-jpn.json": "2b48f7df16fcbf4b",
-  "matchs-prem.json": "b887b9019fe470c1",
+  "matchs-jpn.json": "62acfd69ba6b1a81",
+  "matchs-prem.json": "686b1c8f6130c95a",
+  "matchs-prod2.json": "262324bbc75c5f73",
   "matchs-trc.json": "3ea39ce0a17f063e",
   "matchs-cdm.json": "402bf1c747d0857d",
-  "matchs-sr.json": "a981aa72915db233",
-  "matchs-top14.json": "76901d64c6b7c563",
-  "matchs-prod2.json": "8ae2d15ae3e769c6",
-  "equipes.json": "3948c3a23924080e",
-  "joueurs-sr.json": "3315efa969e33653",
-  "joueurs-6n.json": "0105eca2621c434b",
+  "matchs-sr.json": "aa721a49676824b9",
+  "matchs-top14.json": "dc3f77ce8a778f77",
+  "equipes.json": "824859b9c4fe8b23",
+  "joueurs-urc.json": "a9fc33f322b7b6a2",
+  "joueurs-ccup.json": "a077e4a81c666a25",
+  "joueurs-top14.json": "60273569ce1867a6",
   "joueurs-tests.json": "7c2e0c6dea14d2db",
-  "joueurs-top14.json": "dd00df8f87a43bde",
-  "joueurs-ccup.json": "b13fa18bd0dbaee9",
-  "joueurs-prem.json": "90ebe6dcf0f7adf3",
   "joueurs-trc.json": "d5d62b1a61e8771b",
-  "joueurs-urc.json": "5b664b899e74d1c3",
+  "joueurs-prem.json": "e97cbc073bab66a8",
+  "joueurs-chal.json": "6d755676a587f517",
   "joueurs-cdm.json": "0aa51c519ff7afb3",
-  "joueurs-chal.json": "fb8b28aeb5ce1ffa",
-  "joueurs-prod2.json": "7a18a31b412000c4",
-  "joueurs-jpn.json": "b23bec9db2e4991b",
-  "classements.json": "bce6c9df71d0209f"
+  "joueurs-sr.json": "9cb4ea607d4b923c",
+  "joueurs-prod2.json": "c8097f4934f77ea5",
+  "joueurs-jpn.json": "bf97f6d230e9c6a9",
+  "joueurs-6n.json": "0105eca2621c434b",
+  "classements.json": "a9c53669e383ea2e"
  },
  "competitions": [
   {
@@ -36,21 +36,21 @@
    "nom": "Top 14",
    "zone": "France",
    "type_saison": "saison",
-   "matchs": 3576
+   "matchs": 3982
   },
   {
    "code": "prod2",
    "nom": "Pro D2",
    "zone": "France",
    "type_saison": "saison",
-   "matchs": 1610
+   "matchs": 3534
   },
   {
    "code": "prem",
    "nom": "Premiership",
    "zone": "Angleterre",
    "type_saison": "saison",
-   "matchs": 3899
+   "matchs": 4734
   },
   {
    "code": "urc",
@@ -127,7 +127,7 @@
    "nom": "Japan League One (ex-Top League)",
    "zone": "Japon",
    "type_saison": "saison",
-   "matchs": 18
+   "matchs": 560
   },
   {
    "code": "sra",
