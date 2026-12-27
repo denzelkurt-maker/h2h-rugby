@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 26/12/2026 11:56 UTC, durée 43 s
+- Date : 27/12/2026 12:05 UTC, durée 52 s
 - Version du collecteur : 1.1.0 du 22/12/2026
 - État : **OK**
 - Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : relu (26475 matchs dans le périmètre)
+- rugby-data : relu (26502 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -12,8 +12,8 @@
 |---|---|---|---|---|---|---|
 | Top 14 | 3982 | 1225 | 2757 | 2002-06-01 | 2026-12-20 | 7 / 7 |
 | Pro D2 | 3534 | 1610 | 1924 | 2007-10-27 | 2026-12-18 | 7 / 7 |
-| Premiership | 4734 | 768 | 3966 | 1987-09-05 | 2026-12-20 | 7 / 7 |
-| URC (ex-Celtic League, Pro12, Pro14) | 3134 | 924 | 2210 | 2001-08-17 | 2026-12-19 | 7 / 7 |
+| Premiership | 4734 | 768 | 3966 | 1987-09-05 | 2026-12-26 | 7 / 7 |
+| URC (ex-Celtic League, Pro12, Pro14) | 3134 | 924 | 2210 | 2001-08-17 | 2026-12-26 | 7 / 7 |
 | Champions Cup | 2107 | 400 | 1707 | 1995-10-31 | 2026-12-13 | 7 / 7 |
 | Challenge Cup | 1942 | 311 | 1631 | 1996-10-12 | 2026-12-13 | 7 / 7 |
 | Six Nations (ex-Home Nations, Five Nations) | 1327 | 30 | 1297 | 1871-03-27 | 2026-03-14 | 2 / 6 |
@@ -21,28 +21,28 @@
 | Nations Championship | 0 | 0 | 0 | - | - | 0 / 1 |
 | Super Rugby | 2679 | 0 | 2679 | 1996-05-18 | 2026-05-30 | 0 / 6 |
 | Coupe du monde | 429 | 0 | 429 | 1987-05-22 | 2023-10-28 | 0 / 2 |
-| Tests internationaux | 2264 | 0 | 2264 | 1891-07-30 | 2026-11-29 | 0 / 14 |
+| Tests internationaux | 2291 | 0 | 2291 | 1891-07-30 | 2026-11-29 | 0 / 14 |
 | Pacific Nations Cup | 0 | 0 | 0 | - | - | 0 / 5 |
-| Japan League One (ex-Top League) | 560 | 12 | 548 | 2022-01-08 | 2026-12-26 | 0 / 6 |
+| Japan League One (ex-Top League) | 560 | 12 | 548 | 2022-01-08 | 2026-12-27 | 0 / 6 |
 | Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | 0 | - | - | 0 / 6 |
 
 ## Contrôles
 
 - ecarts_de_score : 11
-- feuilles_a_lire_apres : 100
-- feuilles_a_lire_avant : 163
+- feuilles_a_lire_apres : 41
+- feuilles_a_lire_avant : 104
 - feuilles_lues : 63
 - hl_classements_lus : 7
-- hl_matchs_par_date : 41
-- joueurs_completes_par_l_autre_source : 3248
-- joueurs_equipes_saisons_highlightly : 59
-- joueurs_equipes_saisons_rugby_data : 3098
+- hl_matchs_par_date : 44
+- joueurs_completes_par_l_autre_source : 3325
+- joueurs_equipes_saisons_highlightly : 66
+- joueurs_equipes_saisons_rugby_data : 3108
 - matchs_score_incertain : 11
 - noms_appris : 73
 - rd_a_venir_non_ajoute : 269
 - rd_doublon_probable_non_ajoute : 44
 - rd_rattache_a_hl : 4492
-- rd_seul : 21651
+- rd_seul : 21678
 - rd_trou_highlightly_comble : 87
 - score_complete_par_rugby_data : 13
 - scores_corriges_par_source_officielle : 8
@@ -71,8 +71,8 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 63 ; vides : 0 ; restant à lire : 100 (sur 163)
-- feuilles gardées au total : 226
+- lues ce passage : 63 ; vides : 0 ; restant à lire : 41 (sur 104)
+- feuilles gardées au total : 289
 
 ## Matchs rugby-data écartés comme doublons probables (44)
 
@@ -133,24 +133,24 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 - Yorkshire Carnegie (Premiership) : 175 matchs
 - Force (Super Rugby) : 169 matchs
 - Bourgoin (Top 14) : 164 matchs
-- Romania (Tests internationaux) : 148 matchs
+- Romania (Tests internationaux) : 149 matchs
 - Orrell (Premiership) : 145 matchs
 - Australia (Rugby Championship (ex-Tri-Nations)) : 143 matchs
 - New Zealand (Rugby Championship (ex-Tri-Nations)) : 143 matchs
 - South Africa (Rugby Championship (ex-Tri-Nations)) : 141 matchs
 - Tarbes (Pro D2) : 123 matchs
+- British & Irish Lions (Tests internationaux) : 119 matchs
 - Fiji (Tests internationaux) : 116 matchs
-- British & Irish Lions (Tests internationaux) : 115 matchs
-- Canada (Tests internationaux) : 112 matchs
+- Canada (Tests internationaux) : 113 matchs
 - Albi (Pro D2) : 108 matchs
-- Japan (Tests internationaux) : 99 matchs
-- United States (Tests internationaux) : 98 matchs
+- United States (Tests internationaux) : 99 matchs
+- Japan (Tests internationaux) : 97 matchs
 - West Hartlepool (Premiership) : 96 matchs
 - Kubota Spears (Japan League One (ex-Top League)) : 95 matchs
 - Tokyo Sungoliath (Japan League One (ex-Top League)) : 94 matchs
 - Saitama Wild Knights (Japan League One (ex-Top League)) : 94 matchs
+- Samoa (Tests internationaux) : 92 matchs
 - Toshiba Brave Lupus (Japan League One (ex-Top League)) : 92 matchs
-- Samoa (Tests internationaux) : 91 matchs
 - Auch (Pro D2) : 90 matchs
 - Kobe Steelers (Japan League One (ex-Top League)) : 88 matchs
 - Shizuoka BlueRevs (Japan League One (ex-Top League)) : 82 matchs
@@ -161,6 +161,6 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-  25.3s  rugby-data : clonage partiel du dossier json
-  42.0s  rugby-data relu : affiches_a_determiner=50, essais_certains=13461, feuilles_rugby_data=33815, fichiers_hors_perimetre=220, matchs=26475, matchs_incomplets=64
+  34.2s  rugby-data : clonage partiel du dossier json
+  50.6s  rugby-data relu : affiches_a_determiner=50, essais_certains=13472, feuilles_rugby_data=33847, fichiers_hors_perimetre=220, matchs=26502, matchs_incomplets=24
 ```
