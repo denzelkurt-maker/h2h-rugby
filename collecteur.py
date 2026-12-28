@@ -42,7 +42,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSION = "1.1.0 du 22/12/2026"
+VERSION = "1.2.0 du 28/12/2026"
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DONNEES = os.path.join(RACINE, "donnees")
 ETAT = os.path.join(RACINE, "etat")
@@ -96,8 +96,9 @@ Application personnelle et non commerciale de statistiques de rugby à XV mascul
 
 ## Fonctionnement
 
-- `collecteur.py` construit chaque nuit les fichiers de `donnees/` (planification : `.github/workflows/collecte.yml`).
-- `rapport/rapport.md` décrit la dernière collecte.
+- `collecteur.py` construit chaque nuit les fichiers de `donnees/` (planification : `.github/workflows/collecte.yml`) : matchs, équipes, classements officiels, joueurs, fiches de match et records.
+- `actualites.py` lit une fois par jour les flux RSS d'éditeurs dont les conditions ont été lues ; seuls le titre, la date, l'image du flux, le lien et la source sont gardés, jamais le texte des articles.
+- `rapport/rapport.md` et `rapport/actualites.md` décrivent la dernière collecte.
 - `etat/` garde la mémoire du collecteur entre deux passages.
 
 ## Sources et licences
@@ -106,8 +107,9 @@ Application personnelle et non commerciale de statistiques de rugby à XV mascul
 |---|---|---|
 | [Highlightly Rugby API](https://highlightly.net) | Résultats, programme, classements officiels et feuilles de match depuis 2020. **Fichiers chiffrés** (`donnees/*.json` sauf `index.json`, `etat/hl-*.json`) : usage dans sa propre application, sans redistribution | Conditions Highlightly |
 | [rugby-data](https://github.com/transientlunatic/rugby-data) (Daniel Williams et contributeurs) | Historique des matchs depuis 1871, nombre d'essais, compositions des saisons passées | Licence MIT du projet |
+| Le Figaro, BBC Sport, RTÉ, SA Rugby Magazine, Olé | Titres d'actualités (flux RSS), **fichier chiffré**, usage personnel, lien vers l'article et crédit de la source | Conditions de chaque éditeur |
 
-Aucun classement n'est calculé : seuls les classements publiés sont repris. Aucun lien avec les ligues, fédérations ou clubs cités, dont les noms sont utilisés à titre descriptif.
+Aucun classement n'est calculé : seuls les classements publiés sont repris. Les records affichés sont calculés dans les données disponibles, sur la période indiquée : ce ne sont pas des records officiels. Aucun lien avec les ligues, fédérations ou clubs cités, dont les noms sont utilisés à titre descriptif.
 """
 
 
@@ -523,11 +525,54 @@ def rd_tete():
         return None
 
 
+TYPES_MARQUE = {"try": "E", "penalty try": "EP", "conversion": "T", "penalty": "P", "penalty goal": "P",
+                "drop goal": "D", "drop": "D", "dropped goal": "D"}
+
+
+def ident_rd(code, jour, dom, ext):
+    return "r" + hashlib.sha1(f"{code}|{jour[:10]}|{dom}|{ext}".encode("utf-8")).hexdigest()[:10]
+
+
+def reparer_texte(t):
+    """Corrige un nom mal encodé dans la source (« CÃ©dric » -> « Cédric »)."""
+    if t and ("Ã" in t or "Â" in t):
+        try:
+            return t.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return t
+    return t
+
+
+def compo_rd(lu):
+    """[numéro, nom, entrées, sorties, jaunes, rouges] (minutes), par numéro croissant."""
+    res = []
+    for num, pj in (lu or {}).items():
+        if not isinstance(pj, dict) or not pj.get("name"):
+            continue
+        n = int(num) if str(num).isdigit() else num
+        res.append([n, reparer_texte(pj["name"]), pj.get("on") or [], pj.get("off") or [], pj.get("yellows") or [],
+                    pj.get("reds") or []])
+    res.sort(key=lambda x: (not isinstance(x[0], int), x[0] if isinstance(x[0], int) else 0))
+    return res
+
+
+def marques_rd(sc):
+    """[minute, type, joueur, valeur] ; type : E essai, EP essai de pénalité, T transformation, P pénalité, D drop."""
+    res = []
+    for e in sc or []:
+        if not isinstance(e, dict):
+            continue
+        t = str(e.get("type") or "").strip()
+        res.append([e.get("minute"), TYPES_MARQUE.get(t.lower(), t), reparer_texte(e.get("player")) or None, e.get("value")])
+    return res
+
+
 def rd_lire(dossier_json):
     """Compacte rugby-data : [code, date, domicile, extérieur, score_d, score_e, essais_d, essais_e, prefixe].
-    Joueurs : {"code|saison|équipe": {"feuilles": n, "j": {nom: [feuilles, titulaire, jaunes, rouges]}}}."""
+    Joueurs : {"code|saison|équipe": {"feuilles": n, "j": {nom: [feuilles, titulaire, jaunes, rouges]}}}.
+    Fiches : {identifiant: {"s": stade, "a": affluence, "j": journée, "d"/"e": compositions, "md"/"me": marqueurs}}."""
     res, stats = [], Counter()
-    joueurs = {}
+    joueurs, fiches = {}, {}
     for f in sorted(os.listdir(dossier_json)):
         if not f.endswith(".json"):
             continue
@@ -565,6 +610,13 @@ def rd_lire(dossier_json):
                 stats["essais_certains"] += 1
             res.append([code, jour, h["team"], a["team"], sd, se, ed, ee, prefixe])
             stats["matchs"] += 1
+            fiche = {"s": m.get("stadium") or None, "a": m.get("attendance") if isinstance(m.get("attendance"), int) else None,
+                     "j": m.get("round"), "d": compo_rd(h.get("lineup")), "e": compo_rd(a.get("lineup")),
+                     "md": marques_rd(hs), "me": marques_rd(as_)}
+            fiche = {k: v for k, v in fiche.items() if v not in (None, [], "")}
+            if any(k in fiche for k in ("d", "e", "md", "me")):
+                fiches[ident_rd(code, jour, h["team"], a["team"])] = fiche
+                stats["fiches_rugby_data"] += 1
             saison = libelle_saison(code, annee_saison(code, jour))
             for cote in (h, a):
                 lu = cote.get("lineup")
@@ -576,33 +628,37 @@ def rd_lire(dossier_json):
                 for num, pj in lu.items():
                     if not isinstance(pj, dict) or not pj.get("name"):
                         continue
-                    x = g["j"].setdefault(pj["name"], [0, 0, 0, 0])
+                    x = g["j"].setdefault(reparer_texte(pj["name"]), [0, 0, 0, 0])
                     x[0] += 1
                     x[1] += 1 if str(num).isdigit() and int(num) <= 15 else 0
                     x[2] += len(pj.get("yellows") or [])
                     x[3] += len(pj.get("reds") or [])
-    return res, joueurs, stats
+    return res, joueurs, fiches, stats
 
 
 def rugby_data(etat_rd):
     """Renvoie la liste compacte, relue seulement si le dépôt a changé."""
     chemin_cache = os.path.join(ETAT, "rd-compact.json.gz")
     chemin_joueurs = os.path.join(ETAT, "rd-joueurs.json.gz")
+    chemin_fiches = os.path.join(ETAT, "rd-fiches.json.gz")
 
     def lire_caches():
         with gzip.open(chemin_cache, "rt", encoding="utf-8") as f:
             lignes = json.load(f)
-        jr = {}
+        jr, fi = {}, {}
         if os.path.exists(chemin_joueurs):
             with gzip.open(chemin_joueurs, "rt", encoding="utf-8") as f:
                 jr = json.load(f)
-        return lignes, jr
+        if os.path.exists(chemin_fiches):
+            with gzip.open(chemin_fiches, "rt", encoding="utf-8") as f:
+                fi = json.load(f)
+        return lignes, jr, fi
 
     tete = rd_tete()
-    if tete and tete == etat_rd.get("tete") and os.path.exists(chemin_cache) and os.path.exists(chemin_joueurs):
+    if tete and tete == etat_rd.get("tete") and all(os.path.exists(c) for c in (chemin_cache, chemin_joueurs, chemin_fiches)):
         J.info(f"rugby-data inchangé ({tete[:7]}) : copie locale")
-        lignes, jr = lire_caches()
-        return lignes, jr, False
+        lignes, jr, fi = lire_caches()
+        return lignes, jr, fi, False
     local = os.environ.get("RD_LOCAL")
     tmp = None
     try:
@@ -615,13 +671,13 @@ def rugby_data(etat_rd):
                            check=True, timeout=600)
             subprocess.run(["git", "-C", tmp, "sparse-checkout", "set", "json"], check=True, timeout=900)
             dossier = os.path.join(tmp, "json")
-        lignes, jr, stats = rd_lire(dossier)
+        lignes, jr, fi, stats = rd_lire(dossier)
     except Exception as e:
         J.alerte(f"rugby-data illisible ({type(e).__name__}) : copie précédente conservée")
         if os.path.exists(chemin_cache):
-            lignes, jr = lire_caches()
-            return lignes, jr, False
-        return [], {}, False
+            lignes, jr, fi = lire_caches()
+            return lignes, jr, fi, False
+        return [], {}, {}, False
     finally:
         if tmp:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -630,10 +686,12 @@ def rugby_data(etat_rd):
         json.dump(lignes, f, ensure_ascii=False, separators=(",", ":"))
     with gzip.open(chemin_joueurs, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump(jr, f, ensure_ascii=False, separators=(",", ":"))
+    with gzip.open(chemin_fiches, "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump(fi, f, ensure_ascii=False, separators=(",", ":"))
     etat_rd["tete"] = tete
     etat_rd["lu"] = datetime.now(timezone.utc).isoformat()[:16]
     J.info("rugby-data relu : " + ", ".join(f"{k}={v}" for k, v in sorted(stats.items())))
-    return lignes, jr, True
+    return lignes, jr, fi, True
 
 
 # ---------------------------------------------------------------- fusion
@@ -713,8 +771,10 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
     exemples_non_retrouves = []
     hier = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
     ecarts = []
+    lien = {}                        # identifiant du match dans l'appli -> identifiant de la fiche rugby-data
     for code, jour, dom, ext, sd, se, ed, ee, prefixe in rd:
         kd, ke = cle_rd(dom), cle_rd(ext)
+        ident = ident_rd(code, jour, dom, ext)
         for k, nom in ((kd, dom), (ke, ext)):
             if k.startswith("r:"):
                 noms_rd[k] = nom
@@ -727,6 +787,7 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
             if mid:
                 break
         if mid:
+            lien[f"h{mid}"] = ident
             v = store["matchs"][code][mid]
             if v[7] == "T" and sd is not None and (v[5], v[6]) != (sd, se):
                 corr = corrections.get((code, jour[:10], norm(dom), norm(ext)))
@@ -768,7 +829,7 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
         else:
             if (code, an) in couvert:
                 stats["rd_trou_highlightly_comble"] += 1    # match joué absent de Highlightly
-            ident = "r" + hashlib.sha1(f"{code}|{jour[:10]}|{dom}|{ext}".encode("utf-8")).hexdigest()[:10]
+            lien[ident] = ident
             matchs[code].append([ident, jour, libelle_saison(code, an), None, kd, ke,
                                  sd, se, "T" if sd is not None else "X", ed, ee, "r", None])
             stats["rd_seul"] += 1
@@ -794,7 +855,7 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
     stats["noms_appris"] = len(appris)
     stats["matchs_score_incertain"] = len(douteux)
     J.chiffres["non_retrouves"] = (non_retrouves, exemples_non_retrouves)
-    return matchs, equipes, ecarts, inconnus, cle_rd
+    return matchs, equipes, ecarts, inconnus, cle_rd, lien
 
 
 def assembler_joueurs(store, rd_joueurs, cle_rd, stats):
@@ -854,6 +915,270 @@ def assembler_joueurs(store, rd_joueurs, cle_rd, stats):
     return sortie
 
 
+# ---------------------------------------------------------------- fiches de match, statistiques de joueurs, records
+SEUIL_APPROCHE = 0.95      # « proche d'un record » : 95 % du record [toi, 28/12/2026]
+COUVERTURE_MIN = 0.80      # une saison compte pour les records de joueurs si 80 % de ses matchs ont la donnée
+POINTS_MARQUE = {"E": 5, "T": 2, "P": 3, "D": 3}
+
+
+def nom_fichier_saison(saison):
+    return re.sub(r"[^0-9A-Za-z-]+", "_", str(saison or "inconnue"))
+
+
+def construire_fiches(matchs, lien, rd_fiches, store, stats):
+    """Fiches par (compétition, saison) : {id du match dans l'appli: fiche}.
+    Compositions : [numéro, nom, entrées, sorties, jaunes, rouges, poste, pays] ; marqueurs : [minute, type, joueur, valeur]."""
+    feuilles = store.get("feuilles") or {}
+    sortie = defaultdict(dict)
+    for code, lignes in matchs.items():
+        for l in lignes:
+            mid, saison = l[0], l[2]
+            f, src = {}, []
+            rf = rd_fiches.get(lien.get(mid)) if lien.get(mid) else None
+            if rf:
+                f.update(rf)
+                src.append("r")
+            if mid.startswith("h"):
+                hf = feuilles.get(mid[1:])
+                if hf and not hf.get("vide"):
+                    src.append("h")
+                    if hf.get("arbitre"):
+                        f["arbitre"] = hf["arbitre"]
+                    if hf.get("stade") and not f.get("s"):
+                        f["s"] = hf["stade"]
+                    postes = {norm(x[1]): (x[2], x[5]) for cote in ("d", "e") for x in hf.get(cote) or []}
+                    for cote in ("d", "e"):
+                        if f.get(cote):              # composition rugby-data : on complète poste et pays
+                            f[cote] = [r[:6] + list(postes.get(norm(r[1]), (None, None))) for r in f[cote]]
+                        elif hf.get(cote):
+                            f[cote] = [[x[0], x[1], None, None, None, None, x[2], x[5]] for x in hf[cote]]
+            if f and any(k in f for k in ("d", "e", "md", "me")):
+                f["src"] = "".join(src)
+                sortie[(code, saison)][mid] = f
+                stats["fiches_de_match"] += 1
+    return sortie
+
+
+def minutes_jouees(entrees, sorties):
+    """Minutes d'après les entrées et sorties (80 minutes si pas de sortie notée) ; None si inconnu."""
+    if entrees is None:
+        return None
+    total = 0
+    for i, debut in enumerate(entrees):
+        fin = sorties[i] if i < len(sorties) else 80
+        if isinstance(debut, (int, float)) and isinstance(fin, (int, float)) and fin >= debut:
+            total += min(fin, 80) - min(debut, 80)
+    return int(total)
+
+
+NOMS_NON_JOUEURS = {"penalty", "penalty try", "pen try", "penalty trys", "essai de penalite", "team", "unknown"}
+
+
+def correspondance_noms(noms):
+    """Rapproche, dans une même équipe et une même saison, un nom abrégé (« Smith », « S. Williams ») du seul nom
+    complet compatible (« Aaron Smith », « Shane Williams »). Sans candidat unique, le nom reste tel quel (déduit)."""
+    complets = [n for n in noms if len(n.split()) >= 2 and len(n.split()[0]) > 1]
+    res = {}
+    for n in noms:
+        t = n.split()
+        if n in complets and not (len(t) == 2 and len(t[0]) == 1):
+            continue
+        cands = set()
+        lectures = [(None, t)]
+        if len(t) >= 2 and len(t[0]) == 1:
+            lectures.append((t[0], t[1:]))
+        for initiale, nom in lectures:
+            for f in complets:
+                ft = f.split()
+                if f != n and len(ft) > len(nom) and ft[-len(nom):] == nom and (initiale is None or ft[0][0] == initiale):
+                    cands.add(f)
+        if len(cands) == 1:
+            res[n] = cands.pop()
+    return res
+
+
+def statistiques_joueurs(matchs, fiches, stats):
+    """Comptes par joueur à partir des fiches des matchs terminés (scores incertains, attribués, reportés exclus).
+    Renvoie (agg, par_match, couverture)."""
+    noms_eq = defaultdict(set)
+    for code, lignes in matchs.items():
+        for l in lignes:
+            f = fiches.get((code, l[2]), {}).get(l[0]) if l[8] == "T" else None
+            for cote, cm, eq in (("d", "md", l[4]), ("e", "me", l[5])):
+                for r in (f or {}).get(cote) or []:
+                    noms_eq[(code, l[2], eq)].add(norm(r[1]))
+                for x in (f or {}).get(cm) or []:
+                    if x[2] and norm(x[2]) not in NOMS_NON_JOUEURS:
+                        noms_eq[(code, l[2], eq)].add(norm(x[2]))
+    corresp = {k: correspondance_noms(v) for k, v in noms_eq.items()}
+    stats["noms_abreges_rapproches"] = sum(len(v) for v in corresp.values())
+    noms_complets = {}
+    agg = {}            # (code, saison, équipe, nom normalisé) -> compteurs
+    par_match = []      # (code, saison, équipe, nom, id match, date, essais, points)
+    couverture = defaultdict(lambda: [0, 0, 0])   # (code, saison) -> [matchs terminés, avec compositions, avec marqueurs]
+    for code, lignes in matchs.items():
+        for l in lignes:
+            mid, jour, saison, etat = l[0], l[1], l[2], l[8]
+            if etat != "T":
+                continue
+            c = couverture[(code, saison)]
+            c[0] += 1
+            f = fiches.get((code, saison), {}).get(mid)
+            if not f:
+                continue
+            if f.get("d") and f.get("e"):
+                c[1] += 1
+            if any(x[2] for x in (f.get("md") or []) + (f.get("me") or [])):
+                c[2] += 1
+            for cote, cm, eq in (("d", "md", l[4]), ("e", "me", l[5])):
+                vus = {}
+                cm_eq = corresp.get((code, saison, eq), {})
+                for r in f.get(cote) or []:
+                    n = cm_eq.get(norm(r[1]), norm(r[1]))
+                    noms_complets.setdefault((code, saison, eq, n), r[1])
+                    x = agg.setdefault((code, saison, eq, n), {"nom": r[1], "feuilles": 0, "tit": 0, "minutes": 0,
+                                                                 "E": 0, "T": 0, "P": 0, "D": 0, "pts": 0})
+                    x["feuilles"] += 1
+                    x["tit"] += 1 if isinstance(r[0], int) and r[0] <= 15 else 0
+                    m = minutes_jouees(r[2], r[3] or [])
+                    x["minutes"] += m or 0
+                    x["min_inconnues"] = x.get("min_inconnues", 0) + (1 if m is None else 0)
+                    vus[n] = [r[1], 0, 0]
+                for minute, t, joueur, valeur in f.get(cm) or []:
+                    if not joueur or t not in POINTS_MARQUE or norm(joueur) in NOMS_NON_JOUEURS:
+                        continue
+                    n = cm_eq.get(norm(joueur), norm(joueur))
+                    if n != norm(joueur):
+                        stats["marques_rattachees_a_un_nom_complet"] += 1
+                    x = agg.setdefault((code, saison, eq, n), {"nom": joueur, "feuilles": 0, "tit": 0, "minutes": 0,
+                                                                 "E": 0, "T": 0, "P": 0, "D": 0, "pts": 0})
+                    pts = valeur if isinstance(valeur, int) else POINTS_MARQUE[t]
+                    x[t] += 1
+                    x["pts"] += pts
+                    v = vus.setdefault(n, [noms_complets.get((code, saison, eq, n), joueur), 0, 0])
+                    v[1] += 1 if t == "E" else 0
+                    v[2] += pts
+                for n, (nom, essais, pts) in vus.items():
+                    if essais or pts:
+                        par_match.append((code, saison, eq, nom, mid, jour[:10], essais, pts))
+    return agg, par_match, couverture
+
+
+def calculer_records(matchs, agg, par_match, couverture, equipes, aujourdhui):
+    """Records de la base par compétition (pas des records officiels) et approches à 95 %."""
+    res = {}
+    recent = (aujourdhui - timedelta(days=400)).isoformat()
+    for code, *_ in COMPETITIONS:
+        lignes = matchs.get(code, [])
+        if not lignes:
+            continue
+        cov = {s: c for (k, s), c in couverture.items() if k == code}
+        compo_ok = {s for s, c in cov.items() if c[0] and c[1] / c[0] >= COUVERTURE_MIN}
+        marq_ok = {s for s, c in cov.items() if c[0] and c[2] / c[0] >= COUVERTURE_MIN}
+        saisons_ordre = sorted({l[2] for l in lignes if l[2]})
+        en_cours = max((l[2] for l in lignes if l[2] and l[1][:10] >= recent and l[1][:10] <= aujourdhui.isoformat()),
+                       default=None)
+        actifs = {n for (k, s, eq, n), x in agg.items() if k == code and s == en_cours}
+        bloc = {"couverture_compositions": sorted(compo_ok), "couverture_marqueurs": sorted(marq_ok),
+                "saison_en_cours": en_cours, "records": [], "approches": []}
+
+        def periode(ens):
+            return {"debut": min(ens), "fin": max(ens), "saisons": len(ens)} if ens else None
+
+        def ajouter(type_, libelle, classement, per, unite, approche=None):
+            """classement : liste triée (valeur, nom, détail) ; approche : {nom normalisé: (valeur, nom)} des actifs."""
+            if not classement or classement[0][0] <= 0:
+                return
+            rec = classement[0][0]
+            bloc["records"].append({"type": type_, "libelle": libelle, "unite": unite, "valeur": rec, "periode": per,
+                                    "detenteurs": [dict(nom=n, **d) for v, n, d in classement if v == rec][:5],
+                                    "suivants": [dict(valeur=v, nom=n, **d) for v, n, d in classement[:10]]})
+            for n, (val, nom, d) in (approche or {}).items():
+                if val >= SEUIL_APPROCHE * rec:
+                    bloc["approches"].append(dict(type=type_, libelle=libelle, nom=nom, valeur=val, record=rec,
+                                                  ecart=rec - val, detenteur=(val >= rec), **d))
+
+        # joueurs, carrière (saisons couvertes seulement)
+        carr = defaultdict(lambda: {"nom": None, "feuilles": 0, "E": 0, "pts": 0, "eq": Counter()})
+        for (k, s, eq, n), x in agg.items():
+            if k != code:
+                continue
+            c = carr[n]
+            c["nom"] = c["nom"] or x["nom"]
+            if s in compo_ok:
+                c["feuilles"] += x["feuilles"]
+            if s in marq_ok:
+                c["E"] += x["E"]
+                c["pts"] += x["pts"]
+            c["eq"][eq] += x["feuilles"] or 1
+        for cle, lib, ens, un in (("feuilles", "Feuilles de match en carrière", compo_ok, "feuilles"),
+                                  ("E", "Essais en carrière", marq_ok, "essais"), ("pts", "Points en carrière", marq_ok, "points")):
+            cl = sorted(((c[cle], c["nom"], {"equipe": equipes.get(c["eq"].most_common(1)[0][0]) if c["eq"] else None})
+                         for c in carr.values()), key=lambda t: (-t[0], t[1] or ""))
+            appr = {n: (carr[n][cle], carr[n]["nom"], {}) for n in actifs if n in carr}
+            ajouter("joueur_carriere_" + cle, lib, cl, periode(ens), un, appr)
+        # joueurs, saison
+        sais = defaultdict(lambda: {"nom": None, "E": 0, "pts": 0, "eq": None})
+        for (k, s, eq, n), x in agg.items():
+            if k == code and s in marq_ok:
+                c = sais[(s, n)]
+                c["nom"], c["eq"] = c["nom"] or x["nom"], eq
+                c["E"] += x["E"]
+                c["pts"] += x["pts"]
+        for cle, lib, un in (("E", "Essais sur une saison", "essais"), ("pts", "Points sur une saison", "points")):
+            cl = sorted(((c[cle], c["nom"], {"saison": s, "equipe": equipes.get(c["eq"])}) for (s, n), c in sais.items()),
+                        key=lambda t: (-t[0], t[1] or ""))
+            appr = {n: (c[cle], c["nom"], {"saison": s}) for (s, n), c in sais.items() if s == en_cours}
+            ajouter("joueur_saison_" + cle, lib, cl, periode(marq_ok), un, appr)
+        # joueurs, match
+        for idx, lib, un in ((6, "Essais dans un match", "essais"), (7, "Points dans un match", "points")):
+            cl = sorted(((t[idx], t[3], {"match": t[4], "date": t[5], "saison": t[1], "equipe": equipes.get(t[2])})
+                         for t in par_match if t[0] == code and t[1] in marq_ok), key=lambda t: (-t[0], t[2]["date"]))
+            ajouter("joueur_match_" + ("E" if idx == 6 else "pts"), lib, cl, periode(marq_ok), un)
+        # équipes (tous les matchs terminés au score connu)
+        termines = [l for l in lignes if l[8] == "T" and l[6] is not None and l[7] is not None]
+        saisons_scores = {l[2] for l in termines if l[2]}
+        ecarts_, points_ = [], []
+        for l in termines:
+            gagnant, perdant, sg, sp = (l[4], l[5], l[6], l[7]) if l[6] >= l[7] else (l[5], l[4], l[7], l[6])
+            if sg > sp:
+                ecarts_.append((sg - sp, equipes.get(gagnant), {"match": l[0], "date": l[1][:10], "saison": l[2],
+                                                                "score": f"{l[6]}-{l[7]}", "adversaire": equipes.get(perdant)}))
+            for eq, adv, pts in ((l[4], l[5], l[6]), (l[5], l[4], l[7])):
+                points_.append((pts, equipes.get(eq), {"match": l[0], "date": l[1][:10], "saison": l[2],
+                                                       "score": f"{l[6]}-{l[7]}", "adversaire": equipes.get(adv)}))
+        ajouter("equipe_plus_large_victoire", "Plus large victoire", sorted(ecarts_, key=lambda t: (-t[0], t[2]["date"])),
+                periode(saisons_scores), "points d'écart")
+        ajouter("equipe_points_match", "Plus de points dans un match", sorted(points_, key=lambda t: (-t[0], t[2]["date"])),
+                periode(saisons_scores), "points")
+        series, en_cours_serie = [], {}
+        par_eq = defaultdict(list)
+        for l in sorted(lignes, key=lambda x: x[1]):
+            if l[8] in ("T", "D"):
+                for eq, a, b in ((l[4], l[6], l[7]), (l[5], l[7], l[6])):
+                    gagne = l[8] == "T" and a is not None and b is not None and a > b
+                    par_eq[eq].append((gagne, l[1][:10], l[2]))
+        for eq, ms in par_eq.items():
+            n, debut = 0, None
+            for gagne, jour, s in ms:
+                if gagne:
+                    n, debut = n + 1, debut or jour
+                    fin = jour
+                else:
+                    if n:
+                        series.append((n, equipes.get(eq), {"debut": debut, "fin": fin}))
+                    n, debut = 0, None
+            if n:
+                series.append((n, equipes.get(eq), {"debut": debut, "fin": fin, "en_cours": True}))
+                if ms[-1][1] >= recent:
+                    en_cours_serie[eq] = (n, equipes.get(eq), {"debut": debut})
+        ajouter("equipe_serie_victoires", "Plus longue série de victoires", sorted(series, key=lambda t: (-t[0], t[2]["debut"])),
+                periode(saisons_scores), "victoires", en_cours_serie)
+        bloc["approches"].sort(key=lambda a: (a["type"], -a["valeur"], a["nom"] or ""))
+        res[code] = bloc
+    return res
+
+
 # ---------------------------------------------------------------- programme principal
 def main():
     os.chdir(RACINE)
@@ -878,13 +1203,13 @@ def main():
             collecter_highlightly(hl, store, etat_bf, stats)
         else:
             J.alerte("Secret HIGHLIGHTLY_KEY absent : étape Highlightly sautée")
-    rd, rd_joueurs, rd_relu = rugby_data(etat_rd)
+    rd, rd_joueurs, rd_fiches, rd_relu = rugby_data(etat_rd)
 
     if etat_ok == "OK":
         ecrire_chiffre_si_change(os.path.join(ETAT, "hl-base.json"), store, sel, empreintes)
         corrections = lire_corrections()
-        matchs, equipes, ecarts, inconnus, cle_rd = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats,
-                                                              corrections)
+        matchs, equipes, ecarts, inconnus, cle_rd, lien = fusionner(store, rd, alias, etat_bf.get("faits", {}), stats,
+                                                                    corrections)
         for corr in corrections.values():
             if not corr.get("utilisee"):
                 c = corr["c"]
@@ -907,15 +1232,64 @@ def main():
             fichiers[f"matchs-{code}.json"] = e
         e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, "equipes.json"), {"v": 1, "equipes": equipes}, sel, empreintes)
         fichiers["equipes.json"] = e
+        fiches = construire_fiches(matchs, lien, rd_fiches, store, stats)
+        agg, par_match, couverture = statistiques_joueurs(matchs, fiches, stats)
         joueurs = assembler_joueurs(store, rd_joueurs, cle_rd, stats)
+        index_joueurs = {}
+        for code, par_eq in sorted(joueurs.items()):
+            for eq, par_s in sorted(par_eq.items()):
+                for saison, bloc in sorted(par_s.items(), key=lambda kv: str(kv[0]), reverse=True):
+                    for ligne in bloc["joueurs"]:
+                        x = agg.get((code, saison, eq, norm(ligne[0])))
+                        mins = x["minutes"] if x and x.get("min_inconnues", 0) < x["feuilles"] else None
+                        ligne += ([mins, x["E"], x["T"], x["P"], x["D"], x["pts"]] if x else [None] * 6)
+                        ij = index_joueurs.setdefault(norm(ligne[0]), {"nom": ligne[0], "pays": None, "naissance": None,
+                                                                         "equipes": []})
+                        ij["pays"] = ij["pays"] or ligne[4]
+                        ij["naissance"] = ij["naissance"] or ligne[2]
+                        ij["equipes"].append([code, saison, eq])
         for code, par_eq in joueurs.items():
             e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, f"joueurs-{code}.json"), {
-                "v": 1, "champs": ["nom", "poste", "naissance", "taille_cm", "pays", "feuilles_de_match",
-                                   "titularisations", "cartons_jaunes", "cartons_rouges"],
+                "v": 2, "champs": ["nom", "poste", "naissance", "taille_cm", "pays", "feuilles_de_match",
+                                   "titularisations", "cartons_jaunes", "cartons_rouges", "minutes", "essais",
+                                   "transformations", "penalites", "drops", "points"],
+                "note_stats": "Minutes, essais, transformations, pénalités, drops et points : d'après les fiches de match "
+                              "des matchs terminés (compositions et marqueurs de rugby-data) ; vides si la source n'en a pas.",
                 "sources": {"h": "Highlightly (feuilles de match)", "r": "rugby-data (compositions)"},
                 "note": "Joueurs inscrits sur au moins une feuille de match de la saison ; pas un effectif officiel.",
                 "equipes": par_eq}, sel, empreintes)
             fichiers[f"joueurs-{code}.json"] = e
+        for ij in index_joueurs.values():
+            ij["equipes"].sort(key=lambda t: (t[1] or "", t[0], t[2]), reverse=True)
+        e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, "joueurs-index.json"), {
+            "v": 1, "note": "Recherche par nom, nationalité ou club. Joueurs identifiés par leur nom : deux homonymes "
+                            "peuvent être confondus. Nationalité connue seulement si une source la donne.",
+            "joueurs": sorted(index_joueurs.values(), key=lambda j: norm(j["nom"]))}, sel, empreintes)
+        fichiers["joueurs-index.json"] = e
+        liste_fiches = defaultdict(list)
+        for (code, saison), par_m in sorted(fiches.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+            nom = f"fiches-{code}-{nom_fichier_saison(saison)}.json"
+            e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, nom), {
+                "v": 1, "competition": code, "saison": saison,
+                "champs_composition": ["numero", "nom", "entrees_minutes", "sorties_minutes", "jaunes_minutes",
+                                       "rouges_minutes", "poste", "pays"],
+                "champs_marqueurs": ["minute", "type", "joueur", "valeur"],
+                "types": {"E": "essai", "EP": "essai de pénalité", "T": "transformation", "P": "pénalité", "D": "drop"},
+                "cles": {"s": "stade", "a": "affluence", "j": "journée", "d": "composition domicile",
+                         "e": "composition extérieur", "md": "marqueurs domicile", "me": "marqueurs extérieur",
+                         "arbitre": "arbitre", "src": "sources (r rugby-data, h Highlightly)"},
+                "fiches": par_m}, sel, empreintes)
+            fichiers[nom] = e
+            liste_fiches[code].append([saison, nom, len(par_m)])
+        records = calculer_records(matchs, agg, par_match, couverture, equipes, debut.date())
+        e, _ = ecrire_chiffre_si_change(os.path.join(DONNEES, "records.json"), {
+            "v": 1, "seuil_approche": SEUIL_APPROCHE,
+            "note": "Records calculés dans les données disponibles, sur la période indiquée : ce ne sont pas des records "
+                    "officiels. Joueurs : saisons dont au moins 80 % des matchs ont compositions ou marqueurs.",
+            "competitions": records}, sel, empreintes)
+        fichiers["records.json"] = e
+        J.chiffres["records"] = records
+        J.chiffres["fiches"] = liste_fiches
         cls = {code: {s: dict(c, lignes_champs=["rang", "equipe", "joues", "victoires", "nuls", "defaites",
                                                  "points_pour", "points_contre", "points"],
                              groupes=[dict(g, lignes=[[r[0], f"h{r[1]}"] + r[2:] for r in g["lignes"]])
@@ -928,6 +1302,7 @@ def main():
         ecrire_json(os.path.join(DONNEES, "index.json"), {
             "version_collecteur": VERSION, "collecte": debut.isoformat()[:16] + "Z",
             "format_chiffrement": "h2h-tml-1", "fichiers": fichiers,
+            "fiches": {code: [[s, nom, n] for s, nom, n in lst] for code, lst in liste_fiches.items()},
             "competitions": [{"code": c[0], "nom": c[1], "zone": c[2], "type_saison": c[5],
                               "matchs": compte.get(c[0], 0)} for c in COMPETITIONS],
             "sources": ["Highlightly Rugby API (chiffré)", "rugby-data (MIT)"]}, compact=False)
@@ -967,6 +1342,17 @@ def main():
         fait = sum(1 for hid in ids for s in dispo if f"{hid}:{s}" in faits)
         r.append(f"| {nom} | {len(ls)} | {nh} | {len(ls) - nh} | {min(dates) if dates else '-'} | "
                  f"{max(fini) if fini else '-'} | {fait} / {len(dispo) * len(ids) if dispo else '?'} |")
+    r += ["", "## Fiches de match, joueurs et records", ""]
+    fi = J.chiffres.get("fiches") or {}
+    recs = J.chiffres.get("records") or {}
+    r += ["| Compétition | Saisons avec fiches | Fiches | Compositions ≥ 80 % | Marqueurs ≥ 80 % | Records | Approches (95 %) |",
+          "|---|---|---|---|---|---|---|"]
+    for code, nom, *_ in COMPETITIONS:
+        lst, rc = fi.get(code, []), recs.get(code) or {}
+        cc, cm = rc.get("couverture_compositions") or [], rc.get("couverture_marqueurs") or []
+        r.append(f"| {nom} | {len(lst)} | {sum(x[2] for x in lst)} | {(cc[0] + ' à ' + cc[-1]) if cc else '-'} | "
+                 f"{(cm[0] + ' à ' + cm[-1]) if cm else '-'} | {len(rc.get('records') or [])} | {len(rc.get('approches') or [])} |")
+    r += ["", "Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont dans `donnees/records.json`, chiffré."]
     r += ["", "## Contrôles", ""]
     for k, v in sorted(stats.items()):
         if not k.startswith("hl_etat_inconnu:"):
