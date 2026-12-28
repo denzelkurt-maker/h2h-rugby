@@ -24,6 +24,7 @@ jobs:
     env:
       HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
       CODE_TML: ${{ secrets.CODE_TML }}
+      MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
     steps:
       - name: Récupérer le dépôt
         run: |
@@ -37,14 +38,19 @@ jobs:
           else
             echo "faite=non" >> "$GITHUB_OUTPUT"
           fi
-      - name: Installer l'outil de chiffrement
+      - name: Installer l'outil de chiffrement et le lecteur XML protégé
         if: steps.garde.outputs.faite == 'non'
-        run: python3 -m pip install --quiet --upgrade cryptography
+        run: python3 -m pip install --quiet --upgrade cryptography defusedxml
       - name: Lancer le collecteur
         id: collecteur
         if: steps.garde.outputs.faite == 'non'
         continue-on-error: true
         run: python3 collecteur.py
+      - name: Lire les actualités
+        id: actualites
+        if: steps.garde.outputs.faite == 'non'
+        continue-on-error: true
+        run: python3 actualites.py
       - name: Enregistrer les données et le rapport
         if: steps.garde.outputs.faite == 'non'
         run: |
@@ -58,6 +64,10 @@ jobs:
             git commit -q -m "Collecte du $(date -u +%Y-%m-%d)"
             for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 15; done
           fi
+      - name: Signaler un échec des actualités
+        if: steps.actualites.outcome == 'failure'
+        run: |
+          echo "::warning::Actualités en échec, voir rapport/actualites.md"
       - name: Signaler un échec du collecteur
         if: steps.collecteur.outcome == 'failure'
         run: |
