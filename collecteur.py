@@ -42,7 +42,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSION = "1.2.0 du 28/12/2026"
+VERSION = "1.2.1 du 28/12/2026"
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DONNEES = os.path.join(RACINE, "donnees")
 ETAT = os.path.join(RACINE, "etat")
@@ -822,6 +822,12 @@ def fusionner(store, rd, alias_manuels, faits, stats, corrections):
                 stats["rd_a_venir_non_ajoute"] += 1
                 continue
             stats["rd_doublon_probable_non_ajoute"] += 1
+            # même match sous un autre nom d'équipe : sa fiche (compositions, marqueurs) est rattachée au match Highlightly
+            cands = [c for d in (0, -1, 1)
+                     for c in idx.get((code, (date.fromisoformat(jour[:10]) + timedelta(days=d)).isoformat(), sd, se), [])]
+            if len(cands) == 1 and f"h{cands[0][0]}" not in lien:
+                lien[f"h{cands[0][0]}"] = ident
+                stats["fiches_rattachees_a_un_doublon"] += 1
             non_retrouves[(code, libelle_saison(code, an))] += 1
             if len(exemples_non_retrouves) < 25:
                 exemples_non_retrouves.append(f"{PAR_CODE[code][1]} {jour[:10]} {dom} - {ext} ({sd}-{se})"
