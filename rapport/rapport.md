@@ -1,9 +1,9 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 28/12/2026 19:30 UTC, durée 17 s
-- Version du collecteur : 1.1.0 du 22/12/2026
+- Date : 28/12/2026 20:25 UTC, durée 48 s
+- Version du collecteur : 1.2.0 du 28/12/2026
 - État : **OK**
-- Highlightly : 6 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- Highlightly : 1 requêtes, quota restant 14 sur 100, arrêt : réserve atteinte (quota restant 14)
 - rugby-data : relu (26502 matchs dans le périmètre)
 
 ## Matchs par compétition
@@ -26,17 +26,42 @@
 | Japan League One (ex-Top League) | 560 | 12 | 548 | 2022-01-08 | 2026-12-27 | 0 / 6 |
 | Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | 0 | - | - | 0 / 6 |
 
+## Fiches de match, joueurs et records
+
+| Compétition | Saisons avec fiches | Fiches | Compositions ≥ 80 % | Marqueurs ≥ 80 % | Records | Approches (95 %) |
+|---|---|---|---|---|---|---|
+| Top 14 | 22 | 2930 | 2008-09 à 2026-27 | 2008-09 à 2026-27 | 10 | 2 |
+| Pro D2 | 14 | 933 | 2022-23 à 2026-27 | 2011-12 à 2025-26 | 10 | 5 |
+| Premiership | 30 | 3832 | 1997-98 à 2026-27 | 2008-09 à 2025-26 | 10 | 1 |
+| URC (ex-Celtic League, Pro12, Pro14) | 26 | 2688 | 2008-09 à 2026-27 | 2008-09 à 2026-27 | 10 | 0 |
+| Champions Cup | 24 | 1322 | 2006-07 à 2026-27 | 2008-09 à 2026-27 | 10 | 1 |
+| Challenge Cup | 22 | 1162 | 2006-07 à 2026-27 | 2011-12 à 2026-27 | 10 | 0 |
+| Six Nations (ex-Home Nations, Five Nations) | 27 | 404 | 2000 à 2026 | 2000 à 2026 | 10 | 1 |
+| Rugby Championship (ex-Tri-Nations) | 30 | 247 | 1996 à 2025 | 2006 à 2025 | 10 | 0 |
+| Nations Championship | 0 | 0 | - | - | 0 | 0 |
+| Super Rugby | 21 | 1827 | 2009 à 2025 | 2009 à 2026 | 10 | 2 |
+| Coupe du monde | 10 | 426 | 1987 à 2023 | 2011 à 2023 | 10 | 0 |
+| Tests internationaux | 24 | 1043 | 2004 à 2026 | 2012 à 2026 | 10 | 2 |
+| Pacific Nations Cup | 0 | 0 | - | - | 0 | 0 |
+| Japan League One (ex-Top League) | 6 | 548 | 2021-22 à 2025-26 | 2021-22 à 2025-26 | 10 | 9 |
+| Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | - | - | 0 | 0 |
+
+Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont dans `donnees/records.json`, chiffré.
+
 ## Contrôles
 
 - ecarts_de_score : 11
 - feuilles_a_lire_apres : 1
 - feuilles_a_lire_avant : 1
-- hl_dates_incompletes : 4
-- hl_matchs_par_date : 24
+- fiches_de_match : 17365
+- hl_dates_incompletes : 9
+- hl_matchs_par_date : 6
 - joueurs_completes_par_l_autre_source : 3529
 - joueurs_equipes_saisons_highlightly : 67
 - joueurs_equipes_saisons_rugby_data : 3107
+- marques_rattachees_a_un_nom_complet : 67932
 - matchs_score_incertain : 11
+- noms_abreges_rapproches : 16709
 - noms_appris : 73
 - rd_a_venir_non_ajoute : 269
 - rd_doublon_probable_non_ajoute : 45
@@ -160,6 +185,6 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   2.6s  rugby-data : clonage partiel du dossier json
-  16.7s  rugby-data relu : affiches_a_determiner=50, essais_certains=13488, feuilles_rugby_data=33881, fichiers_hors_perimetre=220, matchs=26502, matchs_incomplets=24
+   0.7s  rugby-data : clonage partiel du dossier json
+  29.2s  rugby-data relu : affiches_a_determiner=50, essais_certains=13488, feuilles_rugby_data=33881, fiches_rugby_data=17349, fichiers_hors_perimetre=220, matchs=26502, matchs_incomplets=24
 ```
