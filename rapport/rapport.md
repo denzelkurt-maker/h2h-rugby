@@ -1,9 +1,9 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 28/12/2026 14:51 UTC, durée 40 s
+- Date : 28/12/2026 19:30 UTC, durée 17 s
 - Version du collecteur : 1.1.0 du 22/12/2026
 - État : **OK**
-- Highlightly : 79 requêtes, quota restant 21 sur 100, arrêt : plafond de 80 requêtes par passage atteint
+- Highlightly : 6 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
 - rugby-data : relu (26502 matchs dans le périmètre)
 
 ## Matchs par compétition
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | Top 14 | 3982 | 1225 | 2757 | 2002-06-01 | 2026-12-27 | 7 / 7 |
 | Pro D2 | 3534 | 1610 | 1924 | 2007-10-27 | 2026-12-18 | 7 / 7 |
-| Premiership | 4734 | 768 | 3966 | 1987-09-05 | 2026-12-27 | 7 / 7 |
+| Premiership | 4734 | 768 | 3966 | 1987-09-05 | 2026-12-28 | 7 / 7 |
 | URC (ex-Celtic League, Pro12, Pro14) | 3134 | 924 | 2210 | 2001-08-17 | 2026-12-27 | 7 / 7 |
 | Champions Cup | 2107 | 400 | 1707 | 1995-10-31 | 2026-12-13 | 7 / 7 |
 | Challenge Cup | 1942 | 311 | 1631 | 1996-10-12 | 2026-12-13 | 7 / 7 |
@@ -29,13 +29,10 @@
 ## Contrôles
 
 - ecarts_de_score : 11
-- feuilles_a_lire_apres : 0
-- feuilles_a_lire_avant : 54
-- feuilles_lues : 53
-- feuilles_vides : 1
-- hl_classements_lus : 10
-- hl_matchs_par_date : 44
-- hl_saisons_rattrapees : 4
+- feuilles_a_lire_apres : 1
+- feuilles_a_lire_avant : 1
+- hl_dates_incompletes : 4
+- hl_matchs_par_date : 24
 - joueurs_completes_par_l_autre_source : 3529
 - joueurs_equipes_saisons_highlightly : 67
 - joueurs_equipes_saisons_rugby_data : 3107
@@ -73,7 +70,7 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 53 ; vides : 1 ; restant à lire : 0 (sur 54)
+- lues ce passage : 0 ; vides : 0 ; restant à lire : 1 (sur 1)
 - feuilles gardées au total : 342
 
 ## Matchs rugby-data écartés comme doublons probables (45)
@@ -163,10 +160,6 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-  21.0s  Rattrapage 6n 2024 : 15 matchs (saison close)
-  21.7s  Rattrapage 6n 2023 : 15 matchs (saison close)
-  22.3s  Rattrapage 6n 2022 : 15 matchs (saison close)
-  23.1s  Rattrapage 6n 2021 : 15 matchs (saison close)
-  23.2s  rugby-data : clonage partiel du dossier json
-  38.7s  rugby-data relu : affiches_a_determiner=50, essais_certains=13488, feuilles_rugby_data=33881, fichiers_hors_perimetre=220, matchs=26502, matchs_incomplets=24
+   2.6s  rugby-data : clonage partiel du dossier json
+  16.7s  rugby-data relu : affiches_a_determiner=50, essais_certains=13488, feuilles_rugby_data=33881, fichiers_hors_perimetre=220, matchs=26502, matchs_incomplets=24
 ```
