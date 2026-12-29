@@ -12,8 +12,10 @@ Règles (conditions lues le 28/12/2026) :
 - Politique Wikimedia : User-Agent descriptif avec contact, une seule connexion, petite pause
   entre les requêtes, gzip, arrêt poli en cas de refus (429, Retry-After).
 - Rapprochement : même nom ET même date de naissance = sûr. Nom seul : accepté seulement si un
-  seul joueur de rugby porte ce nom dans tout Wikidata et que son âge colle avec les saisons
-  jouées. Date de naissance différente, ou plusieurs homonymes : écarté.
+  seul joueur de rugby porte ce nom dans tout Wikidata, que son âge colle avec les saisons
+  jouées ET qu'un de ses clubs ou sélections dans Wikidata correspond à une équipe du joueur
+  dans l'appli [toi, 29/12/2026 : option B]. Date de naissance différente, plusieurs homonymes
+  ou club non confirmé : écarté.
 
 Sorties :
 - donnees/photos.json (chiffré, même code que le reste) : photo, auteur, licence par joueur ;
@@ -35,7 +37,7 @@ from datetime import datetime, timezone
 
 import collecteur as C
 
-VERSION = "1.0.0 du 28/12/2026"
+VERSION = "1.1.0 du 29/12/2026"
 UA = ("H2HRugbyPhotosBot/" + VERSION.split()[0] +
       " (https://github.com/denzelkurt-maker/h2h-rugby; usage personnel) python-urllib")
 SPARQL = os.environ.get("WD_SPARQL", "https://query.wikidata.org/sparql")
@@ -46,6 +48,12 @@ JOUEUR_RUGBY = "Q14089670"                             # « joueur de rugby à X
 AGE_MIN, AGE_MAX = 16, 45                              # âge plausible pendant une saison jouée
 LICENCES_OK = re.compile(r"^(cc0(-1\.0)?|pd([-\w.]*)?|public domain|cc-by-([1-4]\.0|2\.5)([-\w]*)?|"
                          r"cc-by-sa-([1-4]\.0|2\.5)([-\w]*)?)$")
+
+LOT_CLUBS = 150                                        # joueurs par requête de clubs
+MOTS_VIDES = {"rugby", "club", "football", "union", "team", "national", "nationale", "equipe", "de", "du",
+              "des", "la", "le", "les", "l", "d", "the", "of", "and", "et", "fc", "f", "c", "rfc", "rc", "sc",
+              "xv", "stade", "section", "under", "u18", "u19", "u20", "u21", "u23", "a", "b", "ii", "xv",
+              "selection", "seleccion", "nazionale", "squad", "men", "s", "mens"}
 
 STATS = Counter()
 
@@ -184,9 +192,61 @@ def rapprocher(joueurs, avec_photo, porteurs):
         if naiss and ans and not any(AGE_MIN <= a - y <= AGE_MAX for y in naiss for a in ans):
             verdicts[n] = "age_incoherent"
             continue
-        resultats[n] = (q, "nom_seul" if naiss else "nom_seul_sans_date")
+        resultats[n] = (q, "nom_club" if naiss else "nom_club_sans_date")
         verdicts[n] = resultats[n][1]
     return resultats, verdicts
+
+
+# ---------------------------------------------------------------- contrôle par le club (option B)
+def jetons(texte):
+    return frozenset(m for m in C.norm(texte).split() if m not in MOTS_VIDES)
+
+
+def lire_clubs(qids):
+    """Pour chaque joueur Wikidata : noms de ses clubs et sélections (P54), avec leurs alias et
+    la ville du siège (P159) ou le lieu (P131), pour reconnaître « Pau » dans « Section paloise »."""
+    clubs = defaultdict(set)
+    liste = sorted(qids)
+    for i in range(0, len(liste), LOT_CLUBS):
+        valeurs = " ".join("wd:" + q for q in liste[i:i + LOT_CLUBS])
+        for b in sparql(f"""
+SELECT ?p ?lab WHERE {{
+  VALUES ?p {{ {valeurs} }}
+  ?p wdt:P54 ?e .
+  {{ ?e rdfs:label ?lab . }} UNION {{ ?e skos:altLabel ?lab . }}
+  UNION {{ ?e wdt:P159 ?v . ?v rdfs:label ?lab . }} UNION {{ ?e wdt:P131 ?v . ?v rdfs:label ?lab . }}
+  FILTER(LANG(?lab) IN ("en", "fr", "mul", "it", "es"))
+}}"""):
+            j = jetons(b["lab"]["value"])
+            if j:
+                clubs[b["p"]["value"].rsplit("/", 1)[-1]].add(j)
+    return clubs
+
+
+def club_confirme(noms_appli, jeux_wd):
+    """Vrai si un nom d'équipe de l'appli et un nom de club Wikidata se recouvrent entièrement
+    (l'un contient tous les mots de l'autre, mots vides retirés)."""
+    for nom in noms_appli:
+        a = jetons(nom)
+        if a and any(a <= w or w <= a for w in jeux_wd):
+            return True
+    return False
+
+
+def controler_clubs(joueurs, resultats, verdicts, noms_equipes):
+    a_controler = {n: q for n, (q, niv) in resultats.items() if niv.startswith("nom_club")}
+    if not a_controler:
+        return
+    clubs = lire_clubs(set(a_controler.values()))
+    par_nom = {C.norm(j["nom"]): j for j in joueurs}
+    for n, q in a_controler.items():
+        noms = {noms_equipes.get(e[2]) or str(e[2]).removeprefix("r:") for e in par_nom[n].get("equipes", [])}
+        if not clubs.get(q):
+            verdicts[n] = "club_inconnu"
+            del resultats[n]
+        elif not club_confirme(noms, clubs[q]):
+            verdicts[n] = "club_different"
+            del resultats[n]
 
 
 # ---------------------------------------------------------------- Commons
@@ -246,6 +306,8 @@ def main():
     joueurs = index["joueurs"]
     avec_photo, porteurs = lire_wikidata()
     resultats, verdicts = rapprocher(joueurs, avec_photo, porteurs)
+    noms_equipes = (C.lire_chiffre(os.path.join(C.DONNEES, "equipes.json"), {}) or {}).get("equipes", {})
+    controler_clubs(joueurs, resultats, verdicts, noms_equipes)
 
     fichiers = {avec_photo[q]["img"].replace(" ", "_") for q, _niv in resultats.values()}
     infos = lire_licences(fichiers) if fichiers else {}
@@ -272,8 +334,8 @@ def main():
         "note": "Crédit à afficher avec chaque photo : auteur, licence, lien vers la page Commons. "
                 "Une photo ajoutée à la main remplace toujours la photo automatique.",
         "niveaux": {"sur": "même nom et même date de naissance",
-                    "nom_seul": "seul joueur de rugby de ce nom dans Wikidata, âge cohérent avec les saisons",
-                    "nom_seul_sans_date": "seul joueur de rugby de ce nom, date de naissance inconnue"},
+                    "nom_club": "seul joueur de rugby de ce nom dans Wikidata, âge cohérent, club confirmé",
+                    "nom_club_sans_date": "seul joueur de rugby de ce nom, club confirmé, date de naissance inconnue"},
         "maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "joueurs": photos}, C.CODE, sel))
 
@@ -298,13 +360,15 @@ def main():
          f"- Wikidata : {STATS['wd_joueurs_total']} joueurs de rugby, dont {STATS['wd_joueurs_avec_photo']} avec photo",
          f"- **Photos retenues : {len(photos)}** ({100 * len(photos) / max(len(joueurs), 1):.1f} %)",
          f"  - sûres (nom + date de naissance) : {niv['sur']}",
-         f"  - nom seul, âge cohérent : {niv['nom_seul']}",
-         f"  - nom seul, date inconnue : {niv['nom_seul_sans_date']}", "",
+         f"  - nom + club confirmé, âge cohérent : {niv['nom_club']}",
+         f"  - nom + club confirmé, date inconnue : {niv['nom_club_sans_date']}", "",
          "## Écartés", "",
          "| Motif | Joueurs |", "|---|---|"]
     libelles = {"absent_ou_sans_photo": "pas trouvé dans Wikidata, ou sans photo",
                 "ambigu": "homonymes (plusieurs joueurs de ce nom)", "date_differente": "date de naissance différente",
-                "age_incoherent": "âge incohérent avec les saisons", "licence_refusee": "licence non retenue",
+                "age_incoherent": "âge incohérent avec les saisons",
+                "club_inconnu": "nom seul, aucun club dans Wikidata",
+                "club_different": "nom seul, aucun club commun", "licence_refusee": "licence non retenue",
                 "auteur_inconnu": "auteur inconnu (crédit impossible)", "format": "format d'image",
                 "fichier_introuvable": "fichier introuvable sur Commons"}
     for k, lib in libelles.items():
