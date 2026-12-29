@@ -26,6 +26,12 @@ de la collecte. Aucune clé nécessaire hormis CODE_TML.
 
 1.2.0 (29/12/2026) : comparaison des noms de clubs tolérante à l'orthographe (pluriel, suffixe,
 faute de frappe) ; liste des clubs non reconnus dans le rapport pour corriger à la main.
+1.3.0 (29/12/2026) : d'après le rapport du 29/12, les écarts restants venaient surtout de
+sélections nationales (joueur de « Romania » dont Wikidata ne donne que le club) et de clubs
+renommés (« Green Warriors Tokatsu » / « NEC Green Rockets Tokatsu »). Ajouts : une sélection
+de l'appli est confirmée par la nationalité sportive (P1532) ou la nationalité (P27) du joueur ;
+deux noms de club qui partagent au moins deux mots significatifs (4 lettres et plus) sont
+considérés comme le même club.
 """
 import difflib
 import html
@@ -42,7 +48,7 @@ from datetime import datetime, timezone
 
 import collecteur as C
 
-VERSION = "1.2.0 du 29/12/2026"
+VERSION = "1.3.0 du 29/12/2026"
 INTERVALLE_JOURS = 7                                   # une recherche par semaine
 UA = ("H2HRugbyPhotosBot/" + VERSION.split()[0] +
       " (https://github.com/denzelkurt-maker/h2h-rugby; usage personnel) python-urllib")
@@ -211,25 +217,32 @@ def jetons(texte):
 def lire_clubs(qids):
     """Pour chaque joueur Wikidata : noms de ses clubs et sélections (P54), avec leurs alias et
     la ville du siège (P159) ou le lieu (P131), pour reconnaître « Pau » dans « Section paloise »."""
-    clubs, libelles = defaultdict(set), defaultdict(set)
+    clubs, libelles, pays = defaultdict(set), defaultdict(set), defaultdict(set)
     liste = sorted(qids)
     for i in range(0, len(liste), LOT_CLUBS):
         valeurs = " ".join("wd:" + q for q in liste[i:i + LOT_CLUBS])
         for b in sparql(f"""
 SELECT ?p ?lab ?k WHERE {{
   VALUES ?p {{ {valeurs} }}
-  ?p wdt:P54 ?e .
-  {{ ?e rdfs:label ?lab . BIND("nom" AS ?k) }} UNION {{ ?e skos:altLabel ?lab . }}
-  UNION {{ ?e wdt:P159 ?v . ?v rdfs:label ?lab . }} UNION {{ ?e wdt:P131 ?v . ?v rdfs:label ?lab . }}
+  {{ ?p wdt:P54 ?e . ?e rdfs:label ?lab . BIND("nom" AS ?k) }}
+  UNION {{ ?p wdt:P54 ?e . ?e skos:altLabel ?lab . }}
+  UNION {{ ?p wdt:P54 ?e . ?e wdt:P159 ?v . ?v rdfs:label ?lab . }}
+  UNION {{ ?p wdt:P54 ?e . ?e wdt:P131 ?v . ?v rdfs:label ?lab . }}
+  UNION {{ ?p wdt:P1532|wdt:P27 ?v . ?v rdfs:label ?lab . BIND("pays" AS ?k) }}
   FILTER(LANG(?lab) IN ("en", "fr", "mul", "it", "es"))
 }}"""):
             q = b["p"]["value"].rsplit("/", 1)[-1]
+            if b.get("k", {}).get("value") == "pays":
+                j = jetons(b["lab"]["value"])
+                if j:
+                    pays[q].add(j)
+                continue
             j = jetons(b["lab"]["value"])
             if j:
                 clubs[q].add(j)
             if b.get("k") and b["lab"].get("xml:lang") in ("fr", "en"):
                 libelles[q].add(b["lab"]["value"])
-    return clubs, libelles
+    return clubs, libelles, pays
 
 
 def mots_proches(x, y):
@@ -253,12 +266,27 @@ def inclus(petit, grand):
     return all(any(mots_proches(m, g) for g in grand) for m in petit)
 
 
+def deux_mots_communs(a, b):
+    """Club renommé ou nom de sponsor changé : au moins deux mots de 4 lettres et plus en commun."""
+    return sum(1 for m in a if len(m) >= 4 and any(mots_proches(m, g) for g in b if len(g) >= 4)) >= 2
+
+
 def club_confirme(noms_appli, jeux_wd):
     """Vrai si un nom d'équipe de l'appli et un nom de club Wikidata se recouvrent entièrement
     (chaque mot de l'un a un mot proche dans l'autre, mots vides retirés)."""
     for nom in noms_appli:
         a = jetons(nom)
-        if a and any(inclus(a, w) or inclus(w, a) for w in jeux_wd):
+        if a and any(inclus(a, w) or inclus(w, a) or deux_mots_communs(a, w) for w in jeux_wd):
+            return True
+    return False
+
+
+def selection_confirmee(noms_appli, jeux_pays):
+    """Vrai si une équipe de l'appli porte le nom d'un pays dont le joueur a la nationalité
+    (sportive ou civile) selon Wikidata : « Romania » et nationalité Roumanie."""
+    for nom in noms_appli:
+        a = jetons(nom)
+        if a and any(a == p or inclus(p, a) for p in jeux_pays):
             return True
     return False
 
@@ -268,12 +296,17 @@ NON_RECONNUS = defaultdict(lambda: {"n": 0, "wd": Counter()})
 
 def controler_clubs(joueurs, resultats, verdicts, noms_equipes):
     a_controler = {n: q for n, (q, niv) in resultats.items() if niv.startswith("nom_club")}
+    STATS["confirmes_par_nationalite"] = 0
     if not a_controler:
         return
-    clubs, libelles = lire_clubs(set(a_controler.values()))
+    clubs, libelles, pays = lire_clubs(set(a_controler.values()))
     par_nom = {C.norm(j["nom"]): j for j in joueurs}
     for n, q in a_controler.items():
         noms = {noms_equipes.get(e[2]) or str(e[2]).removeprefix("r:") for e in par_nom[n].get("equipes", [])}
+        if selection_confirmee(noms, pays.get(q, ())):
+            resultats[n] = (resultats[n][0], resultats[n][1].replace("nom_club", "nom_selection"))
+            STATS["confirmes_par_nationalite"] += 1
+            continue
         if not clubs.get(q):
             verdicts[n] = "club_inconnu"
             del resultats[n]
@@ -382,7 +415,9 @@ def main():
                 "Une photo ajoutée à la main remplace toujours la photo automatique.",
         "niveaux": {"sur": "même nom et même date de naissance",
                     "nom_club": "seul joueur de rugby de ce nom dans Wikidata, âge cohérent, club confirmé",
-                    "nom_club_sans_date": "seul joueur de rugby de ce nom, club confirmé, date de naissance inconnue"},
+                    "nom_club_sans_date": "seul joueur de rugby de ce nom, club confirmé, date de naissance inconnue",
+                    "nom_selection": "seul joueur de rugby de ce nom, âge cohérent, sélection confirmée par sa nationalité",
+                    "nom_selection_sans_date": "seul joueur de rugby de ce nom, sélection confirmée, date inconnue"},
         "maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "joueurs": photos}, C.CODE, sel))
 
@@ -409,7 +444,9 @@ def main():
          f"- **Photos retenues : {len(photos)}** ({100 * len(photos) / max(len(joueurs), 1):.1f} %)",
          f"  - sûres (nom + date de naissance) : {niv['sur']}",
          f"  - nom + club confirmé, âge cohérent : {niv['nom_club']}",
-         f"  - nom + club confirmé, date inconnue : {niv['nom_club_sans_date']}", "",
+         f"  - nom + club confirmé, date inconnue : {niv['nom_club_sans_date']}",
+         f"  - nom + sélection confirmée par la nationalité : "
+         f"{niv['nom_selection'] + niv['nom_selection_sans_date']}", "",
          "## Écartés", "",
          "| Motif | Joueurs |", "|---|---|"]
     libelles = {"absent_ou_sans_photo": "pas trouvé dans Wikidata, ou sans photo",
