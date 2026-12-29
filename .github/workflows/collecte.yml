@@ -52,6 +52,11 @@ jobs:
         if: steps.garde.outputs.faite == 'non'
         continue-on-error: true
         run: python3 actualites.py
+      - name: Chercher les photos des joueurs (une fois par semaine)
+        id: photos
+        if: steps.garde.outputs.faite == 'non'
+        continue-on-error: true
+        run: python3 photos.py
       - name: Enregistrer les données et le rapport
         if: steps.garde.outputs.faite == 'non'
         run: |
@@ -74,6 +79,10 @@ jobs:
         if: steps.actualites.outcome == 'failure'
         run: |
           echo "::warning::Actualités en échec, voir rapport/actualites.md"
+      - name: Signaler un échec des photos
+        if: steps.photos.outcome == 'failure'
+        run: |
+          echo "::warning::Recherche des photos en échec, voir le journal de cette étape"
       - name: Signaler un échec du collecteur
         if: steps.collecteur.outcome == 'failure'
         run: |
