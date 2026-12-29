@@ -1,9 +1,9 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 29/12/2026 20:45 UTC, durée 9 s
+- Date : 29/12/2026 20:53 UTC, durée 11 s
 - Version du collecteur : 1.2.1 du 28/12/2026
 - État : **OK**
-- Highlightly : 5 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- Highlightly : 1 requêtes, quota restant 14 sur 100, arrêt : réserve atteinte (quota restant 14)
 - rugby-data : inchangé (26542 matchs dans le périmètre)
 
 ## Matchs par compétition
@@ -55,8 +55,8 @@ Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont 
 - feuilles_a_lire_avant : 137
 - fiches_de_match : 17408
 - fiches_rattachees_a_un_doublon : 60
-- hl_dates_incompletes : 5
-- hl_matchs_par_date : 18
+- hl_dates_incompletes : 9
+- hl_matchs_par_date : 17
 - joueurs_completes_par_l_autre_source : 3605
 - joueurs_equipes_saisons_highlightly : 55
 - joueurs_equipes_saisons_rugby_data : 3117
@@ -193,5 +193,5 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   1.8s  rugby-data inchangé (5d89450) : copie locale
+   0.6s  rugby-data inchangé (5d89450) : copie locale
 ```
