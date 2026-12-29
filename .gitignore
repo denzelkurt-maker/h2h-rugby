@@ -1,0 +1,3 @@
+# Fichiers temporaires de Python, jamais enregistrés
+__pycache__/
+*.pyc
