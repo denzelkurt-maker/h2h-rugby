@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 20
     env:
       CODE_TML: ${{ secrets.CODE_TML }}
+      PYTHONDONTWRITEBYTECODE: "1"   # pas de fichiers __pycache__ dans le dépôt
     steps:
       - name: Récupérer le dépôt
         run: |
@@ -35,5 +36,10 @@ jobs:
             echo "Aucun changement"
           else
             git commit -q -m "Test photos du $(date -u +%Y-%m-%d)"
-            for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 15; done
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull -q --rebase && git push -q; then ok=1; break; fi
+              sleep 15
+            done
+            if [ "$ok" != 1 ]; then echo "::error::Envoi vers le dépôt impossible après 4 essais"; exit 1; fi
           fi
