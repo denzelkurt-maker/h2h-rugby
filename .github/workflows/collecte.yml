@@ -25,6 +25,7 @@ jobs:
       HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
       CODE_TML: ${{ secrets.CODE_TML }}
       MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
+      PYTHONDONTWRITEBYTECODE: "1"   # pas de fichiers __pycache__ dans le dépôt
     steps:
       - name: Récupérer le dépôt
         run: |
@@ -62,7 +63,12 @@ jobs:
             echo "Aucun changement"
           else
             git commit -q -m "Collecte du $(date -u +%Y-%m-%d)"
-            for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 15; done
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull -q --rebase && git push -q; then ok=1; break; fi
+              sleep 15
+            done
+            if [ "$ok" != 1 ]; then echo "::error::Envoi vers le dépôt impossible après 4 essais"; exit 1; fi
           fi
       - name: Signaler un échec des actualités
         if: steps.actualites.outcome == 'failure'
