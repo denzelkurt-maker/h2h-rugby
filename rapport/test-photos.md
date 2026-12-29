@@ -1,6 +1,6 @@
-# Test des photos de joueurs (1.0.0 du 28/12/2026)
+# Test des photos de joueurs (1.1.0 du 29/12/2026)
 
-Passage du 29/12/2026 à 20:24 UTC, durée 118 s.
+Passage du 29/12/2026 à 20:35 UTC, durée 188 s.
 
 Aucun nom de joueur dans ce rapport. Détail chiffré dans `donnees/photos.json`.
 
@@ -8,10 +8,10 @@ Aucun nom de joueur dans ce rapport. Détail chiffré dans `donnees/photos.json`
 
 - Joueurs de l'appli : 17738 (dont 2418 avec date de naissance)
 - Wikidata : 27568 joueurs de rugby, dont 6088 avec photo
-- **Photos retenues : 3627** (20.4 %)
+- **Photos retenues : 3049** (17.2 %)
   - sûres (nom + date de naissance) : 722
-  - nom seul, âge cohérent : 2903
-  - nom seul, date inconnue : 2
+  - nom + club confirmé, âge cohérent : 2327
+  - nom + club confirmé, date inconnue : 0
 
 ## Écartés
 
@@ -21,6 +21,8 @@ Aucun nom de joueur dans ce rapport. Détail chiffré dans `donnees/photos.json`
 | homonymes (plusieurs joueurs de ce nom) | 62 |
 | date de naissance différente | 53 |
 | âge incohérent avec les saisons | 7 |
+| nom seul, aucun club dans Wikidata | 327 |
+| nom seul, aucun club commun | 251 |
 | licence non retenue | 10 |
 | auteur inconnu (crédit impossible) | 0 |
 | format d'image | 5 |
@@ -30,39 +32,39 @@ Aucun nom de joueur dans ce rapport. Détail chiffré dans `donnees/photos.json`
 
 | Compétition | Joueurs | Avec naissance | Photos | % |
 |---|---|---|---|---|
-| 6n | 1364 | 392 | 829 | 61 % |
-| ccup | 5215 | 1447 | 2020 | 39 % |
-| cdm | 3754 | 347 | 1462 | 39 % |
-| chal | 7044 | 1527 | 2102 | 30 % |
-| jpn | 1214 | 20 | 267 | 22 % |
-| prem | 4037 | 543 | 980 | 24 % |
-| prod2 | 1703 | 795 | 288 | 17 % |
-| sr | 2664 | 271 | 988 | 37 % |
-| tests | 5782 | 907 | 2191 | 38 % |
-| top14 | 3239 | 927 | 1394 | 43 % |
-| trc | 910 | 122 | 492 | 54 % |
-| urc | 3502 | 790 | 966 | 28 % |
+| 6n | 1364 | 392 | 806 | 59 % |
+| ccup | 5215 | 1447 | 1852 | 36 % |
+| cdm | 3754 | 347 | 1371 | 37 % |
+| chal | 7044 | 1527 | 1876 | 27 % |
+| jpn | 1214 | 20 | 200 | 16 % |
+| prem | 4037 | 543 | 900 | 22 % |
+| prod2 | 1703 | 795 | 242 | 14 % |
+| sr | 2664 | 271 | 804 | 30 % |
+| tests | 5782 | 907 | 1957 | 34 % |
+| top14 | 3239 | 927 | 1284 | 40 % |
+| trc | 910 | 122 | 454 | 50 % |
+| urc | 3502 | 790 | 835 | 24 % |
 
 ## Licences des photos retenues
 
 | Licence | Photos |
 |---|---|
-| CC BY-SA 2.0 | 1152 |
-| CC BY-SA 4.0 | 902 |
-| CC BY-SA 3.0 | 611 |
-| CC BY 2.0 | 463 |
-| CC BY 3.0 | 209 |
-| Public domain | 104 |
-| CC0 | 86 |
-| CC BY 4.0 | 61 |
-| CC BY 2.5 | 28 |
+| CC BY-SA 2.0 | 969 |
+| CC BY-SA 4.0 | 639 |
+| CC BY-SA 3.0 | 572 |
+| CC BY 2.0 | 428 |
+| CC BY 3.0 | 197 |
+| Public domain | 84 |
+| CC0 | 70 |
+| CC BY 4.0 | 52 |
+| CC BY 2.5 | 27 |
 | CC BY 3.0 nz | 5 |
 | CC BY-SA 2.5 | 4 |
 | CC BY 2.5 ar | 1 |
 | CC BY-SA 1.0 | 1 |
 
-Photos signalées « droit à l'image » sur Commons : 321
+Photos signalées « droit à l'image » sur Commons : 287
 
 ## Requêtes
 
-- Réussies : 72
+- Réussies : 81
