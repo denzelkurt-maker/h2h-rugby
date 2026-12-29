@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 29/12/2026 13:58 UTC, durée 65 s
+- Date : 29/12/2026 20:45 UTC, durée 9 s
 - Version du collecteur : 1.2.1 du 28/12/2026
 - État : **OK**
-- Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : relu (26542 matchs dans le périmètre)
+- Highlightly : 5 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- rugby-data : inchangé (26542 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -51,14 +51,12 @@ Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont 
 ## Contrôles
 
 - ecarts_de_score : 11
-- feuilles_a_lire_apres : 0
-- feuilles_a_lire_avant : 1
-- feuilles_lues : 1
+- feuilles_a_lire_apres : 137
+- feuilles_a_lire_avant : 137
 - fiches_de_match : 17408
 - fiches_rattachees_a_un_doublon : 60
-- hl_classements_lus : 15
-- hl_matchs_par_date : 38
-- hl_saisons_rattrapees : 31
+- hl_dates_incompletes : 5
+- hl_matchs_par_date : 18
 - joueurs_completes_par_l_autre_source : 3605
 - joueurs_equipes_saisons_highlightly : 55
 - joueurs_equipes_saisons_rugby_data : 3117
@@ -98,7 +96,7 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 1 ; vides : 0 ; restant à lire : 0 (sur 1)
+- lues ce passage : 0 ; vides : 0 ; restant à lire : 137 (sur 137)
 - feuilles gardées au total : 343
 
 ## Matchs rugby-data écartés comme doublons probables (61)
@@ -195,37 +193,5 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-   8.0s  Rattrapage trc 2025 : 12 matchs (saison close)
-   8.7s  Rattrapage trc 2024 : 12 matchs (saison close)
-   9.3s  Rattrapage trc 2023 : 6 matchs (saison close)
-   9.9s  Rattrapage trc 2022 : 12 matchs (saison close)
-  10.6s  Rattrapage trc 2021 : 12 matchs (saison close)
-  11.1s  Rattrapage trc 2020 : 6 matchs (saison close)
-  11.5s  Rattrapage nc 2026 : 42 matchs
-  12.1s  Rattrapage sr 2026 : 83 matchs (saison close)
-  12.7s  Rattrapage sr 2025 : 83 matchs (saison close)
-  13.4s  Rattrapage sr 2024 : 91 matchs (saison close)
-  14.1s  Rattrapage sr 2023 : 91 matchs (saison close)
-  14.7s  Rattrapage sr 2022 : 93 matchs (saison close)
-  15.5s  Rattrapage sr 2021 : 69 matchs (saison close)
-  16.1s  Rattrapage cdm 2027 : 6 matchs (saison close)
-  16.7s  Rattrapage cdm 2023 : 54 matchs (saison close)
-  17.3s  Rattrapage tests 2026 : 34 matchs (saison close)
-  18.0s  Rattrapage tests 2025 : 72 matchs (saison close)
-  18.9s  Rattrapage tests 2024 : 86 matchs (saison close)
-  19.9s  Rattrapage tests 2023 : 42 matchs (saison close)
-  20.9s  Rattrapage tests 2022 : 83 matchs (saison close)
-  21.6s  Rattrapage tests 2021 : 56 matchs (saison close)
-  22.3s  Rattrapage tests 2020 : 14 matchs (saison close)
-  22.8s  Rattrapage tests 2020 : 0 matchs
-  23.6s  Rattrapage pnc 2026 : 4 matchs (saison close)
-  24.1s  Rattrapage pnc 2025 : 11 matchs (saison close)
-  24.6s  Rattrapage pnc 2024 : 11 matchs (saison close)
-  25.2s  Rattrapage pnc 2023 : 6 matchs (saison close)
-  25.7s  Rattrapage pnc 2022 : 6 matchs (saison close)
-  27.3s  Rattrapage jpn 2026 : 152 matchs
-  29.0s  Rattrapage jpn 2025 : 120 matchs (saison close)
-  29.9s  Rattrapage jpn 2024 : 106 matchs (saison close)
-  30.2s  rugby-data : clonage partiel du dossier json
-  54.4s  rugby-data relu : affiches_a_determiner=50, essais_certains=13539, feuilles_rugby_data=33993, fiches_rugby_data=17405, fichiers_hors_perimetre=220, matchs=26542, matchs_incomplets=24
+   1.8s  rugby-data inchangé (5d89450) : copie locale
 ```
