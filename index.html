@@ -201,7 +201,7 @@ body{font-feature-settings:"tnum" 1}
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.3.1";
+const VERSION_APPLI = "0.3.2";
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -358,8 +358,8 @@ async function charger() {
   const [cls, rec] = await Promise.all([lireChiffre("classements.json").catch(() => null), lireChiffre("records.json").catch(() => null)]);
   D.cls = cls?.classements || {}; D.rec = rec?.competitions || {}; D.seuil = rec?.seuil_approche || 0.95;
   etape("Actualités et photos…", 0.88);
-  const [ac, ph, co] = await Promise.all([lireChiffre("actualites.json").catch(() => null), lireChiffre("photos.json").catch(() => null), lireChiffre("couleurs.json").catch(() => null)]);
-  D.actus = ac; D.photos = ph?.joueurs || {}; D.photosMaj = ph?.maj; D.couleurs = co?.equipes || {};
+  const [ac, ph, co, cc] = await Promise.all([lireChiffre("actualites.json").catch(() => null), lireChiffre("photos.json").catch(() => null), lireChiffre("couleurs.json").catch(() => null), lireBrut("couleurs-corrections.json", null).catch(() => null)]);
+  D.actus = ac; D.photos = ph?.joueurs || {}; D.photosMaj = ph?.maj; D.couleurs = co?.equipes || {}; D.corrCouleurs = cc?.clubs || {};
   nettoyerCache();
   etape("Prêt", 1);
 }
@@ -557,7 +557,7 @@ function tableClassement(lignes, court) {
   if (court) return `<table class="t"><thead><tr><th style="width:12%">#</th><th>Équipe</th><th class="n" style="width:14%">J</th><th class="n" style="width:16%">Pts</th></tr></thead><tbody>${lignes.map(l =>
     `<tr><td style="font-weight:700;color:${l[0] === 1 ? "var(--or)" : "var(--txt2)"}">${l[0] ?? ""}</td><th><a href="#equipe/${enc(l[1])}" style="color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:8px">${ecu(l[1], 22)}${esc(nomEq(l[1]))}</a></th><td class="n">${l[2] ?? ""}</td><td class="n" style="font-weight:700">${l[8] ?? ""}</td></tr>`).join("")}</tbody></table>`;
   return `<table class="t" style="font-size:12px"><thead><tr><th style="width:7%">#</th><th>Équipe</th><th class="n">J</th><th class="n">G</th><th class="n">N</th><th class="n">P</th><th class="n">PP</th><th class="n">PC</th><th class="n">Pts</th></tr></thead><tbody>${lignes.map(l =>
-    `<tr><td style="font-weight:700;color:${l[0] === 1 ? "var(--or)" : "var(--txt2)"}">${l[0] ?? ""}</td><th><a href="#equipe/${enc(l[1])}" style="color:var(--txt);text-decoration:none">${esc(nomEq(l[1]))}</a></th>${[2, 3, 4, 5, 6, 7].map(i => `<td class="n">${l[i] ?? ""}</td>`).join("")}<td class="n" style="font-weight:700">${l[8] ?? ""}</td></tr>`).join("")}</tbody></table>
+    `<tr><td style="font-weight:700;color:${l[0] === 1 ? "var(--or)" : "var(--txt2)"}">${l[0] ?? ""}</td><th><a href="#equipe/${enc(l[1])}" style="color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:6px">${ecu(l[1], 18)}${esc(nomEq(l[1]))}</a></th>${[2, 3, 4, 5, 6, 7].map(i => `<td class="n">${l[i] ?? ""}</td>`).join("")}<td class="n" style="font-weight:700">${l[8] ?? ""}</td></tr>`).join("")}</tbody></table>
     <p class="petit centre" style="margin:8px 0 0">J joués · G gagnés · N nuls · P perdus · PP points marqués · PC points encaissés. Bonus : non fournis par la source.</p>`;
 }
 
@@ -1043,7 +1043,7 @@ const drapeau = nom => DRAPEAUX[norm(nom)] || null;
 /* couleurs officielles du club (Wikidata, P6364) quand elles sont connues, sinon couleurs choisies d'après le nom */
 const clair = h => { const n = parseInt(String(h).slice(1, 7), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
 function couleursEq(k) {
-  const c = D.couleurs?.[k]?.couleurs;
+  const c = D.corrCouleurs?.[norm(nomBrut(k))]?.couleurs || D.couleurs?.[k]?.couleurs;   // corrections validées d'abord
   if (c && c.length) { const c1 = c[0], c2 = c[1] || (clair(c1) ? "#1A1A1A" : "#FFFFFF"); return clair(c1) && c[1] && !clair(c[1]) ? [c[1], c1] : [c1, c2]; }
   return PALETTE[hash(nomEq(k)) % PALETTE.length];
 }
