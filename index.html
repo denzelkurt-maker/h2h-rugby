@@ -96,7 +96,9 @@ input.champ,select.champ{width:100%;min-height:48px;background:var(--creux);bord
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.1.0";
+const VERSION_APPLI = "0.1.1";
+const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
+const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
 const CACHE = "h2h-rugby-donnees";
 const LS_CODE = "h2h-code";                 // partagé avec l'appli Tennis (même code)
@@ -590,7 +592,7 @@ async function joueursEquipe(k, code) {
     box.innerHTML = `<h2 class="h2">Joueurs · ${esc(nomComp(code))}</h2><p class="legende">Inscrits sur au moins une feuille de match (pas un effectif officiel)</p>
       <select class="champ" id="saisonJ" aria-label="Saison">${saisons.map(x => `<option ${x === s ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
       <table class="t" style="margin-top:8px"><thead><tr><th>Joueur</th><th class="n">Feuil.</th><th class="n">Titu.</th><th class="n">Essais</th><th class="n">Pts</th></tr></thead><tbody>
-      ${liste.slice(0, nAff).map(p => `<tr><th style="font-weight:600"><a href="#joueur/${enc(p[0])}" style="color:var(--txt);text-decoration:none">${esc(p[0])}</a>${p[I("poste")] || p[I("naissance")] ? `<div class="petit">${esc(p[I("poste")] || "")}${p[I("naissance")] ? (p[I("poste")] ? " · " : "") + age(p[I("naissance")]) + " ans" : ""}</div>` : ""}</th>
+      ${liste.slice(0, nAff).map(p => `<tr><th style="font-weight:600"><a href="#joueur/${enc(p[0])}" style="color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:10px">${vignette(p[0], 40)}<span style="display:flex;flex-direction:column;min-width:0"><span>${esc(p[0])}</span>${p[I("poste")] || p[I("naissance")] ? `<span class="petit" style="font-weight:500">${esc(poste(p[I("poste")]))}${p[I("naissance")] ? (p[I("poste")] ? " · " : "") + age(p[I("naissance")]) + " ans" : ""}</span>` : ""}</span></a></th>
         <td class="n">${p[I("feuilles_de_match")] ?? ""}</td><td class="n">${p[I("titularisations")] ?? ""}</td><td class="n">${p[I("essais")] ?? ""}</td><td class="n" style="font-weight:700">${p[I("points")] ?? ""}</td></tr>`).join("")}</tbody></table>
       ${liste.length > nAff ? `<button class="lien" id="plusJ">Les ${liste.length} joueurs ›</button>` : ""}`;
     $("#saisonJ").onchange = e => { sessionStorage.setItem("saisonJ-" + k + code, e.target.value); joueursEquipe(k, code); };
@@ -704,7 +706,7 @@ async function vueMatch(code, id) {
     const l = (cote === "d" ? fiche.d : fiche.e) || [];
     $("#compo").innerHTML = l.map(p => { const entre = (p[2] || []).filter(v => v > 0), sort = p[3] || [];
       const mvt = [...sort.map(v => `▼ ${v}'`), ...entre.map(v => `▲ ${v}'`)].join(" ");
-      return `<a class="ligne" href="#joueur/${enc(p[1])}" style="padding:7px 0;font-size:13px"><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:7px;background:${p[0] <= 15 ? "var(--trait)" : "var(--creux)"};display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${p[0] ?? ""}</span>${esc(p[1])}${p[6] ? `<span class="petit">${esc(p[6])}</span>` : ""}</span><span class="petit" style="color:${entre.length ? "var(--v)" : "var(--gris)"};white-space:nowrap">${mvt}</span></a>`; }).join("");
+      return `<a class="ligne" href="#joueur/${enc(p[1])}" style="padding:7px 0;font-size:13px"><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:7px;background:${p[0] <= 15 ? "var(--trait)" : "var(--creux)"};display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${p[0] ?? ""}</span>${vignette(p[1], 32)}${esc(p[1])}${p[6] ? `<span class="petit">${esc(poste(p[6]))}</span>` : ""}</span><span class="petit" style="color:${entre.length ? "var(--v)" : "var(--gris)"};white-space:nowrap">${mvt}</span></a>`; }).join("");
     APP().querySelectorAll("[data-cote]").forEach(b => b.classList.toggle("on", b.dataset.cote === cote));
   };
   if ($("#compo")) { compo("d"); APP().querySelectorAll("[data-cote]").forEach(b => b.onclick = () => compo(b.dataset.cote)); }
