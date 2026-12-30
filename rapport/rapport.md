@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 30/12/2026 09:14 UTC, durée 85 s
+- Date : 30/12/2026 09:23 UTC, durée 15 s
 - Version du collecteur : 1.2.1 du 28/12/2026
 - État : **OK**
-- Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : relu (26588 matchs dans le périmètre)
+- Highlightly : 5 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
+- rugby-data : inchangé (26588 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -52,13 +52,11 @@ Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont 
 
 - ecarts_de_score : 12
 - feuilles_a_lire_apres : 74
-- feuilles_a_lire_avant : 137
-- feuilles_lues : 60
-- feuilles_vides : 3
+- feuilles_a_lire_avant : 74
 - fiches_de_match : 17889
 - fiches_rattachees_a_un_doublon : 60
-- hl_classements_lus : 7
-- hl_matchs_par_date : 21
+- hl_dates_incompletes : 5
+- hl_matchs_par_date : 2
 - joueurs_completes_par_l_autre_source : 3602
 - joueurs_equipes_saisons_highlightly : 78
 - joueurs_equipes_saisons_rugby_data : 3202
@@ -99,7 +97,7 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 60 ; vides : 3 ; restant à lire : 74 (sur 137)
+- lues ce passage : 0 ; vides : 0 ; restant à lire : 74 (sur 74)
 - feuilles gardées au total : 403
 
 ## Matchs rugby-data écartés comme doublons probables (61)
@@ -196,6 +194,5 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-  27.3s  rugby-data : clonage partiel du dossier json
-  67.5s  rugby-data relu : affiches_a_determiner=50, essais_certains=14197, feuilles_rugby_data=35110, fiches_rugby_data=17847, fichiers_hors_perimetre=291, matchs=26588, matchs_incomplets=24
+   3.4s  rugby-data inchangé (17d96ef) : copie locale
 ```
