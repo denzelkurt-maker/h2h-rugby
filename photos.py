@@ -32,6 +32,10 @@ renommés (« Green Warriors Tokatsu » / « NEC Green Rockets Tokatsu »). Ajou
 de l'appli est confirmée par la nationalité sportive (P1532) ou la nationalité (P27) du joueur ;
 deux noms de club qui partagent au moins deux mots significatifs (4 lettres et plus) sont
 considérés comme le même club.
+1.4.0 (30/12/2026) : couleurs officielles des clubs, lues dans Wikidata (propriété « couleur »,
+P6364, et code couleur P465 ; CC0), pour colorer les écussons de l'appli à la place d'un logo
+(les logos sont protégés). Écrit donnees/couleurs.json (chiffré). Un club n'est coloré que s'il
+est retrouvé sans ambiguïté.
 """
 import difflib
 import html
@@ -48,7 +52,7 @@ from datetime import datetime, timezone
 
 import collecteur as C
 
-VERSION = "1.3.0 du 29/12/2026"
+VERSION = "1.4.0 du 30/12/2026"
 INTERVALLE_JOURS = 7                                   # une recherche par semaine
 UA = ("H2HRugbyPhotosBot/" + VERSION.split()[0] +
       " (https://github.com/denzelkurt-maker/h2h-rugby; usage personnel) python-urllib")
@@ -362,6 +366,60 @@ def licence_ok(info):
     return True, "ok"
 
 
+# ---------------------------------------------------------------- couleurs des clubs (1.4.0)
+RUGBY_XV = "Q5849"                                   # sport : rugby à XV
+EXCLUS_COULEURS = re.compile(r"\b(women|womens|feminin|feminine|femmes|ladies|u18|u19|u20|u21|u23|academy|espoirs|sevens|a team)\b")
+
+
+def couleurs_clubs(noms_equipes):
+    """Couleurs officielles (dans l'ordre déclaré) des équipes de l'appli. Rapprochement par le nom
+    (libellés et alias) ou, à défaut, par la ville du siège, et seulement si un seul club correspond."""
+    clubs = {}
+    for b in sparql(f"""
+SELECT ?c ?lab ?k ?hex ?ord WHERE {{
+  ?c wdt:P641 wd:{RUGBY_XV} ; p:P6364 ?st .
+  ?st ps:P6364 ?col . ?col wdt:P465 ?hex .
+  OPTIONAL {{ ?st pq:P1545 ?ord . }}
+  {{ ?c rdfs:label ?lab . BIND("nom" AS ?k) }} UNION {{ ?c skos:altLabel ?lab . BIND("nom" AS ?k) }}
+  UNION {{ ?c wdt:P159 ?v . ?v rdfs:label ?lab . BIND("ville" AS ?k) }}
+  FILTER(LANG(?lab) IN ("en", "fr", "mul", "it", "es"))
+}}"""):
+        q = b["c"]["value"].rsplit("/", 1)[-1]
+        x = clubs.setdefault(q, {"noms": set(), "villes": set(), "coul": {}, "exclu": False})
+        lab = b["lab"]["value"]
+        if b["k"]["value"] == "nom":
+            x["noms"].add(jetons(lab))
+            if EXCLUS_COULEURS.search(C.norm(lab)):
+                x["exclu"] = True
+        else:
+            x["villes"].add(jetons(lab))
+        hexa = "#" + b["hex"]["value"].strip().lstrip("#").upper()[:6]
+        try:
+            ordre = int(b.get("ord", {}).get("value", 99))
+        except ValueError:
+            ordre = 99
+        x["coul"][hexa] = min(ordre, x["coul"].get(hexa, 99))
+    clubs = {q: x for q, x in clubs.items() if not x["exclu"] and x["coul"]}
+    STATS["wd_clubs_colores"] = len(clubs)
+    sortie = {}
+    for cle, nom in sorted(noms_equipes.items()):
+        a = jetons(nom)
+        if not a:
+            continue
+        cands = [q for q, x in clubs.items() if any(a == w for w in x["noms"])]
+        if not cands:
+            cands = [q for q, x in clubs.items() if any(inclus(a, w) or inclus(w, a) for w in x["noms"] if w)]
+        if not cands:
+            cands = [q for q, x in clubs.items() if any(a == v for v in x["villes"])]
+        if len(set(cands)) != 1:
+            STATS["couleurs_ambigues" if cands else "couleurs_introuvables"] += 1
+            continue
+        coul = [h for h, _o in sorted(clubs[cands[0]]["coul"].items(), key=lambda kv: (kv[1], kv[0]))]
+        sortie[cle] = {"couleurs": coul[:3], "wikidata": cands[0]}
+    STATS["equipes_colorees"] = len(sortie)
+    return sortie
+
+
 # ---------------------------------------------------------------- principal
 def main():
     debut = time.time()
@@ -421,6 +479,16 @@ def main():
         "maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "joueurs": photos}, C.CODE, sel))
 
+    # couleurs officielles des clubs (indépendant des photos : une erreur ici n'annule rien)
+    try:
+        couleurs = couleurs_clubs(noms_equipes)
+        C.ecrire_json(os.path.join(C.DONNEES, "couleurs.json"), C.chiffrer({
+            "v": 1, "source": "Wikidata (CC0) : couleur officielle P6364, code couleur P465",
+            "maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "equipes": couleurs}, C.CODE, sel))
+    except Exception as e:  # noqa: BLE001
+        print(f"couleurs des clubs : échec ({e})")
+        STATS["couleurs_echec"] += 1
+
     # rapport : chiffres seulement
     par_comp = defaultdict(Counter)
     for j in joueurs:
@@ -476,6 +544,11 @@ def main():
     for cle, x in sorted(NON_RECONNUS.items(), key=lambda kv: (-kv[1]["n"], kv[0]))[:60]:
         wd = ", ".join(f"{k} ({v})" for k, v in x["wd"].most_common(6)).replace("|", "/")
         L.append(f"| {cle.replace('|', '/')} | {x['n']} | {wd} |")
+    L += ["", "## Couleurs des clubs (écussons)", "",
+          f"- Clubs de rugby à XV colorés dans Wikidata : {STATS['wd_clubs_colores']}",
+          f"- Équipes de l'appli colorées : {STATS['equipes_colorees']} sur {len(noms_equipes)}",
+          f"- Ambiguës (plusieurs clubs possibles) : {STATS['couleurs_ambigues']} · introuvables : {STATS['couleurs_introuvables']}"
+          + (" · **échec de la lecture**" if STATS["couleurs_echec"] else "")]
     L += ["", "## Requêtes", "", f"- Réussies : {STATS['requetes_ok']}"]
     for k, v in sorted(STATS.items()):
         if k.startswith("http_") or k == "erreurs_reseau":

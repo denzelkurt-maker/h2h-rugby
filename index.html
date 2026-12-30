@@ -201,7 +201,7 @@ body{font-feature-settings:"tnum" 1}
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.3.0";
+const VERSION_APPLI = "0.3.1";
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -245,7 +245,12 @@ function ecu(cle, taille = 40) {
   const nom = nomEq(cle); const [c1, c2] = PALETTE[hash(nom) % PALETTE.length];
   return `<span class="ecu" style="width:${taille}px;height:${taille}px;border-radius:${Math.round(taille * .3)}px;background:${c1};border-color:${c2};border-width:${taille > 30 ? 3 : 2}px;font-size:${Math.round(taille * .32)}px">${esc(initiales(nom))}</span>`;
 }
-const nomEq = k => D.eq[k] || String(k || "?").replace(/^r:/, "").replace(/\b\w/g, c => c.toUpperCase());
+const NATIONS_FR = {"england": "Angleterre", "wales": "Pays de Galles", "ireland": "Irlande", "scotland": "Écosse", "italy": "Italie", "new zealand": "Nouvelle-Zélande",
+  "australia": "Australie", "south africa": "Afrique du Sud", "argentina": "Argentine", "japan": "Japon", "fiji": "Fidji", "romania": "Roumanie", "georgia": "Géorgie",
+  "united states": "États-Unis", "usa": "États-Unis", "spain": "Espagne", "russia": "Russie", "chile": "Chili", "namibia": "Namibie", "germany": "Allemagne",
+  "belgium": "Belgique", "netherlands": "Pays-Bas", "brazil": "Brésil", "south korea": "Corée du Sud", "switzerland": "Suisse", "poland": "Pologne", "kenya": "Kenya"};
+const nomBrut = k => D.eq[k] || String(k || "?").replace(/^r:/, "").replace(/\b\w/g, c => c.toUpperCase());
+const nomEq = k => { const n = nomBrut(k); return NATIONS_FR[norm(n)] || n; };
 const nomComp = code => (D.compIdx[code]?.nom || code).replace(/\s*\(ex-[^)]*\)/, "");
 const cyc = (v, a, b) => v === a ? b : a;
 
@@ -353,8 +358,8 @@ async function charger() {
   const [cls, rec] = await Promise.all([lireChiffre("classements.json").catch(() => null), lireChiffre("records.json").catch(() => null)]);
   D.cls = cls?.classements || {}; D.rec = rec?.competitions || {}; D.seuil = rec?.seuil_approche || 0.95;
   etape("Actualités et photos…", 0.88);
-  const [ac, ph] = await Promise.all([lireChiffre("actualites.json").catch(() => null), lireChiffre("photos.json").catch(() => null)]);
-  D.actus = ac; D.photos = ph?.joueurs || {}; D.photosMaj = ph?.maj;
+  const [ac, ph, co] = await Promise.all([lireChiffre("actualites.json").catch(() => null), lireChiffre("photos.json").catch(() => null), lireChiffre("couleurs.json").catch(() => null)]);
+  D.actus = ac; D.photos = ph?.joueurs || {}; D.photosMaj = ph?.maj; D.couleurs = co?.equipes || {};
   nettoyerCache();
   etape("Prêt", 1);
 }
@@ -582,7 +587,8 @@ function vueComp(code, saison, jSel) {
   let h = `<div class="pile" style="padding-top:14px"><section class="hero" style="--h1:${cc};--h2:#0B1730" data-sec="Compétition">${terrain()}
     <div style="display:flex;align-items:center;gap:14px">${embleme(code, 56)}<div><div class="sur">${esc(D.compIdx[code]?.zone || "")}</div><div class="gt">${esc(nomComp(code))}</div><div style="color:rgba(255,255,255,.8);font-size:13px;margin-top:2px">Saison ${esc(saison || "")}</div></div></div></section>`;
   h += `<section class="carte" data-sec="Choix de la compétition" style="display:flex;flex-direction:column;gap:10px">`;
-  h += puces(zones.map(z => [z, z]), zone, "data-zone");
+  const ZONES = {"France": "🇫🇷", "Angleterre": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "Celtes": "☘️", "Europe": "🇪🇺", "Monde": "🌍", "Hémisphère Sud": "🌏", "Japon": "🇯🇵", "Amériques": "🌎", "Pacifique": "🌊"};
+  h += puces(zones.map(z => [z, (ZONES[z] ? ZONES[z] + " " : "") + z]), zone, "data-zone");
   h += puces(D.comps.filter(c => c.zone === zone && c.matchs).map(c => [c.code, nomComp(c.code)]), code, "data-comp");
   const prem = D.M.filter(m => m.code === code).map(m => m.d).sort()[0];
   h += `<div style="display:flex;gap:10px;align-items:center"><select class="champ" id="saison" aria-label="Saison" style="flex:1">${saisons.map(s => `<option ${s === saison ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
@@ -638,7 +644,9 @@ function choisirEquipe(titre, ok) {
   const rendre = () => {
     const q = norm(m.querySelector("#q").value);
     const l = q ? tous.filter(x => x.c.includes(q)).slice(0, 40) : recents.map(k => tous.find(x => x.k === k)).filter(Boolean);
-    m.querySelector("#liste").innerHTML = (q ? "" : recents.length ? `<div class="petit" style="margin:6px 0">Récentes</div>` : `<div class="vide">Tape au moins une lettre.</div>`) +
+    const nations = q ? [] : tous.filter(x => drapeau(x.n)).sort((a, b) => b.nb - a.nb).slice(0, 24);
+    m.querySelector("#liste").innerHTML = (q ? "" : (nations.length ? `<div class="petit" style="margin:8px 0 6px">Sélections nationales</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px">${nations.map(x => `<button data-k="${esc(x.k)}" class="tuile" style="padding:8px 4px;gap:4px;align-items:center"><span style="font-size:26px;line-height:1">${drapeau(x.n)}</span><span class="l" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(x.n)}</span></button>`).join("")}</div>` : "")
+      + (recents.length ? `<div class="petit" style="margin:6px 0">Récentes</div>` : `<div class="vide">Tape au moins une lettre pour chercher un club.</div>`)) +
       l.map(x => `<button class="ligne" style="width:100%;background:none;border:none;border-bottom:1px solid var(--trait);text-align:left" data-k="${esc(x.k)}"><span style="display:flex;align-items:center;gap:10px">${ecu(x.k, 30)}${esc(x.n)}</span><span class="petit">${x.nb} matchs</span></button>`).join("");
     m.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; lsEcrire(LS + "recents", JSON.stringify([k, ...recents.filter(x => x !== k)].slice(0, 12))); m.remove(); ok(k); });
   };
@@ -861,7 +869,7 @@ async function vueJoueurs() {
   try { idx = await chargerJoueursIndex(); } catch (e) { $("#zoneRech").innerHTML = `<div class="vide">Liste des joueurs indisponible.</div>`; return; }
   if (!$("#zoneRech")) return;
   const res = l => $("#resultats").innerHTML = l === null ? "" : `<section class="carte"><p class="legende" style="margin-bottom:4px">${l.length > 100 ? "100 premiers sur " + nb(l.length) : nb(l.length) + " joueur" + (l.length > 1 ? "s" : "")}</p>${l.slice(0, 100).map(j => { const e = j.equipes[0];
-    return `<a class="ligne" href="#joueur/${enc(j.nom)}"><span style="display:flex;align-items:center;gap:10px;min-width:0">${vignette(j.nom, 36)}<span class="d"><span>${esc(j.nom)}</span><span class="petit">${esc([j.pays, e ? nomEq(e[2]) + " · " + e[1] : ""].filter(Boolean).join(" · "))}</span></span></span><span class="petit">›</span></a>`; }).join("") || `<div class="vide">Aucun joueur.</div>`}</section>`;
+    return `<a class="ligne" href="#joueur/${enc(j.nom)}"><span style="display:flex;align-items:center;gap:10px;min-width:0">${vignette(j.nom, 36)}<span class="d"><span>${esc(j.nom)}</span><span class="petit">${j.pays && drapeau(j.pays) ? drapeau(j.pays) + " " : ""}${esc([j.pays, e ? nomEq(e[2]) + " · " + e[1] : ""].filter(Boolean).join(" · "))}</span></span></span><span class="petit">›</span></a>`; }).join("") || `<div class="vide">Aucun joueur.</div>`}</section>`;
   if (mode === "nom") {
     $("#zoneRech").innerHTML = `<input class="champ" id="q" type="search" placeholder="Nom du joueur" autocomplete="off" aria-label="Rechercher un joueur" value="${esc(sessionStorage.getItem("qJ") || "")}">`;
     const go = () => { const q = norm($("#q").value); sessionStorage.setItem("qJ", $("#q").value); if (q.length < 2) return res(null); const r = idx.filter(j => j.k.includes(q)); r.sort((a, b) => (b.equipes[0]?.[1] || "").localeCompare(a.equipes[0]?.[1] || "")); res(r); };
@@ -869,7 +877,7 @@ async function vueJoueurs() {
   } else if (mode === "pays") {
     const pays = [...new Set(idx.map(j => j.pays).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
     const p0 = sessionStorage.getItem("paysJ") || "";
-    $("#zoneRech").innerHTML = pays.length ? `<select class="champ" id="p" aria-label="Nationalité"><option value="">Choisir une nationalité</option>${pays.map(p => `<option ${p === p0 ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><p class="petit centre" style="margin:6px 0 0">Nationalité connue seulement quand une source la donne (saison en cours surtout).</p>` : `<div class="vide">Aucune nationalité dans les sources.</div>`;
+    $("#zoneRech").innerHTML = pays.length ? `<select class="champ" id="p" aria-label="Nationalité"><option value="">Choisir une nationalité</option>${pays.map(p => `<option value="${esc(p)}" ${p === p0 ? "selected" : ""}>${drapeau(p) ? drapeau(p) + " " : ""}${esc(p)}</option>`).join("")}</select><p class="petit centre" style="margin:6px 0 0">Nationalité connue seulement quand une source la donne (saison en cours surtout).</p>` : `<div class="vide">Aucune nationalité dans les sources.</div>`;
     const go = () => { const p = $("#p")?.value; sessionStorage.setItem("paysJ", p || ""); res(p ? idx.filter(j => j.pays === p).sort((a, b) => (b.equipes[0]?.[1] || "").localeCompare(a.equipes[0]?.[1] || "")) : null); };
     if ($("#p")) { $("#p").onchange = go; go(); }
   } else {
@@ -1030,9 +1038,15 @@ const DRAPEAUX = {"france": "🇫🇷", "england": "🏴󠁧󠁢󠁥󠁮󠁧󠁿
   "russia": "🇷🇺", "russie": "🇷🇺", "netherlands": "🇳🇱", "belgium": "🇧🇪", "belgique": "🇧🇪", "germany": "🇩🇪", "allemagne": "🇩🇪", "hong kong": "🇭🇰",
   "hong kong china": "🇭🇰", "kenya": "🇰🇪", "zimbabwe": "🇿🇼", "brazil": "🇧🇷", "bresil": "🇧🇷", "paraguay": "🇵🇾", "colombia": "🇨🇴", "south korea": "🇰🇷",
   "korea": "🇰🇷", "poland": "🇵🇱", "switzerland": "🇨🇭", "sweden": "🇸🇪", "ivory coast": "🇨🇮", "cote d ivoire": "🇨🇮", "morocco": "🇲🇦", "tunisia": "🇹🇳",
-  "madagascar": "🇲🇬", "uganda": "🇺🇬", "cook islands": "🇨🇰", "papua new guinea": "🇵🇬", "philippines": "🇵🇭", "sri lanka": "🇱🇰", "malaysia": "🇲🇾"};
+  "madagascar": "🇲🇬", "uganda": "🇺🇬", "cook islands": "🇨🇰", "papua new guinea": "🇵🇬", "philippines": "🇵🇭", "pays bas": "🇳🇱", "coree du sud": "🇰🇷", "suisse": "🇨🇭", "pologne": "🇵🇱", "sri lanka": "🇱🇰", "malaysia": "🇲🇾"};
 const drapeau = nom => DRAPEAUX[norm(nom)] || null;
-const couleursEq = k => PALETTE[hash(nomEq(k)) % PALETTE.length];
+/* couleurs officielles du club (Wikidata, P6364) quand elles sont connues, sinon couleurs choisies d'après le nom */
+const clair = h => { const n = parseInt(String(h).slice(1, 7), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
+function couleursEq(k) {
+  const c = D.couleurs?.[k]?.couleurs;
+  if (c && c.length) { const c1 = c[0], c2 = c[1] || (clair(c1) ? "#1A1A1A" : "#FFFFFF"); return clair(c1) && c[1] && !clair(c[1]) ? [c[1], c1] : [c1, c2]; }
+  return PALETTE[hash(nomEq(k)) % PALETTE.length];
+}
 function ecu(cle, taille = 40) {
   const nom = nomEq(cle), d = drapeau(nom);
   if (d) return `<span class="drap" style="width:${taille}px;height:${taille}px;font-size:${Math.round(taille * .58)}px" title="${esc(nom)}">${d}</span>`;
@@ -1040,7 +1054,7 @@ function ecu(cle, taille = 40) {
   return `<svg width="${taille}" height="${Math.round(taille * 1.12)}" viewBox="0 0 40 45" style="flex:none" role="img" aria-label="${esc(nom)}"><defs><clipPath id="${id}"><path d="M20 1.5 37 6.5v14.8C37 32 29.6 39.6 20 43.5 10.4 39.6 3 32 3 21.3V6.5z"/></clipPath></defs>
     <g clip-path="url(#${id})"><rect width="40" height="45" fill="${c1}"/><path d="M40 0v45H22L40 8z" fill="${c2}" opacity=".9"/><rect width="40" height="45" fill="url(#lb)" opacity=".0"/></g>
     <path d="M20 1.5 37 6.5v14.8C37 32 29.6 39.6 20 43.5 10.4 39.6 3 32 3 21.3V6.5z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
-    <text x="20" y="27" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="13" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6" paint-order="stroke">${esc(initiales(nom))}</text></svg>`;
+    <text x="20" y="27" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="13" font-weight="800" fill="${clair(c1) ? "#111" : "#fff"}" stroke="${clair(c1) ? "rgba(255,255,255,.4)" : "rgba(0,0,0,.35)"}" stroke-width=".6" paint-order="stroke">${esc(initiales(nom))}</text></svg>`;
 }
 /* terrain de rugby stylisé (illustration de fond) */
 function terrain() {
