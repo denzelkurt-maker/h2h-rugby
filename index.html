@@ -109,6 +109,70 @@ input.champ,select.champ{width:100%;min-height:48px;background:var(--creux);bord
 .cmp td,.cmp th{text-align:center}
 .photo{width:112px;height:112px;border-radius:56px;object-fit:cover;background:var(--trait);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;font-weight:700}
 .frise{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.frise span{height:20px;border-radius:5px}
+
+/* ================= refonte visuelle 0.3.0 ================= */
+body{font-feature-settings:"tnum" 1}
+.carte{border:1px solid rgba(255,255,255,.04);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:monte .28s ease both}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h2{text-align:left;display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 6px}
+.h2::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:var(--c,var(--a))}
+.legende{text-align:left}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sec-h .h2{margin:0}
+.sec-h a{font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+/* emblème de compétition */
+.emb{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:800;color:#fff;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.comp-h{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
+.comp-h:first-child{margin-top:4px}
+.comp-h b{font-size:15px}
+.comp-h a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none}
+/* carte de match */
+.mc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--creux);border-radius:14px;padding:10px 12px 10px 16px;margin-bottom:8px;text-decoration:none;color:var(--txt);overflow:hidden}
+.mc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--a))}
+.mc .eq{display:flex;align-items:center;gap:9px;min-width:0;font-size:15px}
+.mc .eq span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .sc{font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;color:var(--txt2);text-align:right;min-width:30px}
+.mc .g .n,.mc .g.sc{font-weight:800;color:var(--txt)}
+.mc .pied{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:11.5px;color:var(--gris)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.06);color:var(--txt2)}
+.badge.fin{background:rgba(76,195,138,.14);color:#7FE0B0}
+.badge.avenir{background:rgba(76,141,255,.16);color:var(--a2)}
+.badge.alerte{background:rgba(242,196,107,.15);color:var(--or)}
+.mc .heure{font-family:'Space Grotesk',Inter,sans-serif;font-size:15px;font-weight:700;color:var(--a2);text-align:right;grid-row:1/3;grid-column:2}
+/* héros illustrés */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:18px;background:linear-gradient(145deg,var(--h1,#1B3E7C),var(--h2,#0B1730));border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.4);animation:monte .3s ease both}
+.hero .terrain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hero>*:not(.terrain){position:relative}
+.hero .sur{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.hero .gt{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;font-weight:800;line-height:1.1;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:rgba(5,10,25,.35);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 6px;text-align:center}
+.kpi b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;color:#fff}
+.kpi span{font-size:11px;color:rgba(255,255,255,.75)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}
+.vs a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;min-width:0}
+.vs .x{font-family:'Space Grotesk',Inter,sans-serif;font-size:13px;font-weight:800;color:rgba(255,255,255,.6);padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.repart{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:14px;background:rgba(0,0,0,.3)}
+.repart i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(5,10,25,.35);border:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#fff}
+/* anneau de progression */
+.app2{display:flex;align-items:center;gap:12px;background:var(--creux);border-radius:16px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:var(--txt)}
+.app2 .t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+/* actualité en grand */
+.art-une{display:block;border-radius:18px;overflow:hidden;background:var(--creux);margin-bottom:12px;text-decoration:none;color:var(--txt)}
+.art-une img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--trait)}
+.art-une .c{padding:12px}
+.art-une .tt{font-size:17px;font-weight:700;line-height:1.3}
+.src{display:inline-flex;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(242,196,107,.14);color:var(--or)}
+/* squelettes de chargement */
+.sq{border-radius:10px;background:linear-gradient(90deg,#1A2338 25%,#222C45 50%,#1A2338 75%);background-size:200% 100%;animation:lueur 1.2s infinite}
+@keyframes lueur{from{background-position:200% 0}to{background-position:-200% 0}}
+/* écrans vides illustrés */
+.vide-illu{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;color:var(--gris);font-size:13px;text-align:center}
+.vide-illu svg{width:64px;height:64px;opacity:.75}
+.drap{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#0F1628;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);flex:none;line-height:1}
+@media (prefers-reduced-motion:reduce){.carte,.hero{animation:none}.sq{animation:none}}
 </style>
 </head>
 <body>
@@ -137,7 +201,7 @@ input.champ,select.champ{width:100%;min-height:48px;background:var(--creux);bord
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.2.0";
+const VERSION_APPLI = "0.3.0";
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -408,16 +472,24 @@ function vueAccueil() {
   const parComp = {};
   for (const m of we) (parComp[m.code] ||= []).push(m);
   const ordre = D.comps.map(c => c.code).filter(c => parComp[c]);
-  let h = haut("Accueil", "Le rugby à XV en un coup d'œil");
-  h += `<div class="pile">`;
-  h += `<section class="carte une" data-sec="Matchs de la période"><div class="petit centre" style="letter-spacing:.08em;text-transform:uppercase">Du ${dateFr(deb, false)} au ${dateFr(fin, false)}</div>`;
-  if (!ordre.length) h += `<div class="vide">Aucun match sur cette période.</div>`;
+  const suiviesH = lsJson(LS + "suivies", []);
+  const proSuivi = suiviesH.map(prochain).filter(Boolean).sort((a, b) => a.d < b.d ? -1 : 1)[0];
+  const nbFaits = we.filter(m => !av(m) && Number.isInteger(m.sd)).length, nbAvenir = we.filter(av).length;
+  let h = `<div class="pile" style="padding-top:14px"><section class="hero" data-sec="La semaine">${terrain()}
+    <div class="sur">Du ${dateFr(deb, false)} au ${dateFr(fin, false)}</div><div class="gt" style="margin-top:4px">Le rugby à XV<br>en un coup d'œil</div>
+    <div class="kpis"><div class="kpi"><b>${nbFaits}</b><span>résultats</span></div><div class="kpi"><b>${nbAvenir}</b><span>matchs à venir</span></div><div class="kpi"><b>${ordre.length}</b><span>compétitions</span></div></div>
+    ${proSuivi ? `<a href="#duel/${enc(proSuivi.dom)}/${enc(proSuivi.ext)}" style="display:block;margin-top:14px;padding:12px;border-radius:16px;background:rgba(5,10,25,.4);border:1px solid rgba(255,255,255,.1);text-decoration:none;color:#fff">
+      <div class="sur" style="margin-bottom:8px">Prochain match de tes équipes · ${esc(quand(proSuivi.d))}</div>
+      <div class="vs"><span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-width:0">${ecu(proSuivi.dom, 40)}<span>${esc(nomEq(proSuivi.dom))}</span></span><span class="x">VS</span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-width:0">${ecu(proSuivi.ext, 40)}<span>${esc(nomEq(proSuivi.ext))}</span></span></div></a>` : ""}</section>`;
+  h += `<section class="carte" data-sec="Matchs de la période"><h2 class="h2">Matchs de la période</h2>`;
+  if (!ordre.length) h += videIllu("Aucun match sur cette période.");
   for (const c of ordre) {
     const l = parComp[c].slice().sort((a, b) => a.d < b.d ? -1 : 1);
     const faits = l.filter(m => !av(m)), avenir = l.filter(m => av(m));
-    h += `<h2 class="h2" style="margin-top:12px">${esc(nomComp(c))}</h2>`;
-    h += faits.map(m => ligneMatch(m)).join("");
-    if (avenir.length) h += avenir.map(m => `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>`).join("");
+    const tousC = [...faits, ...avenir], ouvert = sessionStorage.getItem("ouvert-" + c) === "1";
+    h += `<div class="comp-h">${embleme(c, 30)}<b>${esc(nomComp(c))}</b><a href="#comp/${c}">Classement ›</a></div>`;
+    h += tousC.slice(0, ouvert ? 99 : 4).map(m => carteMatch(m, true)).join("");
+    if (tousC.length > 4) h += `<button class="lien" data-ouvrir="${c}" style="margin:-2px 0 6px;padding:6px">${ouvert ? "Réduire" : "Voir les " + (tousC.length - 4) + " autres matchs"} ›</button>`;
   }
   h += `</section>`;
   // mes équipes
@@ -438,14 +510,14 @@ function vueAccueil() {
   for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code});
   app.sort((a, b) => (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record) || b.valeur - a.valeur);
   h += `<section class="carte"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels)</p>`;
-  h += app.length ? app.slice(0, 6).map(carteApproche).join("") : `<div class="vide">Aucun joueur ni équipe en approche d'un record.</div>`;
+  h += app.length ? app.slice(0, 6).map(carteApproche).join("") : videIllu("Aucun joueur ni équipe en approche d'un record.");
   if (app.length > 6) h += `<a class="lien" href="#joueurs">Tous les records en approche (${app.length}) ›</a>`;
   h += `</section>`;
   // classements
   const enCours = Object.entries(D.cls).map(([code, par]) => { const s = Object.keys(par).sort().reverse()[0]; return {code, s, c: par[s]}; })
     .filter(x => x.c && !x.c.final && x.c.groupes?.length === 1).sort((a, b) => (D.comps.findIndex(c => c.code === a.code)) - (D.comps.findIndex(c => c.code === b.code)));
   for (const x of enCours.slice(0, 4)) {
-    h += `<section class="carte"><h2 class="h2">${esc(nomComp(x.code))}</h2><p class="legende">Classement officiel au ${dateFr(x.c.lu)} · source : ${esc(x.c.source || "Highlightly")}</p>`;
+    h += `<section class="carte" style="--c:${compCoul(x.code)}"><div class="comp-h" style="margin-top:0">${embleme(x.code, 30)}<b style="font-size:17px">${esc(nomComp(x.code))}</b></div><p class="legende">Classement officiel au ${dateFr(x.c.lu)} · source : ${esc(x.c.source || "Highlightly")}</p>`;
     h += tableClassement(x.c.groupes[0].lignes.slice(0, 5), true);
     h += `<a class="lien" href="#comp/${x.code}/${enc(x.s)}">Classement complet ›</a></section>`;
   }
@@ -457,12 +529,13 @@ function vueAccueil() {
   else {
     h += puces(dispo.map(r => [r, r]), rub, "data-rubrique") + `<div style="height:12px"></div>`;
     const l = articles(rub);
-    h += l.length ? l.slice(0, 5).map(carteArticle).join("") : `<div class="vide">Aucun article.</div>`;
+    h += l.length ? l.slice(0, 5).map((a, i) => carteArticle(a, i === 0)).join("") : videIllu("Aucun article.");
     h += `<a class="lien" href="#actus">Toutes les actus ›</a>`;
   }
   h += `</section></div>`;
   APP().innerHTML = h;
   APP().querySelectorAll("[data-rubrique]").forEach(b => b.onclick = () => { lsEcrire(LS + "rubrique", b.dataset.rubrique); vueAccueil(); });
+  APP().querySelectorAll("[data-ouvrir]").forEach(b => b.onclick = () => { const k = "ouvert-" + b.dataset.ouvrir; sessionStorage.getItem(k) === "1" ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, "1"); const y = SC().scrollTop; vueAccueil(); SC().scrollTop = y; });
   APP().querySelectorAll("[data-choisir-suivie]").forEach(b => b.onclick = () => choisirEquipe("Équipe à suivre", k => { const s = lsJson(LS + "suivies", []); if (!s.includes(k)) s.push(k); lsEcrire(LS + "suivies", JSON.stringify(s)); vueAccueil(); }));
 }
 function carteApproche(a) {
@@ -505,8 +578,10 @@ function vueComp(code, saison, jSel) {
   saison = saison && saisons.includes(saison) ? saison : saisonCourante(code) || saisons[0];
   const zone = D.compIdx[code]?.zone;
   const zones = [...new Set(D.comps.filter(c => c.matchs).map(c => c.zone))];
-  let h = haut("Compétitions", esc(nomComp(code)) + (saison ? " · saison " + esc(saison) : ""));
-  h += `<div class="pile"><section class="carte" data-sec="Choix de la compétition" style="display:flex;flex-direction:column;gap:10px">`;
+  const cc = compCoul(code);
+  let h = `<div class="pile" style="padding-top:14px"><section class="hero" style="--h1:${cc};--h2:#0B1730" data-sec="Compétition">${terrain()}
+    <div style="display:flex;align-items:center;gap:14px">${embleme(code, 56)}<div><div class="sur">${esc(D.compIdx[code]?.zone || "")}</div><div class="gt">${esc(nomComp(code))}</div><div style="color:rgba(255,255,255,.8);font-size:13px;margin-top:2px">Saison ${esc(saison || "")}</div></div></div></section>`;
+  h += `<section class="carte" data-sec="Choix de la compétition" style="display:flex;flex-direction:column;gap:10px">`;
   h += puces(zones.map(z => [z, z]), zone, "data-zone");
   h += puces(D.comps.filter(c => c.zone === zone && c.matchs).map(c => [c.code, nomComp(c.code)]), code, "data-comp");
   const prem = D.M.filter(m => m.code === code).map(m => m.d).sort()[0];
@@ -514,11 +589,11 @@ function vueComp(code, saison, jSel) {
     <span class="petit" style="white-space:nowrap">${nb(D.compIdx[code].matchs)} matchs${prem ? " depuis " + prem.slice(0, 4) : ""}</span></div></section>`;
   // classement
   const c = D.cls[code]?.[saison];
-  h += `<section class="carte"><h2 class="h2">Classement officiel</h2>`;
+  h += `<section class="carte" style="--c:${cc}"><h2 class="h2">Classement officiel</h2>`;
   if (c) {
     h += `<p class="legende">${c.final ? "Final" : "Au " + dateFr(c.lu)} · source : ${esc(c.source || "Highlightly")}</p>`;
     for (const g of c.groupes) h += (c.groupes.length > 1 ? `<div class="petit" style="margin:12px 0 4px;font-weight:600;color:var(--txt2)">${esc(g.nom || "")}</div>` : "") + tableClassement(g.lignes, false);
-  } else h += `<div class="vide">Classement non disponible pour cette saison. Il n'est jamais recalculé.</div>`;
+  } else h += videIllu("Classement non disponible pour cette saison. Il n'est jamais recalculé.");
   h += `</section>`;
   // résultats par journée (ou par semaine)
   const ms = D.M.filter(m => m.code === code && m.s === saison).sort((a, b) => a.d < b.d ? -1 : 1);
@@ -529,11 +604,11 @@ function vueComp(code, saison, jSel) {
   if (!g) { const t = auj(); const prochainG = ms.find(m => av(m) && jourParis(m.d) >= t); const dernierT = [...ms].reverse().find(m => !av(m)); g = dernierT ? cleJ(dernierT) : prochainG ? cleJ(prochainG) : groupes[groupes.length - 1]; }
   const i = groupes.indexOf(g);
   const libG = g ? (g[0] === "J" ? (+g.slice(1) === 1 ? "1re journée" : +g.slice(1) + "e journée") : "Semaine du " + dateFr(g.slice(1), false)) : "";
-  h += `<section class="carte" data-sec="Résultats"><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:10px">
+  h += `<section class="carte" data-sec="Résultats" style="--c:${cc}"><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:10px">
     <button class="rond" style="background:var(--creux)" data-g="${esc(groupes[i - 1] || "")}" ${i > 0 ? "" : "disabled"} aria-label="Précédent">‹</button><h2 class="h2" style="margin:0">${libG}</h2>
     <button class="rond" style="background:var(--creux)" data-g="${esc(groupes[i + 1] || "")}" ${i < groupes.length - 1 ? "" : "disabled"} aria-label="Suivant">›</button></div>`;
   const lg = ms.filter(m => cleJ(m) === g);
-  h += lg.length ? lg.map(m => av(m) ? `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>` : ligneMatch(m)).join("") : `<div class="vide">Aucun match.</div>`;
+  h += lg.length ? lg.map(m => carteMatch(m, true)).join("") : videIllu("Aucun match.");
   h += `<p class="petit centre" style="margin:8px 0 0">Toucher un match ouvre sa fiche ; un match à venir, le face-à-face</p></section>`;
   // actualités de la compétition
   if (D.actus && saison === saisonCourante(code)) {
@@ -586,13 +661,16 @@ async function vueEquipe(k) {
   const b = bilan(sel, k);
   const suivies = lsJson(LS + "suivies", []);
   const rangs = rangDe(k);
-  let h = `<header class="haut" id="teteEq">${ecu(k, 56)}<div style="display:flex;flex-direction:column;flex:1;min-width:0"><span class="titre">${esc(nomEq(k))}</span>
-    ${rangs.map(r => `<span style="font-size:13px;color:var(--or)">${esc(nomComp(r.code))} · ${r.rang}${r.rang === 1 ? "er" : "e"} · ${r.pts} pts (au ${dateFr(r.lu, false)})</span>`).join("")}</div>
-    <button class="rond" id="suivre" aria-label="${suivies.includes(k) ? "Ne plus suivre" : "Suivre"}" style="color:${suivies.includes(k) ? "var(--or)" : "var(--gris)"}">★</button>
-    <button class="rond" id="autre" aria-label="Changer d'équipe">⌕</button></header><div class="pile">`;
+  const [c1] = couleursEq(k);
+  let h = `<div class="pile" style="padding-top:14px"><section class="hero" id="teteEq" data-sec="Équipe" style="--h1:${c1};--h2:#0B1730">${terrain()}
+    <div style="display:flex;align-items:center;gap:14px">${ecu(k, 64)}<div style="flex:1;min-width:0"><div class="gt" style="font-size:24px">${esc(nomEq(k))}</div>
+    <div class="chips" style="justify-content:flex-start;margin-top:8px">${rangs.map(r => `<span class="chip"><span style="color:${compCoul(r.code)}">●</span>${esc(nomComp(r.code))} · <b>${r.rang}${r.rang === 1 ? "er" : "e"}</b> · ${r.pts} pts</span>`).join("") || `<span class="chip">${tous.length} matchs dans la base</span>`}</div></div></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="suivre" style="flex:1;background:rgba(5,10,25,.4);border-color:rgba(255,255,255,.15);color:${suivies.includes(k) ? "var(--or)" : "#fff"}">${suivies.includes(k) ? "★ Suivie" : "☆ Suivre"}</button>
+    <button class="btn" id="autre" style="flex:1;background:rgba(5,10,25,.4);border-color:rgba(255,255,255,.15);color:#fff">⌕ Changer</button></div></section>`;
   h += `<section class="carte" data-sec="Bilan" style="display:flex;flex-direction:column;gap:12px">`;
   h += puces([["", "Toutes"], ...comps.map(c => [c, nomComp(c)])], f.code, "data-fc");
   h += puces([[10, "10"], [20, "20"], [50, "50"], [100, "100"], [0, "Tous"]], f.n, "data-fn");
+  if (b.m) h += `<div class="repart" title="Victoires, nuls, défaites" style="margin-top:0"><i style="width:${100 * b.V / b.m}%;background:var(--v)"></i><i style="width:${100 * b.N / b.m}%;background:var(--n)"></i><i style="width:${100 * b.D / b.m}%;background:var(--d)"></i></div>`;
   h += `<div class="tuiles">${[[b.m, "matchs", "var(--txt)"], [b.V, "victoires", "var(--v)"], [b.N, b.N > 1 ? "nuls" : "nul", "var(--n)"], [b.D, "défaites", "var(--d)"], [nb(b.pp), "points marqués", "var(--a2)"], [nb(b.pc), "points encaissés", "var(--b2)"]]
     .map(([v, l, c]) => `<div class="tuile"><span class="gros" style="color:${c}">${v}</span><span class="l">${l}</span></div>`).join("")}</div>`;
   if (b.essM) h += `<p class="petit centre" style="margin:0">${nb(b.ess)} essais marqués sur les ${b.essM} matchs où la source les donne</p>`;
@@ -607,13 +685,13 @@ async function vueEquipe(k) {
   h += `<p class="petit centre" style="margin:0">Scores incertains, matchs sur tapis vert et matchs reportés : exclus des totaux.</p></section>`;
   // prochains matchs
   const avenir = tous.filter(m => av(m) && jourParis(m.d) >= auj()).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 3);
-  if (avenir.length) h += `<section class="carte"><h2 class="h2">Prochains matchs</h2>${avenir.map(m => `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span class="d"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${esc(nomComp(m.code))}${m.j ? " · J" + m.j : ""}</span></span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>`).join("")}</section>`;
+  if (avenir.length) h += `<section class="carte"><h2 class="h2">Prochains matchs</h2>${avenir.map(m => carteMatch(m)).join("")}</section>`;
   // derniers matchs
   const nAff = +(sessionStorage.getItem("nAff-" + k) || 20);
   h += `<section class="carte"><h2 class="h2">Derniers matchs</h2><p class="legende">${sel.length} matchs dans la sélection</p>${sel.slice(0, nAff).map(m => ligneListe(m, k)).join("")}
     ${sel.length > nAff ? `<button class="lien" id="plus">Afficher 20 de plus ›</button>` : ""}</section>`;
   // joueurs de la saison
-  h += `<section class="carte" id="joueursEq"><h2 class="h2">Joueurs de la saison</h2><div class="vide">Chargement…</div></section>`;
+  h += `<section class="carte" id="joueursEq"><h2 class="h2">Joueurs de la saison</h2>${[1, 2, 3, 4].map(() => `<div style="display:flex;gap:10px;align-items:center;margin:12px 0"><div class="sq" style="width:40px;height:40px;border-radius:20px"></div><div class="sq" style="height:14px;flex:1"></div></div>`).join("")}</section>`;
   // records détenus
   const recs = [];
   for (const [code, r] of Object.entries(D.rec)) for (const x of r.records || []) if (x.type.startsWith("equipe") && x.detenteurs.some(d => norm(d.nom) === norm(nomEq(k)))) recs.push({...x, code});
@@ -672,7 +750,11 @@ function vueDuel(a, b) {
   const ba = bilan(passes, a), bb = bilan(passes, b);
   const premier = passes.filter(compte).slice(-1)[0];
   const pro = tous.filter(m => av(m) && jourParis(m.d) >= auj()).sort((x, y) => x.d < y.d ? -1 : 1)[0];
-  let h = `<header class="haut" id="teteDuel"><span class="titre" style="flex:1;text-align:center;font-size:19px">${esc(nomEq(a))} · ${esc(nomEq(b))}</span><button class="rond" id="inv" aria-label="Échanger les équipes">⇄</button></header><div class="pile">`;
+  const [ca] = couleursEq(a), [cb] = couleursEq(b);
+  let h = `<div class="pile" style="padding-top:14px"><section class="hero" id="teteDuel" data-sec="Face-à-face" style="background:linear-gradient(110deg,${ca} 0%,#0B1730 50%,${cb} 100%)">${terrain()}
+    <div class="vs"><a href="#equipe/${enc(a)}">${ecu(a, 58)}<span>${esc(nomEq(a))}</span></a><button class="x" id="inv" aria-label="Échanger les équipes" style="border:none;color:#fff;cursor:pointer">⇄</button><a href="#equipe/${enc(b)}">${ecu(b, 58)}<span>${esc(nomEq(b))}</span></a></div>
+    ${ba.m ? `<div class="repart"><i style="width:${100 * ba.V / ba.m}%;background:var(--a)"></i><i style="width:${100 * ba.N / ba.m}%;background:var(--n)"></i><i style="width:${100 * bb.V / ba.m}%;background:var(--b)"></i></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:rgba(255,255,255,.85)"><span>${Math.round(100 * ba.V / ba.m)} % de victoires</span><span>${Math.round(100 * bb.V / ba.m)} % de victoires</span></div>` : ""}</section>`;
   h += `<section data-sec="Bilan" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
     <a href="#equipe/${enc(a)}" class="tuile" style="background:#16264A;text-decoration:none;align-items:center">${ecu(a, 40)}<span class="gros" style="font-size:32px;color:var(--a2)">${ba.V}</span><span class="l">victoires ${esc(nomEq(a))}</span></a>
     <div class="tuile" style="background:var(--carte);justify-content:center"><span class="l">${ba.m} matchs</span><span class="gros" style="color:var(--n)">${ba.N}</span><span class="l">${ba.N > 1 ? "nuls" : "nul"}</span>${premier ? `<span class="petit">depuis ${premier.d.slice(0, 4)}</span>` : ""}</div>
@@ -718,14 +800,14 @@ async function vueMatch(code, id) {
   if (!m) { APP().innerHTML = haut("Fiche de match", "") + `<div class="pile"><section class="carte"><div class="vide">Match introuvable.</div></section></div>`; return; }
   const titreJ = m.j ? (m.j === 1 ? "1re journée" : m.j + "e journée") : "";
   let h = `<header class="haut"><div style="display:flex;flex-direction:column"><span class="titre">Fiche de match</span><span class="sous">${esc(nomComp(code))}${titreJ ? " · " + titreJ : ""} · ${esc(m.s)}</span></div></header><div class="pile">`;
-  h += `<section class="carte une" id="teteMatch"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px">
+  h += `<section class="hero" id="teteMatch" style="--h1:${compCoul(code)};--h2:#0B1730">${terrain()}<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px">
     <a href="#equipe/${enc(m.dom)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center">${ecu(m.dom, 48)}<strong>${esc(nomEq(m.dom))}</strong></a>
     <span class="gros" style="font-size:36px">${scoreTxt(m)}</span>
     <a href="#equipe/${enc(m.ext)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center">${ecu(m.ext, 48)}<strong>${esc(nomEq(m.ext))}</strong></a></div>
     <div id="infos" class="petit centre" style="margin-top:12px;line-height:1.6;color:var(--txt2)">${quandLong(m.d)}</div>
     ${m.et !== "T" && !av(m) ? `<div class="note">${esc(ETATS[m.et] || m.et)}${m.et === "D" && m.autre ? ` : l'autre source donne ${esc(Array.isArray(m.autre) ? m.autre.join(" - ") : m.autre)}. Match exclu des statistiques.` : m.et === "F" ? " : exclu des statistiques de score." : ""}</div>` : ""}
     <a class="lien" href="#duel/${enc(m.dom)}/${enc(m.ext)}">Face-à-face ${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))} ›</a></section>`;
-  h += `<div id="fiche"><section class="carte"><div class="vide">Chargement de la fiche…</div></section></div></div>`;
+  h += `<div id="fiche">${squelette(5)}</div></div>`;
   APP().innerHTML = h;
   setMini("teteMatch", `<span class="mn">${esc(nomEq(m.dom))}</span><span class="msc">${scoreTxt(m)}</span><span class="mn" style="text-align:right">${esc(nomEq(m.ext))}</span>`);
   let fiche = null;
@@ -814,19 +896,19 @@ function vignette(nom, t) {
     : `<span style="width:${t}px;height:${t}px;border-radius:${t / 2}px;flex:none;background:var(--trait);display:inline-flex;align-items:center;justify-content:center;font-size:${Math.round(t * .36)}px;font-weight:700;color:var(--txt2)">${esc(initiales(nom))}</span>`;
 }
 async function vueJoueur(nom) {
-  let h = `<header class="haut"><span class="titre">Joueur</span></header><div class="pile" id="fj"><section class="carte"><div class="vide">Chargement…</div></section></div>`;
+  let h = `<header class="haut"><span class="titre">Joueur</span></header><div class="pile" id="fj">${squelette(4)}</div>`;
   APP().innerHTML = h;
   let idx; try { idx = await chargerJoueursIndex(); } catch (e) { idx = []; }
   const j = idx.find(x => x.nom === nom) || idx.find(x => x.k === norm(nom)) || {nom, pays: null, naissance: null, equipes: []};
   const p = photoDe(j.nom);
-  let x = `<section class="carte" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
-    ${p ? `<img class="photo" src="${esc(p.src)}" alt="Photo de ${esc(j.nom)}" referrerpolicy="no-referrer">` : `<div class="photo">${esc(initiales(j.nom))}</div>`}
-    ${p?.p ? `<span class="petit">Photo : ${esc(p.p.auteur || "auteur inconnu")} · ${p.p.licence_url ? `<a href="${esc(p.p.licence_url)}" target="_blank" rel="noopener">${esc(p.p.licence)}</a>` : esc(p.p.licence || "")} · <a href="${esc(p.p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></span>` : p?.perso ? `<span class="petit">Photo ajoutée sur cet appareil</span>` : ""}
-    <span class="titre" style="font-size:24px;margin-top:4px">${esc(j.nom)}</span>
-    <span style="font-size:13px;color:var(--txt2)">${esc([j.pays, j.equipes[0] ? nomEq(j.equipes[0][2]) : ""].filter(Boolean).join(" · "))}</span>
-    ${j.naissance ? `<span class="petit">Né le ${dateFr(j.naissance)} · ${age(j.naissance)} ans</span>` : ""}
-    <div style="display:flex;gap:8px;margin-top:6px"><label class="btn" style="display:inline-flex;align-items:center;font-size:13px">${p?.perso ? "Changer ma photo" : "Ajouter une photo"}<input type="file" accept="image/*" id="fichierPhoto" hidden></label>${p?.perso ? `<button class="btn" id="retirerPhoto" style="font-size:13px">Retirer</button>` : ""}</div></section>`;
-  x += `<div id="statsJ"><section class="carte"><div class="vide">Calcul des statistiques…</div></section></div>`;
+  const eq0 = j.equipes[0]?.[2], [cj] = eq0 ? couleursEq(eq0) : ["#1B3E7C"];
+  let x = `<section class="hero" data-sec="Joueur" style="--h1:${cj};--h2:#0B1730;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">${terrain()}
+    ${p ? `<img class="photo" src="${esc(p.src)}" alt="Photo de ${esc(j.nom)}" referrerpolicy="no-referrer" style="width:128px;height:128px;border-radius:64px;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 12px 30px rgba(0,0,0,.5)">` : `<div class="photo" style="width:128px;height:128px;border-radius:64px;box-shadow:0 0 0 4px rgba(255,255,255,.5)">${esc(initiales(j.nom))}</div>`}
+    ${p?.p ? `<span class="petit" style="color:rgba(255,255,255,.75)">Photo : ${esc(p.p.auteur || "auteur inconnu")} · ${p.p.licence_url ? `<a href="${esc(p.p.licence_url)}" target="_blank" rel="noopener">${esc(p.p.licence)}</a>` : esc(p.p.licence || "")} · <a href="${esc(p.p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></span>` : p?.perso ? `<span class="petit">Photo ajoutée sur cet appareil</span>` : ""}
+    <span class="gt" style="margin-top:6px">${esc(j.nom)}</span>
+    <div class="chips">${j.pays ? `<span class="chip">${drapeau(j.pays) || ""} ${esc(j.pays)}</span>` : ""}${eq0 ? `<a class="chip" href="#equipe/${enc(eq0)}" style="text-decoration:none">${ecu(eq0, 18)} ${esc(nomEq(eq0))}</a>` : ""}${j.naissance ? `<span class="chip">${age(j.naissance)} ans · né le ${dateFr(j.naissance)}</span>` : ""}</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><label class="btn" style="display:inline-flex;align-items:center;font-size:13px;background:rgba(5,10,25,.4);border-color:rgba(255,255,255,.15)">${p?.perso ? "Changer ma photo" : "Ajouter une photo"}<input type="file" accept="image/*" id="fichierPhoto" hidden></label>${p?.perso ? `<button class="btn" id="retirerPhoto" style="font-size:13px">Retirer</button>` : ""}</div></section>`;
+  x += `<div id="statsJ">${squelette(3)}</div>`;
   // records
   const recs = [];
   for (const [code, r] of Object.entries(D.rec)) {
@@ -855,10 +937,11 @@ async function vueJoueur(nom) {
   }
   if (!$("#statsJ")) return;
   const somme = (l, c) => { const v = l.map(x => x[c]).filter(Number.isInteger); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
-  $("#statsJ").innerHTML = parComp.length ? parComp.map(c => `<section class="carte"><h2 class="h2">${esc(nomComp(c.code))}</h2><p class="legende">Toutes les saisons de la base. Les records ne comptent que les saisons dont au moins 80 % des matchs ont compositions ou marqueurs${D.rec[c.code]?.couverture_marqueurs?.length ? " (depuis " + esc(D.rec[c.code].couverture_marqueurs[0]) + ")" : ""} : leurs totaux peuvent être plus faibles.</p>
+  $("#statsJ").innerHTML = parComp.length ? parComp.map(c => `<section class="carte" style="--c:${compCoul(c.code)}"><div class="comp-h" style="margin-top:0">${embleme(c.code, 30)}<b style="font-size:17px">${esc(nomComp(c.code))}</b></div><p class="legende">Toutes les saisons de la base</p>
     <div class="tuiles">${[[somme(c.lignes, "f"), "feuilles"], [somme(c.lignes, "e"), "essais"], [somme(c.lignes, "p"), "points"]].map(([v, l]) => `<div class="tuile"><span class="gros">${v == null ? "–" : nb(v)}</span><span class="l">${l}</span></div>`).join("")}</div>
     <table class="t" style="margin-top:10px"><thead><tr><th>Saison</th><th>Équipe</th><th class="n">Feuil.</th><th class="n">Ess.</th><th class="n">Pts</th></tr></thead><tbody>${c.lignes.map(l => `<tr><th style="font-weight:600">${esc(l.s)}</th><td><a href="#equipe/${enc(l.k)}" style="color:var(--txt);text-decoration:none">${esc(nomEq(l.k))}</a></td><td class="n">${l.f ?? ""}</td><td class="n">${l.e ?? "–"}</td><td class="n" style="font-weight:700">${l.p ?? "–"}</td></tr>`).join("")}</tbody></table></section>`).join("")
-    : `<section class="carte"><div class="vide">Aucune statistique dans la base.</div></section>`;
+    + `<p class="petit centre" style="margin:4px 8px 0">Les records ne comptent que les saisons dont au moins 80 % des matchs ont compositions ou marqueurs : leurs totaux peuvent être plus faibles que ceux-ci.</p>`
+    : `<section class="carte">${videIllu("Aucune statistique dans la base.")}</section>`;
 }
 function ajouterPhoto(fichier, nom) {
   if (!fichier) return;
@@ -928,6 +1011,88 @@ function route() {
   } catch (e) { console.error(e); APP().innerHTML = haut("Erreur", "") + `<div class="pile"><section class="carte"><div class="note">${esc(e.message)}</div></section></div>`; }
 }
 window.addEventListener("hashchange", route);
+
+/* ================= refonte visuelle 0.3.0 : composants ================= */
+const COMP_COUL = {top14: "#3B82F6", prod2: "#06B6D4", prem: "#8B5CF6", urc: "#10B981", ccup: "#F59E0B", chal: "#F97316", "6n": "#22C55E",
+  trc: "#EAB308", nc: "#EC4899", sr: "#14B8A6", cdm: "#F2C46B", tests: "#94A3B8", pnc: "#0EA5E9", jpn: "#EF4444", sra: "#84CC16"};
+const COMP_ABR = {top14: "T14", prod2: "PD2", prem: "PRM", urc: "URC", ccup: "CC", chal: "CH", "6n": "6N", trc: "RC", nc: "NC", sr: "SR", cdm: "CDM", tests: "TST", pnc: "PNC", jpn: "JPN", sra: "SRA"};
+const compCoul = c => COMP_COUL[c] || "#4C8DFF";
+function embleme(code, t = 30) {
+  const c = compCoul(code), a = COMP_ABR[code] || String(code).slice(0, 3).toUpperCase();
+  return `<span class="emb" style="width:${t}px;height:${t}px;font-size:${Math.round(t * (a.length > 2 ? .34 : .42))}px;background:linear-gradient(145deg,${c},${c}99)">${a}</span>`;
+}
+/* drapeaux (emojis Unicode, libres) pour les sélections nationales */
+const DRAPEAUX = {"france": "🇫🇷", "england": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "angleterre": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "scotland": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "ecosse": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "wales": "🏴󠁧󠁢󠁷󠁬󠁳󠁿", "galles": "🏴󠁧󠁢󠁷󠁬󠁳󠁿", "pays de galles": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+  "ireland": "☘️", "irlande": "☘️", "italy": "🇮🇹", "italie": "🇮🇹", "south africa": "🇿🇦", "afrique du sud": "🇿🇦", "new zealand": "🇳🇿", "nouvelle zelande": "🇳🇿",
+  "australia": "🇦🇺", "australie": "🇦🇺", "argentina": "🇦🇷", "argentine": "🇦🇷", "japan": "🇯🇵", "japon": "🇯🇵", "fiji": "🇫🇯", "fidji": "🇫🇯", "samoa": "🇼🇸",
+  "tonga": "🇹🇴", "georgia": "🇬🇪", "georgie": "🇬🇪", "romania": "🇷🇴", "roumanie": "🇷🇴", "portugal": "🇵🇹", "spain": "🇪🇸", "espagne": "🇪🇸",
+  "usa": "🇺🇸", "united states": "🇺🇸", "etats unis": "🇺🇸", "canada": "🇨🇦", "uruguay": "🇺🇾", "chile": "🇨🇱", "chili": "🇨🇱", "namibia": "🇳🇦", "namibie": "🇳🇦",
+  "russia": "🇷🇺", "russie": "🇷🇺", "netherlands": "🇳🇱", "belgium": "🇧🇪", "belgique": "🇧🇪", "germany": "🇩🇪", "allemagne": "🇩🇪", "hong kong": "🇭🇰",
+  "hong kong china": "🇭🇰", "kenya": "🇰🇪", "zimbabwe": "🇿🇼", "brazil": "🇧🇷", "bresil": "🇧🇷", "paraguay": "🇵🇾", "colombia": "🇨🇴", "south korea": "🇰🇷",
+  "korea": "🇰🇷", "poland": "🇵🇱", "switzerland": "🇨🇭", "sweden": "🇸🇪", "ivory coast": "🇨🇮", "cote d ivoire": "🇨🇮", "morocco": "🇲🇦", "tunisia": "🇹🇳",
+  "madagascar": "🇲🇬", "uganda": "🇺🇬", "cook islands": "🇨🇰", "papua new guinea": "🇵🇬", "philippines": "🇵🇭", "sri lanka": "🇱🇰", "malaysia": "🇲🇾"};
+const drapeau = nom => DRAPEAUX[norm(nom)] || null;
+const couleursEq = k => PALETTE[hash(nomEq(k)) % PALETTE.length];
+function ecu(cle, taille = 40) {
+  const nom = nomEq(cle), d = drapeau(nom);
+  if (d) return `<span class="drap" style="width:${taille}px;height:${taille}px;font-size:${Math.round(taille * .58)}px" title="${esc(nom)}">${d}</span>`;
+  const [c1, c2] = couleursEq(cle), id = "b" + hash(nom + taille);
+  return `<svg width="${taille}" height="${Math.round(taille * 1.12)}" viewBox="0 0 40 45" style="flex:none" role="img" aria-label="${esc(nom)}"><defs><clipPath id="${id}"><path d="M20 1.5 37 6.5v14.8C37 32 29.6 39.6 20 43.5 10.4 39.6 3 32 3 21.3V6.5z"/></clipPath></defs>
+    <g clip-path="url(#${id})"><rect width="40" height="45" fill="${c1}"/><path d="M40 0v45H22L40 8z" fill="${c2}" opacity=".9"/><rect width="40" height="45" fill="url(#lb)" opacity=".0"/></g>
+    <path d="M20 1.5 37 6.5v14.8C37 32 29.6 39.6 20 43.5 10.4 39.6 3 32 3 21.3V6.5z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
+    <text x="20" y="27" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="13" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6" paint-order="stroke">${esc(initiales(nom))}</text></svg>`;
+}
+/* terrain de rugby stylisé (illustration de fond) */
+function terrain() {
+  return `<svg class="terrain" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2">
+    <rect x="10" y="10" width="380" height="200" rx="6"/><line x1="50" y1="10" x2="50" y2="210"/><line x1="350" y1="10" x2="350" y2="210"/>
+    <line x1="200" y1="10" x2="200" y2="210"/><line x1="118" y1="10" x2="118" y2="210" stroke-dasharray="8 8"/><line x1="282" y1="10" x2="282" y2="210" stroke-dasharray="8 8"/>
+    <line x1="160" y1="10" x2="160" y2="210" stroke-dasharray="3 9"/><line x1="240" y1="10" x2="240" y2="210" stroke-dasharray="3 9"/>
+    <path d="M50 95v30M43 95h14M44 70v25M56 70v25" stroke-width="3"/><path d="M350 95v30M343 95h14M344 70v25M356 70v25" stroke-width="3"/></g>
+    <g transform="rotate(-30 300 70)"><ellipse cx="300" cy="70" rx="26" ry="15" fill="#fff" opacity=".5"/></g></svg>`;
+}
+const BALLON = `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><ellipse cx="32" cy="32" rx="24" ry="14" fill="none" stroke="#7DB4FF" stroke-width="2.4"/><path d="M32 20v24M27 26h10M27 30.5h10M27 35h10M27 39.5h10" stroke="#7DB4FF" stroke-width="2" stroke-linecap="round"/></g></svg>`;
+const videIllu = txt => `<div class="vide-illu">${BALLON}<span>${txt}</span></div>`;
+const squelette = (n = 3) => `<section class="carte">${Array.from({length: n}, (_, i) => `<div class="sq" style="height:${i ? 16 : 22}px;width:${i ? 60 + (i * 13) % 40 : 45}%;margin:${i ? 10 : 2}px 0"></div>`).join("")}<div class="sq" style="height:120px;margin-top:14px;border-radius:14px"></div></section>`;
+function carteMatch(m, sansComp) {
+  const fini = Number.isInteger(m.sd) && Number.isInteger(m.se), a = av(m);
+  const gd = compte(m) && m.sd > m.se, ge = compte(m) && m.se > m.sd;
+  const lien = a ? `#duel/${enc(m.dom)}/${enc(m.ext)}` : `#match/${m.code}/${enc(m.id)}`;
+  const etat = a ? `<span class="badge avenir">${FMT_JS.format(instant(m.d))}</span>` : m.et === "D" ? `<span class="badge alerte">Score incertain</span>` : m.et === "F" ? `<span class="badge alerte">Tapis vert</span>` : m.et === "R" ? `<span class="badge">Reporté</span>` : fini ? `<span class="badge fin">Terminé</span>` : `<span class="badge">${esc(ETATS[m.et] || "")}</span>`;
+  return `<a class="mc" href="${lien}" style="--c:${compCoul(m.code)}">
+    <span class="eq ${gd ? "g" : ""}">${ecu(m.dom, 26)}<span class="n">${esc(nomEq(m.dom))}</span></span>${a ? `<span class="heure">${heureParis(m.d) || "–"}</span>` : `<span class="sc ${gd ? "g" : ""}">${fini ? m.sd : "–"}</span>`}
+    <span class="eq ${ge ? "g" : ""}">${ecu(m.ext, 26)}<span class="n">${esc(nomEq(m.ext))}</span></span>${a ? "" : `<span class="sc ${ge ? "g" : ""}">${fini ? m.se : "–"}</span>`}
+    <span class="pied"><span>${[sansComp ? "" : esc(nomComp(m.code)), m.j ? (sansComp ? m.j + (m.j === 1 ? "re" : "e") + " journée" : "J" + m.j) : "", a ? "" : dateFr(m.d, false)].filter(Boolean).join(" · ")}</span>${etat}</span></a>`;
+}
+function ligneMatch(m) { return carteMatch(m); }
+function ligneListe(m, k) {
+  const r = k ? resultat(m, k) : null, adv = k ? (m.dom === k ? m.ext : m.dom) : null;
+  return `<a class="ligne" href="#match/${m.code}/${enc(m.id)}">${r ? `<span class="past ${r}">${r}</span>` : embleme(m.code, 26)}
+    ${adv ? ecu(adv, 26) : ""}<span class="d" style="flex:1"><span>${k ? (m.dom === k ? "contre " : "à ") + esc(nomEq(adv)) : esc(nomEq(m.dom)) + " - " + esc(nomEq(m.ext))}</span><span class="petit"><span style="color:${compCoul(m.code)}">●</span> ${esc(nomComp(m.code))} · ${dateFr(m.d)}${m.j ? " · J" + m.j : ""}</span></span>
+    <strong style="white-space:nowrap;font-family:'Space Grotesk',Inter,sans-serif;font-size:16px">${scoreTxt(m)}${marque(m)}</strong></a>`;
+}
+function anneau(p, t = 52, c = "#F2C46B") {
+  const r = (t - 8) / 2, L = 2 * Math.PI * r, v = Math.max(0, Math.min(100, p));
+  return `<svg width="${t}" height="${t}" viewBox="0 0 ${t} ${t}" style="flex:none"><circle cx="${t / 2}" cy="${t / 2}" r="${r}" fill="none" stroke="#26304A" stroke-width="6"/>
+    <circle cx="${t / 2}" cy="${t / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${L * v / 100} ${L}" transform="rotate(-90 ${t / 2} ${t / 2})"/>
+    <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="${t * .26}" font-weight="800" fill="#E8ECF5">${Math.round(v)}</text></svg>`;
+}
+function carteApproche(a) {
+  const p = 100 * a.valeur / a.record;
+  const lien = a.type.startsWith("equipe") ? `#equipe/${enc(cleParNom(a.nom) || "")}` : `#joueur/${enc(a.nom)}`;
+  const vis = a.type.startsWith("equipe") ? (cleParNom(a.nom) ? ecu(cleParNom(a.nom), 40) : "") : vignette(a.nom, 44);
+  return `<a class="app2" href="${lien}">${vis}<span class="t"><strong style="font-size:14.5px">${esc(a.nom)}</strong>
+    <span class="petit">${esc(a.libelle)}</span><span class="petit"><span style="color:${compCoul(a.code)}">●</span> ${esc(nomComp(a.code))} · ${nb(a.valeur)} / ${nb(a.record)}${a.detenteur ? " · <b style='color:var(--or)'>détenteur</b>" : a.ecart ? " · encore " + nb(a.ecart) : ""}</span></span>
+    ${anneau(p, 50, a.detenteur ? "#F2C46B" : compCoul(a.code))}</a>`;
+}
+function carteArticle(a, grand) {
+  const titre = a.titre_fr || a.titre, lang = {en: "en anglais", es: "en espagnol", it: "en italien"}[a.langue];
+  const meta = `<span class="petit"><span class="src">${esc(a.source)}</span> ${depuis(a.date)}${a.titre_fr ? " · traduction automatique" : lang ? " · " + lang : ""}</span>`;
+  const actions = `<span class="act"><a href="${esc(a.lien)}" target="_blank" rel="noopener">Lire ›</a>${a.traduction === "article" && a.lien_traduction ? `<a href="${esc(a.lien_traduction)}" target="_blank" rel="noopener">Lire en français ›</a>` : ""}</span>`;
+  if (grand && a.image) return `<div class="art-une"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="c" style="display:flex;flex-direction:column;gap:6px"><span class="tt">${esc(titre)}</span>${meta}${a.titre_fr ? `<span class="petit" style="font-style:italic">${esc(a.titre)}</span>` : ""}${actions}</div></div>`;
+  const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'img'}))">` : `<span class="img" style="display:flex;align-items:center;justify-content:center">${BALLON.replace('viewBox', 'width="40" height="40" viewBox')}</span>`;
+  return `<div class="art">${img}<div class="c"><span class="tt">${esc(titre)}</span>${meta}${a.titre_fr ? `<span class="petit" style="font-style:italic">${esc(a.titre)}</span>` : ""}${actions}</div></div>`;
+}
 
 /* ---------- navigation à la manière de l'appli ping ---------- */
 const SC = () => $("#scroller");
