@@ -1,0 +1,266 @@
+{
+ "v": 1,
+ "source": "Couleurs du Top 14 proposées par Claude et validées par l'utilisateur le 30/12/2026. Passent avant Wikidata.",
+ "note": "Clé : nom de l'équipe en minuscules, sans accents ni ponctuation. Valeur : couleurs dans l'ordre (principale d'abord).",
+ "clubs": {
+  "toulouse": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Toulouse"
+  },
+  "stade toulousain": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Toulouse"
+  },
+  "toulon": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Toulon"
+  },
+  "rc toulon": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Toulon"
+  },
+  "rugby club toulonnais": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Toulon"
+  },
+  "lyon": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Lyon"
+  },
+  "lyon ou": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Lyon"
+  },
+  "lou rugby": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Lyon"
+  },
+  "lyon olympique universitaire": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Lyon"
+  },
+  "pau": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Pau"
+  },
+  "section paloise": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Pau"
+  },
+  "clermont": {
+   "couleurs": [
+    "#FFD100",
+    "#0055A4"
+   ],
+   "club": "Clermont"
+  },
+  "asm clermont auvergne": {
+   "couleurs": [
+    "#FFD100",
+    "#0055A4"
+   ],
+   "club": "Clermont"
+  },
+  "clermont auvergne": {
+   "couleurs": [
+    "#FFD100",
+    "#0055A4"
+   ],
+   "club": "Clermont"
+  },
+  "la rochelle": {
+   "couleurs": [
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "La Rochelle"
+  },
+  "stade rochelais": {
+   "couleurs": [
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "La Rochelle"
+  },
+  "racing 92": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Racing 92"
+  },
+  "racing metro 92": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Racing 92"
+  },
+  "bayonne": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Bayonne"
+  },
+  "aviron bayonnais": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Bayonne"
+  },
+  "castres": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Castres"
+  },
+  "castres olympique": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Castres"
+  },
+  "perpignan": {
+   "couleurs": [
+    "#D7141A",
+    "#FFC72C"
+   ],
+   "club": "Perpignan"
+  },
+  "usa perpignan": {
+   "couleurs": [
+    "#D7141A",
+    "#FFC72C"
+   ],
+   "club": "Perpignan"
+  },
+  "usap": {
+   "couleurs": [
+    "#D7141A",
+    "#FFC72C"
+   ],
+   "club": "Perpignan"
+  },
+  "bordeaux begles": {
+   "couleurs": [
+    "#6D1A36",
+    "#FFFFFF"
+   ],
+   "club": "Bordeaux-Bègles"
+  },
+  "union bordeaux begles": {
+   "couleurs": [
+    "#6D1A36",
+    "#FFFFFF"
+   ],
+   "club": "Bordeaux-Bègles"
+  },
+  "ubb": {
+   "couleurs": [
+    "#6D1A36",
+    "#FFFFFF"
+   ],
+   "club": "Bordeaux-Bègles"
+  },
+  "bordeaux": {
+   "couleurs": [
+    "#6D1A36",
+    "#FFFFFF"
+   ],
+   "club": "Bordeaux-Bègles"
+  },
+  "montpellier": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Montpellier"
+  },
+  "montpellier herault": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Montpellier"
+  },
+  "montpellier herault rugby": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Montpellier"
+  },
+  "mhr": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Montpellier"
+  },
+  "stade francais": {
+   "couleurs": [
+    "#F06EAA",
+    "#13294B"
+   ],
+   "club": "Stade Français"
+  },
+  "stade francais paris": {
+   "couleurs": [
+    "#F06EAA",
+    "#13294B"
+   ],
+   "club": "Stade Français"
+  },
+  "vannes": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Vannes"
+  },
+  "rc vannes": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Vannes"
+  }
+ }
+}
