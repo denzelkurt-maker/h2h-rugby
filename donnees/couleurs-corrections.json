@@ -1,6 +1,6 @@
 {
  "v": 1,
- "source": "Couleurs du Top 14 proposées par Claude et validées par l'utilisateur le 30/12/2026. Passent avant Wikidata.",
+ "source": "Couleurs proposées par Claude. Top 14 validé par l'utilisateur le 30/12/2026 ; autres championnats ajoutés le 30/12/2026 (statut « validé » = couleurs connues de façon sûre, « à vérifier » = à confirmer). Passent avant Wikidata.",
  "note": "Clé : nom de l'équipe en minuscules, sans accents ni ponctuation. Valeur : couleurs dans l'ordre (principale d'abord).",
  "clubs": {
   "toulouse": {
@@ -8,259 +8,1147 @@
     "#D7141A",
     "#111111"
    ],
-   "club": "Toulouse"
+   "club": "Toulouse",
+   "statut": "validé"
   },
   "stade toulousain": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Toulouse"
+   "club": "Toulouse",
+   "statut": "validé"
   },
   "toulon": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Toulon"
+   "club": "Toulon",
+   "statut": "validé"
   },
   "rc toulon": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Toulon"
+   "club": "Toulon",
+   "statut": "validé"
   },
   "rugby club toulonnais": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Toulon"
+   "club": "Toulon",
+   "statut": "validé"
   },
   "lyon": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Lyon"
+   "club": "Lyon",
+   "statut": "validé"
   },
   "lyon ou": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Lyon"
+   "club": "Lyon",
+   "statut": "validé"
   },
   "lou rugby": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Lyon"
+   "club": "Lyon",
+   "statut": "validé"
   },
   "lyon olympique universitaire": {
    "couleurs": [
     "#D7141A",
     "#111111"
    ],
-   "club": "Lyon"
+   "club": "Lyon",
+   "statut": "validé"
   },
   "pau": {
    "couleurs": [
     "#00843D",
     "#FFFFFF"
    ],
-   "club": "Pau"
+   "club": "Pau",
+   "statut": "validé"
   },
   "section paloise": {
    "couleurs": [
     "#00843D",
     "#FFFFFF"
    ],
-   "club": "Pau"
+   "club": "Pau",
+   "statut": "validé"
   },
   "clermont": {
    "couleurs": [
     "#FFD100",
     "#0055A4"
    ],
-   "club": "Clermont"
+   "club": "Clermont",
+   "statut": "validé"
   },
   "asm clermont auvergne": {
    "couleurs": [
     "#FFD100",
     "#0055A4"
    ],
-   "club": "Clermont"
+   "club": "Clermont",
+   "statut": "validé"
   },
   "clermont auvergne": {
    "couleurs": [
     "#FFD100",
     "#0055A4"
    ],
-   "club": "Clermont"
+   "club": "Clermont",
+   "statut": "validé"
   },
   "la rochelle": {
    "couleurs": [
     "#FFD100",
     "#111111"
    ],
-   "club": "La Rochelle"
+   "club": "La Rochelle",
+   "statut": "validé"
   },
   "stade rochelais": {
    "couleurs": [
     "#FFD100",
     "#111111"
    ],
-   "club": "La Rochelle"
+   "club": "La Rochelle",
+   "statut": "validé"
   },
   "racing 92": {
    "couleurs": [
     "#6CACE4",
     "#FFFFFF"
    ],
-   "club": "Racing 92"
+   "club": "Racing 92",
+   "statut": "validé"
   },
   "racing metro 92": {
    "couleurs": [
     "#6CACE4",
     "#FFFFFF"
    ],
-   "club": "Racing 92"
+   "club": "Racing 92",
+   "statut": "validé"
   },
   "bayonne": {
    "couleurs": [
     "#6CACE4",
     "#FFFFFF"
    ],
-   "club": "Bayonne"
+   "club": "Bayonne",
+   "statut": "validé"
   },
   "aviron bayonnais": {
    "couleurs": [
     "#6CACE4",
     "#FFFFFF"
    ],
-   "club": "Bayonne"
+   "club": "Bayonne",
+   "statut": "validé"
   },
   "castres": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Castres"
+   "club": "Castres",
+   "statut": "validé"
   },
   "castres olympique": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Castres"
+   "club": "Castres",
+   "statut": "validé"
   },
   "perpignan": {
    "couleurs": [
     "#D7141A",
     "#FFC72C"
    ],
-   "club": "Perpignan"
+   "club": "Perpignan",
+   "statut": "validé"
   },
   "usa perpignan": {
    "couleurs": [
     "#D7141A",
     "#FFC72C"
    ],
-   "club": "Perpignan"
+   "club": "Perpignan",
+   "statut": "validé"
   },
   "usap": {
    "couleurs": [
     "#D7141A",
     "#FFC72C"
    ],
-   "club": "Perpignan"
+   "club": "Perpignan",
+   "statut": "validé"
   },
   "bordeaux begles": {
    "couleurs": [
     "#6D1A36",
     "#FFFFFF"
    ],
-   "club": "Bordeaux-Bègles"
+   "club": "Bordeaux-Bègles",
+   "statut": "validé"
   },
   "union bordeaux begles": {
    "couleurs": [
     "#6D1A36",
     "#FFFFFF"
    ],
-   "club": "Bordeaux-Bègles"
+   "club": "Bordeaux-Bègles",
+   "statut": "validé"
   },
   "ubb": {
    "couleurs": [
     "#6D1A36",
     "#FFFFFF"
    ],
-   "club": "Bordeaux-Bègles"
+   "club": "Bordeaux-Bègles",
+   "statut": "validé"
   },
   "bordeaux": {
    "couleurs": [
     "#6D1A36",
     "#FFFFFF"
    ],
-   "club": "Bordeaux-Bègles"
+   "club": "Bordeaux-Bègles",
+   "statut": "validé"
   },
   "montpellier": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Montpellier"
+   "club": "Montpellier",
+   "statut": "validé"
   },
   "montpellier herault": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Montpellier"
+   "club": "Montpellier",
+   "statut": "validé"
   },
   "montpellier herault rugby": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Montpellier"
+   "club": "Montpellier",
+   "statut": "validé"
   },
   "mhr": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Montpellier"
+   "club": "Montpellier",
+   "statut": "validé"
   },
   "stade francais": {
    "couleurs": [
     "#F06EAA",
     "#13294B"
    ],
-   "club": "Stade Français"
+   "club": "Stade Français",
+   "statut": "validé"
   },
   "stade francais paris": {
    "couleurs": [
     "#F06EAA",
     "#13294B"
    ],
-   "club": "Stade Français"
+   "club": "Stade Français",
+   "statut": "validé"
   },
   "vannes": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Vannes"
+   "club": "Vannes",
+   "statut": "validé"
   },
   "rc vannes": {
    "couleurs": [
     "#0055A4",
     "#FFFFFF"
    ],
-   "club": "Vannes"
+   "club": "Vannes",
+   "statut": "validé"
+  },
+  "agen": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Agen",
+   "statut": "validé"
+  },
+  "su agen": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Agen",
+   "statut": "validé"
+  },
+  "beziers": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Béziers",
+   "statut": "validé"
+  },
+  "as beziers herault": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Béziers",
+   "statut": "validé"
+  },
+  "asbh": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Béziers",
+   "statut": "validé"
+  },
+  "biarritz": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Biarritz",
+   "statut": "validé"
+  },
+  "biarritz olympique": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Biarritz",
+   "statut": "validé"
+  },
+  "brive": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Brive",
+   "statut": "validé"
+  },
+  "ca brive": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Brive",
+   "statut": "validé"
+  },
+  "cab": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Brive",
+   "statut": "validé"
+  },
+  "dax": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Dax",
+   "statut": "validé"
+  },
+  "us dax": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Dax",
+   "statut": "validé"
+  },
+  "grenoble": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Grenoble",
+   "statut": "validé"
+  },
+  "fc grenoble": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Grenoble",
+   "statut": "validé"
+  },
+  "fcg": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Grenoble",
+   "statut": "validé"
+  },
+  "narbonne": {
+   "couleurs": [
+    "#F47B20",
+    "#111111"
+   ],
+   "club": "Narbonne",
+   "statut": "validé"
+  },
+  "rc narbonnais": {
+   "couleurs": [
+    "#F47B20",
+    "#111111"
+   ],
+   "club": "Narbonne",
+   "statut": "validé"
+  },
+  "racing club narbonne mediterranee": {
+   "couleurs": [
+    "#F47B20",
+    "#111111"
+   ],
+   "club": "Narbonne",
+   "statut": "validé"
+  },
+  "oyonnax": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Oyonnax",
+   "statut": "validé"
+  },
+  "us oyonnax": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Oyonnax",
+   "statut": "validé"
+  },
+  "oyonnax rugby": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Oyonnax",
+   "statut": "validé"
+  },
+  "bath rugby": {
+   "couleurs": [
+    "#0055A4",
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Bath Rugby",
+   "statut": "validé"
+  },
+  "bath": {
+   "couleurs": [
+    "#0055A4",
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Bath Rugby",
+   "statut": "validé"
+  },
+  "gloucester rugby": {
+   "couleurs": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "club": "Gloucester Rugby",
+   "statut": "validé"
+  },
+  "gloucester": {
+   "couleurs": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "club": "Gloucester Rugby",
+   "statut": "validé"
+  },
+  "leicester tigers": {
+   "couleurs": [
+    "#00553F",
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "club": "Leicester Tigers",
+   "statut": "validé"
+  },
+  "leicester": {
+   "couleurs": [
+    "#00553F",
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "club": "Leicester Tigers",
+   "statut": "validé"
+  },
+  "northampton saints": {
+   "couleurs": [
+    "#111111",
+    "#006B3F",
+    "#C9A227"
+   ],
+   "club": "Northampton Saints",
+   "statut": "validé"
+  },
+  "northampton": {
+   "couleurs": [
+    "#111111",
+    "#006B3F",
+    "#C9A227"
+   ],
+   "club": "Northampton Saints",
+   "statut": "validé"
+  },
+  "sale sharks": {
+   "couleurs": [
+    "#002F6C",
+    "#FFFFFF"
+   ],
+   "club": "Sale Sharks",
+   "statut": "validé"
+  },
+  "sale": {
+   "couleurs": [
+    "#002F6C",
+    "#FFFFFF"
+   ],
+   "club": "Sale Sharks",
+   "statut": "validé"
+  },
+  "saracens": {
+   "couleurs": [
+    "#111111",
+    "#D7141A"
+   ],
+   "club": "Saracens",
+   "statut": "validé"
+  },
+  "saracens fc": {
+   "couleurs": [
+    "#111111",
+    "#D7141A"
+   ],
+   "club": "Saracens",
+   "statut": "validé"
+  },
+  "benetton rugby": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Benetton Rugby",
+   "statut": "validé"
+  },
+  "benetton": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Benetton Rugby",
+   "statut": "validé"
+  },
+  "benetton treviso": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Benetton Rugby",
+   "statut": "validé"
+  },
+  "bulls": {
+   "couleurs": [
+    "#1E5AA8",
+    "#FFFFFF"
+   ],
+   "club": "Bulls",
+   "statut": "validé"
+  },
+  "blue bulls": {
+   "couleurs": [
+    "#1E5AA8",
+    "#FFFFFF"
+   ],
+   "club": "Bulls",
+   "statut": "validé"
+  },
+  "vodacom bulls": {
+   "couleurs": [
+    "#1E5AA8",
+    "#FFFFFF"
+   ],
+   "club": "Bulls",
+   "statut": "validé"
+  },
+  "cardiff rugby": {
+   "couleurs": [
+    "#6CACE4",
+    "#111111"
+   ],
+   "club": "Cardiff Rugby",
+   "statut": "validé"
+  },
+  "cardiff": {
+   "couleurs": [
+    "#6CACE4",
+    "#111111"
+   ],
+   "club": "Cardiff Rugby",
+   "statut": "validé"
+  },
+  "cardiff blues": {
+   "couleurs": [
+    "#6CACE4",
+    "#111111"
+   ],
+   "club": "Cardiff Rugby",
+   "statut": "validé"
+  },
+  "connacht rugby": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Connacht Rugby",
+   "statut": "validé"
+  },
+  "connacht": {
+   "couleurs": [
+    "#00843D",
+    "#FFFFFF"
+   ],
+   "club": "Connacht Rugby",
+   "statut": "validé"
+  },
+  "leinster rugby": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Leinster Rugby",
+   "statut": "validé"
+  },
+  "leinster": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Leinster Rugby",
+   "statut": "validé"
+  },
+  "lions": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Lions",
+   "statut": "validé"
+  },
+  "golden lions": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Lions",
+   "statut": "validé"
+  },
+  "emirates lions": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Lions",
+   "statut": "validé"
+  },
+  "munster rugby": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Munster Rugby",
+   "statut": "validé"
+  },
+  "munster": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Munster Rugby",
+   "statut": "validé"
+  },
+  "ospreys": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Ospreys",
+   "statut": "validé"
+  },
+  "scarlets": {
+   "couleurs": [
+    "#B8001F",
+    "#FFFFFF"
+   ],
+   "club": "Scarlets",
+   "statut": "validé"
+  },
+  "llanelli scarlets": {
+   "couleurs": [
+    "#B8001F",
+    "#FFFFFF"
+   ],
+   "club": "Scarlets",
+   "statut": "validé"
+  },
+  "sharks": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Sharks",
+   "statut": "validé"
+  },
+  "natal sharks": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Sharks",
+   "statut": "validé"
+  },
+  "hollywoodbets sharks": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Sharks",
+   "statut": "validé"
+  },
+  "stormers": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Stormers",
+   "statut": "validé"
+  },
+  "dhl stormers": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Stormers",
+   "statut": "validé"
+  },
+  "western province": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Stormers",
+   "statut": "validé"
+  },
+  "ulster rugby": {
+   "couleurs": [
+    "#FFFFFF",
+    "#D7141A"
+   ],
+   "club": "Ulster Rugby",
+   "statut": "validé"
+  },
+  "ulster": {
+   "couleurs": [
+    "#FFFFFF",
+    "#D7141A"
+   ],
+   "club": "Ulster Rugby",
+   "statut": "validé"
+  },
+  "zebre parma": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Zebre Parma",
+   "statut": "validé"
+  },
+  "zebre": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Zebre Parma",
+   "statut": "validé"
+  },
+  "zebre rugby club": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Zebre Parma",
+   "statut": "validé"
+  },
+  "blues": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Blues",
+   "statut": "validé"
+  },
+  "auckland blues": {
+   "couleurs": [
+    "#0055A4",
+    "#FFFFFF"
+   ],
+   "club": "Blues",
+   "statut": "validé"
+  },
+  "chiefs": {
+   "couleurs": [
+    "#D7141A",
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "Chiefs",
+   "statut": "validé"
+  },
+  "waikato chiefs": {
+   "couleurs": [
+    "#D7141A",
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "Chiefs",
+   "statut": "validé"
+  },
+  "gallagher chiefs": {
+   "couleurs": [
+    "#D7141A",
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "Chiefs",
+   "statut": "validé"
+  },
+  "crusaders": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Crusaders",
+   "statut": "validé"
+  },
+  "bnz crusaders": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Crusaders",
+   "statut": "validé"
+  },
+  "highlanders": {
+   "couleurs": [
+    "#003E7E",
+    "#F2B700",
+    "#7A1F3D"
+   ],
+   "club": "Highlanders",
+   "statut": "validé"
+  },
+  "otago highlanders": {
+   "couleurs": [
+    "#003E7E",
+    "#F2B700",
+    "#7A1F3D"
+   ],
+   "club": "Highlanders",
+   "statut": "validé"
+  },
+  "hurricanes": {
+   "couleurs": [
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "Hurricanes",
+   "statut": "validé"
+  },
+  "wellington hurricanes": {
+   "couleurs": [
+    "#FFD100",
+    "#111111"
+   ],
+   "club": "Hurricanes",
+   "statut": "validé"
+  },
+  "reds": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Reds",
+   "statut": "validé"
+  },
+  "queensland reds": {
+   "couleurs": [
+    "#D7141A",
+    "#FFFFFF"
+   ],
+   "club": "Reds",
+   "statut": "validé"
+  },
+  "waratahs": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Waratahs",
+   "statut": "validé"
+  },
+  "nsw waratahs": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Waratahs",
+   "statut": "validé"
+  },
+  "new south wales waratahs": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Waratahs",
+   "statut": "validé"
+  },
+  "cheetahs": {
+   "couleurs": [
+    "#F47B20",
+    "#FFFFFF"
+   ],
+   "club": "Cheetahs",
+   "statut": "validé"
+  },
+  "free state cheetahs": {
+   "couleurs": [
+    "#F47B20",
+    "#FFFFFF"
+   ],
+   "club": "Cheetahs",
+   "statut": "validé"
+  },
+  "toyota cheetahs": {
+   "couleurs": [
+    "#F47B20",
+    "#FFFFFF"
+   ],
+   "club": "Cheetahs",
+   "statut": "validé"
+  },
+  "aurillac": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Aurillac",
+   "statut": "à vérifier"
+  },
+  "stade aurillacois": {
+   "couleurs": [
+    "#D7141A",
+    "#0055A4"
+   ],
+   "club": "Aurillac",
+   "statut": "à vérifier"
+  },
+  "colomiers": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Colomiers",
+   "statut": "à vérifier"
+  },
+  "colomiers rugby": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Colomiers",
+   "statut": "à vérifier"
+  },
+  "us colomiers": {
+   "couleurs": [
+    "#6CACE4",
+    "#FFFFFF"
+   ],
+   "club": "Colomiers",
+   "statut": "à vérifier"
+  },
+  "bristol bears": {
+   "couleurs": [
+    "#13294B",
+    "#FFFFFF"
+   ],
+   "club": "Bristol Bears",
+   "statut": "à vérifier"
+  },
+  "bristol": {
+   "couleurs": [
+    "#13294B",
+    "#FFFFFF"
+   ],
+   "club": "Bristol Bears",
+   "statut": "à vérifier"
+  },
+  "exeter chiefs": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Exeter Chiefs",
+   "statut": "à vérifier"
+  },
+  "exeter": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Exeter Chiefs",
+   "statut": "à vérifier"
+  },
+  "harlequins": {
+   "couleurs": [
+    "#8FC9F0",
+    "#7B4A2D"
+   ],
+   "club": "Harlequins",
+   "statut": "à vérifier"
+  },
+  "harlequin fc": {
+   "couleurs": [
+    "#8FC9F0",
+    "#7B4A2D"
+   ],
+   "club": "Harlequins",
+   "statut": "à vérifier"
+  },
+  "newcastle falcons": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Newcastle Falcons",
+   "statut": "à vérifier"
+  },
+  "newcastle": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Newcastle Falcons",
+   "statut": "à vérifier"
+  },
+  "newcastle red bulls": {
+   "couleurs": [
+    "#111111",
+    "#FFFFFF"
+   ],
+   "club": "Newcastle Falcons",
+   "statut": "à vérifier"
+  },
+  "dragons rfc": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Dragons RFC",
+   "statut": "à vérifier"
+  },
+  "dragons": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Dragons RFC",
+   "statut": "à vérifier"
+  },
+  "newport gwent dragons": {
+   "couleurs": [
+    "#D7141A",
+    "#111111"
+   ],
+   "club": "Dragons RFC",
+   "statut": "à vérifier"
+  },
+  "glasgow warriors": {
+   "couleurs": [
+    "#13294B",
+    "#111111"
+   ],
+   "club": "Glasgow Warriors",
+   "statut": "à vérifier"
+  },
+  "glasgow": {
+   "couleurs": [
+    "#13294B",
+    "#111111"
+   ],
+   "club": "Glasgow Warriors",
+   "statut": "à vérifier"
+  },
+  "brumbies": {
+   "couleurs": [
+    "#13294B",
+    "#C9A227"
+   ],
+   "club": "Brumbies",
+   "statut": "à vérifier"
+  },
+  "act brumbies": {
+   "couleurs": [
+    "#13294B",
+    "#C9A227"
+   ],
+   "club": "Brumbies",
+   "statut": "à vérifier"
   }
  }
 }
