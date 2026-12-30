@@ -172,6 +172,21 @@ body{font-feature-settings:"tnum" 1}
 .vide-illu{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;color:var(--gris);font-size:13px;text-align:center}
 .vide-illu svg{width:64px;height:64px;opacity:.75}
 .drap{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#0F1628;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);flex:none;line-height:1}
+html.grand .app,html.grand .topin{zoom:1.12}
+html.sans-anim *{animation:none!important;transition:none!important}
+html.contraste{--gris:#C3CCE0;--txt2:#E3E9F6;--trait:#3D4A6A;--bord:#55648A}
+html.contraste .carte{border-color:rgba(255,255,255,.14)}
+.reg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:6px 0;border-bottom:1px solid var(--trait);font-size:14px}
+.reg:last-child{border-bottom:none}
+.reg .lib{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bascule{position:relative;flex:none;width:50px;height:30px;border-radius:15px;border:none;background:#2C3A5E;cursor:pointer;transition:background .15s}
+.bascule::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:transform .15s}
+.bascule[aria-checked="true"]{background:var(--v)}.bascule[aria-checked="true"]::after{transform:translateX(20px)}
+.seg2{display:inline-flex;flex:none;background:var(--creux);border-radius:10px;padding:3px;gap:2px}
+.seg2 button{min-height:34px;padding:0 10px;border:none;border-radius:8px;background:none;color:var(--txt2);font:600 12.5px Inter,sans-serif;cursor:pointer}
+.seg2 button.on{background:var(--a);color:#0B1020}
+.mini-btn{min-width:36px;min-height:36px;border-radius:10px;border:1px solid var(--bord);background:var(--creux);color:var(--txt);cursor:pointer}
+input[type=color]{width:44px;height:36px;border:none;border-radius:10px;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){.carte,.hero{animation:none}.sq{animation:none}}
 </style>
 </head>
@@ -201,7 +216,18 @@ body{font-feature-settings:"tnum" 1}
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.3.5";
+const VERSION_APPLI = "0.4.0";
+/* ---------- réglages (onglet Réglages), gardés sur l'appareil ---------- */
+const REG_DEF = {blocs: ["semaine", "suivies", "records", "classements", "actus"], blocsMasques: [], compsMasquees: [], nbMatchs: 4, avant: 2, apres: 7,
+  taille: "normal", animations: true, contraste: false, noms: "fr", heure: "paris", rubriques: [], actusFr: false, connus: true, photosWiki: true, nbRecords: 6};
+let REG = Object.assign({}, REG_DEF);
+try { Object.assign(REG, JSON.parse(localStorage.getItem("h2h-rugby-reglages") || "{}")); } catch (e) { }
+function setReg(k, v) { REG[k] = v; try { localStorage.setItem("h2h-rugby-reglages", JSON.stringify(REG)); } catch (e) { } appliquerAffichage(); }
+function appliquerAffichage() {
+  const h = document.documentElement;
+  h.classList.toggle("grand", REG.taille === "grand"); h.classList.toggle("sans-anim", !REG.animations); h.classList.toggle("contraste", !!REG.contraste);
+  if (typeof majFormats === "function") majFormats();
+}
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -227,14 +253,19 @@ const enc = s => encodeURIComponent(s);
 const auj = () => new Date().toISOString().slice(0, 10);
 function plusJours(d, n) { const x = new Date(d.slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
 function dateFr(d, avecAnnee = true) { if (!d) return ""; const j = jourParis(d); return avecAnnee ? `${j.slice(8, 10)}/${j.slice(5, 7)}/${j.slice(0, 4)}` : `${j.slice(8, 10)}/${j.slice(5, 7)}`; }
-const FMT_J = new Intl.DateTimeFormat("fr-CA", {timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"});
-const FMT_H = new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit"});
-const FMT_JS = new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "numeric"});
+let TZ = "Europe/Paris", FMT_J, FMT_H, FMT_JS;
+function majFormats() {
+  TZ = REG.heure === "appareil" ? undefined : "Europe/Paris";
+  FMT_J = new Intl.DateTimeFormat("fr-CA", {timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"});
+  FMT_H = new Intl.DateTimeFormat("fr-FR", {timeZone: TZ, hour: "2-digit", minute: "2-digit"});
+  FMT_JS = new Intl.DateTimeFormat("fr-FR", {timeZone: TZ, weekday: "short", day: "numeric", month: "numeric"});
+}
+majFormats();
 function aHeure(d) { return d && d.length > 10; }
 function instant(d) { return new Date(d.length > 10 ? d + (d.length === 16 ? ":00Z" : "") : d + "T12:00:00Z"); }
 function jourParis(d) { return aHeure(d) ? FMT_J.format(instant(d)) : d.slice(0, 10); }
 function heureParis(d) { return aHeure(d) ? FMT_H.format(instant(d)).replace(":", " h ").replace(/ h 00$/, " h") : ""; }
-function quandLong(d) { return new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", weekday: "short"}).format(instant(d)) + " " + dateFr(d) + (aHeure(d) ? " · " + heureParis(d) : ""); }
+function quandLong(d) { return new Intl.DateTimeFormat("fr-FR", {timeZone: TZ, weekday: "short"}).format(instant(d)) + " " + dateFr(d) + (aHeure(d) ? " · " + heureParis(d) : ""); }
 function quand(d) { return FMT_JS.format(instant(d)) + (aHeure(d) ? " · " + heureParis(d) : ""); }
 function age(n) { if (!n) return null; const a = new Date(), b = new Date(n); let x = a.getFullYear() - b.getFullYear(); if (a < new Date(a.getFullYear(), b.getMonth(), b.getDate())) x--; return x; }
 function initiales(nom) { const m = String(nom || "?").replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean); if (!m.length) return "?"; return (m.length > 1 ? m[0][0] + m[1][0] : m[0].slice(0, 2)).toUpperCase(); }
@@ -250,7 +281,7 @@ const NATIONS_FR = {"england": "Angleterre", "wales": "Pays de Galles", "ireland
   "united states": "États-Unis", "usa": "États-Unis", "spain": "Espagne", "russia": "Russie", "chile": "Chili", "namibia": "Namibie", "germany": "Allemagne",
   "belgium": "Belgique", "netherlands": "Pays-Bas", "brazil": "Brésil", "south korea": "Corée du Sud", "switzerland": "Suisse", "poland": "Pologne", "kenya": "Kenya"};
 const nomBrut = k => D.eq[k] || String(k || "?").replace(/^r:/, "").replace(/\b\w/g, c => c.toUpperCase());
-const nomEq = k => { const n = nomBrut(k); return NATIONS_FR[norm(n)] || n; };
+const nomEq = k => { const n = nomBrut(k); return REG.noms === "origine" ? n : NATIONS_FR[norm(n)] || n; };
 /* un drapeau par pays engagé (Irlande : trèfle, l'équipe représentant toute l'île) ; globe pour les compétitions mondiales */
 const COMP_DRAP = {top14: "🇫🇷", prod2: "🇫🇷", prem: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", urc: "☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦", ccup: "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦", chal: "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦🇬🇪",
   "6n": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🇮🇹🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿", trc: "🇳🇿🇿🇦🇦🇺🇦🇷", nc: "🌍", sr: "🇳🇿🇦🇺🇫🇯", cdm: "🌍", tests: "🌍", pnc: "🇫🇯🇯🇵🇼🇸🇹🇴🇨🇦🇺🇸", jpn: "🇯🇵", sra: "🌎"};
@@ -444,14 +475,19 @@ const ICONES = {
   equipe: '<path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"/>',
   duel: '<circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M10.5 12h3"/>',
   joueurs: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/>',
-  donnees: '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>'};
+  donnees: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/><circle cx="12" cy="12" r="7" stroke-dasharray="3 2.5"/>'};
 function majNav(onglet) {
-  const t = [["accueil", "Accueil"], ["comp", "Compét."], ["equipe", "Équipe"], ["duel", "Duel"], ["joueurs", "Joueurs"], ["donnees", "Données"]];
+  const t = [["accueil", "Accueil"], ["comp", "Compét."], ["equipe", "Équipe"], ["duel", "Duel"], ["joueurs", "Joueurs"], ["donnees", "Réglages"]];
   $("#nav").innerHTML = t.map(([id, l]) => `<a href="#${id}" ${id === onglet ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24">${ICONES[id]}</svg>${l}</a>`).join("");
 }
 
 /* ---------------------------------------------------------------- actualités */
-function articles(rubrique) { const a = D.actus?.articles || []; return rubrique && rubrique !== "Tout" ? a.filter(x => x.rubriques.includes(rubrique)) : a; }
+function articles(rubrique) {
+  let a = D.actus?.articles || [];
+  if (REG.actusFr) a = a.filter(x => x.langue === "fr" || x.titre_fr);
+  if (rubrique && rubrique !== "Tout") return a.filter(x => x.rubriques.includes(rubrique));
+  return REG.rubriques.length ? a.filter(x => x.rubriques.some(r => REG.rubriques.includes(r))) : a;
+}
 function depuis(iso) {
   const h = (Date.now() - new Date(iso.length === 17 ? iso.replace("Z", ":00Z") : iso).getTime()) / 3600000;
   if (!(h >= 0)) return dateFr(iso.slice(0, 10));
@@ -476,15 +512,16 @@ function articlesComp(code, saison) {
 
 /* ---------------------------------------------------------------- écran : accueil */
 function vueAccueil() {
-  const t = auj(), deb = plusJours(t, -2), fin = plusJours(t, 7);
-  const we = D.M.filter(m => { const j = jourParis(m.d); return j >= deb && j <= fin; });
+  const t = auj(), deb = plusJours(t, -REG.avant), fin = plusJours(t, REG.apres);
+  const we = D.M.filter(m => { const j = jourParis(m.d); return j >= deb && j <= fin && !REG.compsMasquees.includes(m.code); });
   const parComp = {};
   for (const m of we) (parComp[m.code] ||= []).push(m);
   const ordre = D.comps.map(c => c.code).filter(c => parComp[c]);
   const suiviesH = lsJson(LS + "suivies", []);
   const proSuivi = suiviesH.map(prochain).filter(Boolean).sort((a, b) => a.d < b.d ? -1 : 1)[0];
   const nbFaits = we.filter(m => !av(m) && Number.isInteger(m.sd)).length, nbAvenir = we.filter(av).length;
-  let h = `<div class="pile" style="padding-top:14px"><section class="hero" data-sec="La semaine">${terrain()}
+  const BL = n => `</div><div data-bloc="${n}" style="display:flex;flex-direction:column;gap:16px">`;
+  let h = `<div class="pile" style="padding-top:14px"><div data-bloc="semaine" style="display:flex;flex-direction:column;gap:16px"><section class="hero" data-sec="La semaine">${terrain()}
     <div class="sur">Du ${dateFr(deb, false)} au ${dateFr(fin, false)}</div><div class="gt" style="margin-top:4px">Le rugby à XV<br>en un coup d'œil</div>
     <div class="kpis"><div class="kpi"><b>${nbFaits}</b><span>résultats</span></div><div class="kpi"><b>${nbAvenir}</b><span>matchs à venir</span></div><div class="kpi"><b>${ordre.length}</b><span>compétitions</span></div></div>
     ${proSuivi ? `<a href="#duel/${enc(proSuivi.dom)}/${enc(proSuivi.ext)}" style="display:block;margin-top:14px;padding:12px;border-radius:16px;background:rgba(5,10,25,.4);border:1px solid rgba(255,255,255,.1);text-decoration:none;color:#fff">
@@ -497,13 +534,14 @@ function vueAccueil() {
     const faits = l.filter(m => !av(m)), avenir = l.filter(m => av(m));
     const tousC = [...faits, ...avenir], ouvert = sessionStorage.getItem("ouvert-" + c) === "1";
     h += `<div class="comp-h">${embleme(c, 30)}<b>${esc(nomComp(c))}</b><a href="#comp/${c}">Classement ›</a></div>`;
-    h += tousC.slice(0, ouvert ? 99 : 4).map(m => carteMatch(m, true)).join("");
-    if (tousC.length > 4) h += `<button class="lien" data-ouvrir="${c}" style="margin:-2px 0 6px;padding:6px">${ouvert ? "Réduire" : "Voir les " + (tousC.length - 4) + " autres matchs"} ›</button>`;
+    const nbM = REG.nbMatchs || 999;
+    h += tousC.slice(0, ouvert ? 999 : nbM).map(m => carteMatch(m, true)).join("");
+    if (tousC.length > nbM) h += `<button class="lien" data-ouvrir="${c}" style="margin:-2px 0 6px;padding:6px">${ouvert ? "Réduire" : "Voir les " + (tousC.length - nbM) + " autres matchs"} ›</button>`;
   }
   h += `</section>`;
   // mes équipes
   const suivies = lsJson(LS + "suivies", []);
-  h += `<section class="carte"><h2 class="h2">Mes équipes</h2>`;
+  h += BL("suivies") + `<section class="carte"><h2 class="h2">Mes équipes</h2>`;
   if (!suivies.length) h += `<div class="vide">Aucune équipe suivie.</div><button class="lien" data-choisir-suivie>Choisir mes équipes ›</button>`;
   for (const k of suivies) {
     const r = rangDe(k)[0], der = dernier(k), pro = prochain(k);
@@ -515,14 +553,15 @@ function vueAccueil() {
   if (suivies.length) h += `<button class="lien" data-choisir-suivie>Modifier ›</button>`;
   h += `</section>`;
   // records en approche (joueurs connus d'abord)
-  const app = approchesTriees();
-  h += `<section class="carte" id="blocApproches"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels). Joueurs internationaux et connus d'abord.</p>`;
-  h += app.length ? app.slice(0, 6).map(carteApproche).join("") : videIllu("Aucun joueur ni équipe en approche d'un record.");
-  if (app.length > 6) h += `<a class="lien" href="#joueurs">Tous les records en approche (${app.length}) ›</a>`;
+  const app = approchesTriees().filter(a => !REG.compsMasquees.includes(a.code));
+  h += BL("records") + `<section class="carte" id="blocApproches"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels). Joueurs internationaux et connus d'abord.</p>`;
+  h += app.length ? app.slice(0, REG.nbRecords).map(carteApproche).join("") : videIllu("Aucun joueur ni équipe en approche d'un record.");
+  if (app.length > REG.nbRecords) h += `<a class="lien" href="#joueurs">Tous les records en approche (${app.length}) ›</a>`;
   h += `</section>`;
   // classements
   const enCours = Object.entries(D.cls).map(([code, par]) => { const s = Object.keys(par).sort().reverse()[0]; return {code, s, c: par[s]}; })
-    .filter(x => x.c && !x.c.final && x.c.groupes?.length === 1).sort((a, b) => (D.comps.findIndex(c => c.code === a.code)) - (D.comps.findIndex(c => c.code === b.code)));
+    .filter(x => x.c && !x.c.final && x.c.groupes?.length === 1 && !REG.compsMasquees.includes(x.code)).sort((a, b) => (D.comps.findIndex(c => c.code === a.code)) - (D.comps.findIndex(c => c.code === b.code)));
+  h += BL("classements");
   for (const x of enCours.slice(0, 4)) {
     h += `<section class="carte" style="--c:${compCoul(x.code)}"><div class="comp-h" style="margin-top:0">${embleme(x.code, 30)}<b style="font-size:17px">${esc(nomComp(x.code))}</b></div><p class="legende">Classement officiel au ${dateFr(x.c.lu)} · source : ${esc(x.c.source || "Highlightly")}</p>`;
     h += tableClassement(x.c.groupes[0].lignes.slice(0, 5), true);
@@ -530,8 +569,8 @@ function vueAccueil() {
   }
   // actualités
   const rub = lsLire(LS + "rubrique") || "Tout";
-  const dispo = ["Tout", ...RUBRIQUES.filter(r => articles(r).length)];
-  h += `<section class="carte"><h2 class="h2">Actualités</h2>`;
+  const dispo = ["Tout", ...RUBRIQUES.filter(r => articles(r).length && (!REG.rubriques.length || REG.rubriques.includes(r)))];
+  h += BL("actus") + `<section class="carte"><h2 class="h2">Actualités</h2>`;
   if (!D.actus) h += `<div class="vide">Actualités indisponibles.</div>`;
   else {
     h += puces(dispo.map(r => [r, r]), rub, "data-rubrique") + `<div style="height:12px"></div>`;
@@ -539,13 +578,16 @@ function vueAccueil() {
     h += l.length ? l.slice(0, 5).map((a, i) => carteArticle(a, i === 0)).join("") : videIllu("Aucun article.");
     h += `<a class="lien" href="#actus">Toutes les actus ›</a>`;
   }
-  h += `</section></div>`;
+  h += `</section></div></div>`;
   APP().innerHTML = h;
+  { const pile = APP().querySelector(".pile");   // ordre et blocs choisis dans les Réglages
+    for (const n of REG.blocs) { const b = pile.querySelector(`[data-bloc="${n}"]`); if (b) pile.appendChild(b); }
+    for (const n of REG.blocsMasques) { const b = pile.querySelector(`[data-bloc="${n}"]`); if (b) b.remove(); } }
   APP().querySelectorAll("[data-rubrique]").forEach(b => b.onclick = () => { lsEcrire(LS + "rubrique", b.dataset.rubrique); vueAccueil(); });
   if (!D.jIndex && app.some(a => !a.type.startsWith("equipe"))) setTimeout(() => chargerJoueursIndex().then(() => {
     const bloc = $("#blocApproches"); if (!bloc || !location.hash.match(/^(#accueil)?$/)) return;
-    const l = approchesTriees(); bloc.querySelectorAll(".app2").forEach(e => e.remove());
-    bloc.querySelector(".legende").insertAdjacentHTML("afterend", l.slice(0, 6).map(carteApproche).join(""));
+    const l = approchesTriees().filter(a => !REG.compsMasquees.includes(a.code)); bloc.querySelectorAll(".app2").forEach(e => e.remove());
+    bloc.querySelector(".legende").insertAdjacentHTML("afterend", l.slice(0, REG.nbRecords).map(carteApproche).join(""));
   }).catch(() => {}), 1500);
   APP().querySelectorAll("[data-ouvrir]").forEach(b => b.onclick = () => { const k = "ouvert-" + b.dataset.ouvrir; sessionStorage.getItem(k) === "1" ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, "1"); const y = SC().scrollTop; vueAccueil(); SC().scrollTop = y; });
   APP().querySelectorAll("[data-choisir-suivie]").forEach(b => b.onclick = () => choisirEquipe("Équipe à suivre", k => { const s = lsJson(LS + "suivies", []); if (!s.includes(k)) s.push(k); lsEcrire(LS + "suivies", JSON.stringify(s)); vueAccueil(); }));
@@ -904,7 +946,7 @@ async function vueJoueurs() {
 function photoDe(nom) {
   const k = norm(nom), perso = lsLire(LS + "photo-" + k);
   if (perso) return {src: perso, perso: true};
-  const p = D.photos[k]; return p ? {src: p.image, p} : null;
+  const p = REG.photosWiki ? D.photos[k] : null; return p ? {src: p.image, p} : null;
 }
 function vignette(nom, t) {
   const p = photoDe(nom);
@@ -977,38 +1019,98 @@ function ajouterPhoto(fichier, nom) {
 function vueDonnees() {
   const incertains = D.M.filter(m => m.et === "D");
   const suivies = lsJson(LS + "suivies", []);
-  let h = haut("Données", "Sources, collecte et réglages") + `<div class="pile">`;
-  h += `<section class="carte"><h2 class="h2">Dernières mises à jour</h2>
+  const perso = lsJson(LS + "couleursPerso", {});
+  const mesPhotos = (() => { const l = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(LS + "photo-")) l.push(k); } } catch (e) { } return l; })();
+  const bascule = (k, lib, sous) => `<div class="reg"><span class="lib"><span>${lib}</span>${sous ? `<span class="petit">${sous}</span>` : ""}</span><button type="button" class="bascule" role="switch" aria-checked="${!!REG[k]}" aria-label="${esc(lib)}" data-bas="${k}"></button></div>`;
+  const choix = (k, lib, opts, sous) => `<div class="reg"><span class="lib"><span>${lib}</span>${sous ? `<span class="petit">${sous}</span>` : ""}</span><span class="seg2">${opts.map(([v, l]) => `<button type="button" class="${String(REG[k]) === String(v) ? "on" : ""}" data-choix="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</span></div>`;
+  const NOMS_BLOCS = {semaine: "La semaine et ses matchs", suivies: "Mes équipes", records: "Records en approche", classements: "Classements", actus: "Actualités"};
+  const comps = D.comps.filter(c => c.matchs);
+  let h = haut("Réglages", "Personnalisation, données et sources") + `<div class="pile">`;
+  // accueil
+  h += `<section class="carte" data-sec="Accueil"><h2 class="h2">Accueil</h2><p class="legende">Ordre des blocs (flèches) et blocs affichés</p>`;
+  h += REG.blocs.map((n, i) => `<div class="reg"><span class="lib">${esc(NOMS_BLOCS[n])}</span><span style="display:flex;gap:6px;align-items:center">
+    <button class="mini-btn" data-monte="${i}" aria-label="Monter" ${i ? "" : "disabled"}>↑</button><button class="mini-btn" data-descend="${i}" aria-label="Descendre" ${i < REG.blocs.length - 1 ? "" : "disabled"}>↓</button>
+    <button type="button" class="bascule" role="switch" aria-checked="${!REG.blocsMasques.includes(n)}" aria-label="Afficher ${esc(NOMS_BLOCS[n])}" data-bloc-vis="${n}"></button></span></div>`).join("");
+  h += choix("nbMatchs", "Matchs par compétition", [[4, "4"], [8, "8"], [0, "Tous"]]);
+  h += choix("avant", "Résultats depuis", [[0, "aujourd'hui"], [2, "2 j"], [7, "7 j"]]);
+  h += choix("apres", "Matchs à venir sur", [[3, "3 j"], [7, "7 j"], [14, "14 j"]]);
+  h += choix("nbRecords", "Records affichés", [[3, "3"], [6, "6"], [12, "12"]]);
+  h += `<div class="petit" style="margin:12px 0 6px">Compétitions affichées sur l'accueil</div><div class="puces" style="justify-content:flex-start">${comps.map(c => `<button class="puce ${REG.compsMasquees.includes(c.code) ? "" : "on"}" data-compvis="${c.code}">${esc(nomComp(c.code))}</button>`).join("")}</div></section>`;
+  // affichage
+  h += `<section class="carte" data-sec="Affichage"><h2 class="h2">Affichage</h2>`;
+  h += choix("taille", "Taille du texte", [["normal", "Normale"], ["grand", "Grande"]]);
+  h += bascule("animations", "Animations", "Apparitions douces des blocs");
+  h += bascule("contraste", "Contraste renforcé", "Textes secondaires et bordures plus clairs");
+  h += choix("noms", "Noms des sélections", [["fr", "Français"], ["origine", "D'origine"]], "Angleterre ou England");
+  h += choix("heure", "Heures des matchs", [["paris", "Paris"], ["appareil", "Appareil"]], "Fuseau de l'iPhone en voyage");
+  h += `<div class="reg"><span class="lib"><span>Onglet à l'ouverture</span></span><span class="seg2">${[["accueil", "Accueil"], ["dernier", "Dernier"]].map(([v, l]) => `<button type="button" class="${(lsLire(LS + "ouverture") || "accueil") === v ? "on" : ""}" data-ouv="${v}">${l}</button>`).join("")}</span></div></section>`;
+  // actus, records, photos
+  h += `<section class="carte" data-sec="Actus, records et photos"><h2 class="h2">Actus, records et photos</h2>`;
+  h += `<div class="petit" style="margin:4px 0 6px">Pays suivis pour les actus (aucun choisi = tous)</div><div class="puces" style="justify-content:flex-start;margin-bottom:6px">${RUBRIQUES.map(r => `<button class="puce ${REG.rubriques.includes(r) ? "on" : ""}" data-rub="${esc(r)}">${esc(r)}</button>`).join("")}</div>`;
+  h += bascule("actusFr", "Actus en français seulement", "Titres français ou traduits");
+  h += bascule("connus", "Joueurs connus d'abord", "Ordre des records en approche");
+  h += bascule("photosWiki", "Photos Wikimedia", "Sinon, seulement tes photos et les initiales");
+  h += `<div class="reg"><span class="lib"><span>Mes photos ajoutées</span><span class="petit">${mesPhotos.length} photo${mesPhotos.length > 1 ? "s" : ""} sur cet appareil</span></span>${mesPhotos.length ? `<button class="btn rouge" id="videPhotos" style="min-height:36px;font-size:13px">Tout supprimer</button>` : ""}</div></section>`;
+  // équipes et couleurs
+  h += `<section class="carte" data-sec="Équipes et couleurs"><h2 class="h2">Mes équipes</h2>
+    ${suivies.map((k, i) => `<div class="reg"><span style="display:flex;align-items:center;gap:10px;min-width:0">${ecu(k, 26)}<span>${esc(nomEq(k))}</span></span><span style="display:flex;gap:6px"><button class="mini-btn" data-smonte="${i}" ${i ? "" : "disabled"} aria-label="Monter">↑</button><button class="btn" data-retirer="${esc(k)}" style="min-height:36px;font-size:13px">Retirer</button></span></div>`).join("") || `<div class="vide">Aucune équipe suivie.</div>`}
+    <button class="lien" id="ajSuivie">Ajouter une équipe suivie ›</button>
+    <h2 class="h2" style="margin-top:14px">Couleurs d'un club</h2><p class="legende">Tes couleurs passent avant toutes les autres, sur cet appareil</p>
+    ${Object.entries(perso).map(([k, c]) => `<div class="reg"><span style="display:flex;align-items:center;gap:10px;min-width:0">${ecu(k, 26)}<span>${esc(nomEq(k))}</span></span><span style="display:flex;gap:6px;align-items:center">
+      <input type="color" value="${esc(c[0])}" data-coul="${esc(k)}" data-i="0" aria-label="Couleur principale"><input type="color" value="${esc(c[1] || "#ffffff")}" data-coul="${esc(k)}" data-i="1" aria-label="Seconde couleur">
+      <button class="mini-btn" data-sanscoul="${esc(k)}" aria-label="Retirer">×</button></span></div>`).join("")}
+    <button class="lien" id="ajCoul">Choisir les couleurs d'un club ›</button></section>`;
+  // données et code
+  h += `<section class="carte" data-sec="Données et code"><h2 class="h2">Données et code</h2>
     <div class="ligne" style="cursor:default"><span>Matchs et classements</span><span class="petit">${dateFr(D.idx.collecte)} à ${heureParis(D.idx.collecte.replace("Z", ""))}</span></div>
     <div class="ligne" style="cursor:default"><span>Actualités</span><span class="petit">${D.actus ? dateFr(D.actus.mise_a_jour) + " à " + heureParis(D.actus.mise_a_jour.replace("Z", "")) : "indisponibles"}</span></div>
-    <div class="ligne" style="cursor:default"><span>Photos des joueurs</span><span class="petit">${D.photosMaj ? dateFr(D.photosMaj) + " · " + nb(Object.keys(D.photos).length) + " photos" : "indisponibles"}</span></div></section>`;
-  h += `<section class="carte"><h2 class="h2">Matchs dans la base</h2><table class="t"><thead><tr><th>Compétition</th><th class="n">Matchs</th><th class="n">Depuis</th></tr></thead><tbody>${D.comps.filter(c => c.matchs).map(c => { const p = D.M.filter(m => m.code === c.code).map(m => m.d).sort()[0];
-    return `<tr><th style="font-weight:500"><a href="#comp/${c.code}" style="color:var(--txt);text-decoration:none">${esc(nomComp(c.code))}</a></th><td class="n">${nb(c.matchs)}</td><td class="n" style="color:var(--gris)">${p ? p.slice(0, 4) : ""}</td></tr>`; }).join("")}</tbody></table></section>`;
-  h += `<section class="carte"><h2 class="h2">Scores incertains · ${incertains.length}</h2><p class="legende">Les deux sources diffèrent : matchs exclus des statistiques</p>${incertains.map(m => `<a class="ligne" href="#match/${m.code}/${enc(m.id)}"><span class="d"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${dateFr(m.d)} · ${esc(nomComp(m.code))}</span></span><span class="petit" style="text-align:right">${scoreTxt(m)}<br>autre : ${esc(Array.isArray(m.autre) ? m.autre.join(" - ") : m.autre ?? "?")}</span></a>`).join("") || `<div class="vide">Aucun.</div>`}</section>`;
-  h += `<section class="carte"><h2 class="h2">Sources et licences</h2>
-    ${[["Highlightly", "Saison en cours, classements officiels, feuilles de match (usage personnel, données chiffrées)"], ["rugby-data", "Historique, compositions, marqueurs · licence MIT, Daniel Williams et contributeurs"],
-      ["Wikidata et Wikimedia Commons", "Photos des joueurs · auteur et licence affichés sur chaque fiche"], ["Actualités", (D.actus?.sources || []).map(s => s.source).filter((v, i, a) => a.indexOf(v) === i).join(", ") + " · titres et liens seulement"],
-      ["Traduction", "MyMemory (titres RTÉ) · Google Traduction (articles, à la demande)"]].map(([n, d]) => `<div style="padding:10px 0;border-bottom:1px solid var(--trait);font-size:13px"><strong>${esc(n)}</strong><div class="petit" style="margin-top:2px">${esc(d)}</div></div>`).join("")}</section>`;
-  h += `<section class="carte"><h2 class="h2">Réglages</h2>
-    <div class="ligne" style="cursor:default"><span>Équipes suivies</span><span class="petit">${suivies.map(nomEq).join(", ") || "aucune"}</span></div>
-    ${suivies.map(k => `<div class="ligne" style="cursor:default"><span style="display:flex;align-items:center;gap:10px">${ecu(k, 26)}${esc(nomEq(k))}</span><button class="btn" data-retirer="${esc(k)}" style="min-height:36px;font-size:13px">Retirer</button></div>`).join("")}
-    <button class="lien" id="ajSuivie">Ajouter une équipe suivie ›</button>
-    <div class="petit" style="margin:10px 0 6px">Onglet à l'ouverture</div>
-    ${puces([["accueil", "Accueil"], ["dernier", "Dernier utilisé"]], lsLire(LS + "ouverture") || "accueil", "data-ouv")}
+    <div class="ligne" style="cursor:default"><span>Photos des joueurs</span><span class="petit">${D.photosMaj ? dateFr(D.photosMaj) + " · " + nb(Object.keys(D.photos).length) + " photos" : "indisponibles"}</span></div>
+    <button class="btn" id="recharger" style="width:100%;margin-top:12px">Recharger les données</button>
     <button class="btn" id="code" style="width:100%;margin-top:10px">Saisir le code à nouveau</button>
     <button class="btn rouge" id="vider" style="width:100%;margin-top:10px">Effacer la copie locale des données</button>
+    <button class="btn" id="raz" style="width:100%;margin-top:10px">Remettre les réglages par défaut</button></section>`;
+  // base
+  h += `<section class="carte" data-sec="Base de données"><h2 class="h2">Matchs dans la base</h2><table class="t"><thead><tr><th>Compétition</th><th class="n">Matchs</th><th class="n">Depuis</th></tr></thead><tbody>${comps.map(c => { const p = D.M.filter(m => m.code === c.code).map(m => m.d).sort()[0];
+    return `<tr><th style="font-weight:500"><a href="#comp/${c.code}" style="color:var(--txt);text-decoration:none">${esc(nomComp(c.code))}</a></th><td class="n">${nb(c.matchs)}</td><td class="n" style="color:var(--gris)">${p ? p.slice(0, 4) : ""}</td></tr>`; }).join("")}</tbody></table></section>`;
+  h += `<section class="carte" data-sec="Scores incertains"><h2 class="h2">Scores incertains · ${incertains.length}</h2><p class="legende">Les deux sources diffèrent : matchs exclus des statistiques</p>${incertains.map(m => `<a class="ligne" href="#match/${m.code}/${enc(m.id)}"><span class="d"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${dateFr(m.d)} · ${esc(nomComp(m.code))}</span></span><span class="petit" style="text-align:right">${scoreTxt(m)}<br>autre : ${esc(Array.isArray(m.autre) ? m.autre.join(" - ") : m.autre ?? "?")}</span></a>`).join("") || videIllu("Aucun.")}</section>`;
+  // légende
+  h += `<section class="carte" data-sec="Légende"><h2 class="h2">Légende</h2>
+    ${[[`<span class="past V">V</span><span class="past N">N</span><span class="past D">D</span>`, "Victoire, nul, défaite"], [`<span class="badge alerte">Score incertain</span>`, "Les sources diffèrent : exclu des totaux"],
+      [`<span class="badge alerte">Tapis vert</span>`, "Match attribué : exclu des statistiques de score"], [`<span class="badge">Reporté</span>`, "Reporté ou annulé"], [ecu("r:exemple", 24), "Écusson aux couleurs du club (pas un logo officiel)"],
+      [`<span style="font-size:20px">🇫🇷</span>`, "Drapeau d'une sélection ou des pays d'une compétition"], [anneau(97, 36), "Pourcentage d'un record de la base (pas un record officiel)"]]
+      .map(([v, l]) => `<div class="reg"><span style="display:flex;gap:4px;align-items:center;flex:none">${v}</span><span class="petit" style="text-align:right">${l}</span></div>`).join("")}</section>`;
+  // sources
+  h += `<section class="carte" data-sec="Sources et licences"><h2 class="h2">Sources et licences</h2>
+    ${[["Highlightly", "Saison en cours, classements officiels, feuilles de match (usage personnel, données chiffrées)"], ["rugby-data", "Historique, compositions, marqueurs · licence MIT, Daniel Williams et contributeurs"],
+      ["Wikidata et Wikimedia Commons", "Photos des joueurs (auteur et licence sur chaque fiche) et couleurs officielles des clubs (CC0)"], ["Actualités", (D.actus?.sources || []).map(s => s.source).filter((v, i, a) => a.indexOf(v) === i).join(", ") + " · titres et liens seulement"],
+      ["Traduction", "MyMemory (titres RTÉ) · Google Traduction (articles, à la demande)"]].map(([n, d]) => `<div style="padding:10px 0;border-bottom:1px solid var(--trait);font-size:13px"><strong>${esc(n)}</strong><div class="petit" style="margin-top:2px">${esc(d)}</div></div>`).join("")}
     <p class="petit centre" style="margin:12px 0 0">H2H Rugby · appli ${VERSION_APPLI} · collecteur ${esc(D.idx.version_collecteur || "")}</p></section></div>`;
   APP().innerHTML = h;
-  APP().querySelectorAll("[data-retirer]").forEach(b => b.onclick = () => { lsEcrire(LS + "suivies", JSON.stringify(suivies.filter(x => x !== b.dataset.retirer))); vueDonnees(); });
-  $("#ajSuivie").onclick = () => choisirEquipe("Équipe à suivre", k => { if (!suivies.includes(k)) suivies.push(k); lsEcrire(LS + "suivies", JSON.stringify(suivies)); vueDonnees(); });
-  APP().querySelectorAll("[data-ouv]").forEach(b => b.onclick = () => { lsEcrire(LS + "ouverture", b.dataset.ouv); vueDonnees(); });
+  const re = () => { const y = SC().scrollTop; vueDonnees(); SC().scrollTop = y; };
+  APP().querySelectorAll("[data-bas]").forEach(b => b.onclick = () => { setReg(b.dataset.bas, !REG[b.dataset.bas]); re(); });
+  APP().querySelectorAll("[data-choix]").forEach(b => b.onclick = () => { const v = b.dataset.v; setReg(b.dataset.choix, /^\d+$/.test(v) ? +v : v); re(); });
+  APP().querySelectorAll("[data-monte],[data-descend]").forEach(b => b.onclick = () => { const i = +(b.dataset.monte ?? b.dataset.descend), j = b.dataset.monte != null ? i - 1 : i + 1; const l = REG.blocs.slice(); [l[i], l[j]] = [l[j], l[i]]; setReg("blocs", l); re(); });
+  APP().querySelectorAll("[data-bloc-vis]").forEach(b => b.onclick = () => { const n = b.dataset.blocVis, l = REG.blocsMasques.filter(x => x !== n); if (!REG.blocsMasques.includes(n)) l.push(n); setReg("blocsMasques", l); re(); });
+  APP().querySelectorAll("[data-compvis]").forEach(b => b.onclick = () => { const c = b.dataset.compvis, l = REG.compsMasquees.filter(x => x !== c); if (!REG.compsMasquees.includes(c)) l.push(c); setReg("compsMasquees", l); re(); });
+  APP().querySelectorAll("[data-rub]").forEach(b => b.onclick = () => { const r = b.dataset.rub, l = REG.rubriques.filter(x => x !== r); if (!REG.rubriques.includes(r)) l.push(r); setReg("rubriques", l); re(); });
+  APP().querySelectorAll("[data-ouv]").forEach(b => b.onclick = () => { lsEcrire(LS + "ouverture", b.dataset.ouv); re(); });
+  APP().querySelectorAll("[data-retirer]").forEach(b => b.onclick = () => { lsEcrire(LS + "suivies", JSON.stringify(suivies.filter(x => x !== b.dataset.retirer))); re(); });
+  APP().querySelectorAll("[data-smonte]").forEach(b => b.onclick = () => { const i = +b.dataset.smonte, l = suivies.slice(); [l[i - 1], l[i]] = [l[i], l[i - 1]]; lsEcrire(LS + "suivies", JSON.stringify(l)); re(); });
+  $("#ajSuivie").onclick = () => choisirEquipe("Équipe à suivre", k => { if (!suivies.includes(k)) suivies.push(k); lsEcrire(LS + "suivies", JSON.stringify(suivies)); re(); });
+  $("#ajCoul").onclick = () => choisirEquipe("Couleurs de quel club ?", k => { const p = lsJson(LS + "couleursPerso", {}); p[k] = couleursEq(k).slice(0, 2); lsEcrire(LS + "couleursPerso", JSON.stringify(p)); re(); });
+  APP().querySelectorAll("[data-coul]").forEach(inp => inp.onchange = () => { const p = lsJson(LS + "couleursPerso", {}); const c = p[inp.dataset.coul] || ["#4C8DFF", "#FFFFFF"]; c[+inp.dataset.i] = inp.value.toUpperCase(); p[inp.dataset.coul] = c; lsEcrire(LS + "couleursPerso", JSON.stringify(p)); re(); });
+  APP().querySelectorAll("[data-sanscoul]").forEach(b => b.onclick = () => { const p = lsJson(LS + "couleursPerso", {}); delete p[b.dataset.sanscoul]; lsEcrire(LS + "couleursPerso", JSON.stringify(p)); re(); });
+  if ($("#videPhotos")) $("#videPhotos").onclick = () => { if (confirm("Supprimer toutes les photos ajoutées sur cet appareil ?")) { mesPhotos.forEach(k => lsEcrire(k, null)); re(); } };
+  $("#recharger").onclick = () => location.reload();
   $("#code").onclick = () => { lsEcrire(LS_CODE, null); location.reload(); };
   $("#vider").onclick = async () => { try { await caches.delete(CACHE); } catch (e) { } lsEcrire(LS + "index", null); location.reload(); };
+  $("#raz").onclick = () => { if (confirm("Remettre tous les réglages par défaut ? (équipes suivies et photos conservées)")) { REG = Object.assign({}, REG_DEF); setReg("blocs", REG_DEF.blocs.slice()); re(); } };
 }
 
 /* ---------------------------------------------------------------- navigation */
 function route() {
   const [vue, ...arg] = location.hash.slice(1).split("/").map(decodeURIComponent);
+  if (vue === "reglages") { location.replace("#donnees"); return; }
   const onglet = {accueil: "accueil", actus: "accueil", comp: "comp", equipe: "equipe", duel: "duel", match: "", joueurs: "joueurs", joueur: "joueurs", donnees: "donnees"}[vue || "accueil"] ?? "accueil";
   majNav(onglet);
   MINI = null; $("#mini").classList.remove("on"); $("#mini").innerHTML = "";
@@ -1027,6 +1129,7 @@ function route() {
   } catch (e) { console.error(e); APP().innerHTML = haut("Erreur", "") + `<div class="pile"><section class="carte"><div class="note">${esc(e.message)}</div></section></div>`; }
 }
 window.addEventListener("hashchange", route);
+appliquerAffichage();
 
 /* ================= refonte visuelle 0.3.0 : composants ================= */
 const COMP_COUL = {top14: "#3B82F6", prod2: "#06B6D4", prem: "#8B5CF6", urc: "#10B981", ccup: "#F59E0B", chal: "#F97316", "6n": "#22C55E",
@@ -1052,7 +1155,7 @@ const drapeau = nom => DRAPEAUX[norm(nom)] || null;
 const fondEq = k => { const [c1, c2] = couleursEq(k); return clair(c1) && !clair(c2) ? c2 : c1; };   // fond des bandeaux : jamais clair
 const clair = h => { const n = parseInt(String(h).slice(1, 7), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
 function couleursEq(k) {
-  const c = D.corrCouleurs?.[norm(nomBrut(k))]?.couleurs || D.couleurs?.[k]?.couleurs;   // corrections validées d'abord
+  const c = lsJson(LS + "couleursPerso", {})[k] || D.corrCouleurs?.[norm(nomBrut(k))]?.couleurs || D.couleurs?.[k]?.couleurs;   // corrections validées d'abord
   if (c && c.length) return [c[0], c[1] || (clair(c[0]) ? "#1A1A1A" : "#FFFFFF")];
   return PALETTE[hash(nomEq(k)) % PALETTE.length];
 }
@@ -1118,7 +1221,7 @@ function notoriete(a) {
 function approchesTriees() {
   const app = [];
   for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code, connu: 0});
-  for (const a of app) a.connu = notoriete(a);
+  for (const a of app) a.connu = REG.connus ? notoriete(a) : 0;
   return app.sort((a, b) => b.connu - a.connu || (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record) || b.valeur - a.valeur);
 }
 function carteApproche(a) {
