@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="H2H Rugby">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<title>H2H Rugby</title>
+<style>
+:root{--fond:#0B1020;--carte:#151C2E;--creux:#0F1628;--trait:#26304A;--bord:#2C3A5E;--txt:#E8ECF5;--txt2:#C9D2E4;--gris:#9AA6BF;
+  --a:#4C8DFF;--a2:#7FB0FF;--b:#FF8A3D;--b2:#FFA66B;--or:#F2C46B;--v:#4CC38A;--d:#FF6B6B;--n:#C9D2E4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fond);color:var(--txt);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+a{color:var(--a2)}
+button{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto}
+header.haut{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.rond{width:44px;height:44px;flex:none;border-radius:14px;background:var(--carte);display:flex;align-items:center;justify-content:center;color:var(--txt);text-decoration:none;font-size:22px;border:none}
+.titre{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:22px;line-height:1.15}
+.sous{font-size:12px;color:var(--gris)}
+.pile{display:flex;flex-direction:column;gap:16px;padding:4px 16px 24px}
+.carte{background:var(--carte);border-radius:22px;padding:16px}
+.une{background:linear-gradient(160deg,#1B2A4E,#151C2E);border:1px solid var(--bord)}
+.h2{margin:0 0 4px;font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;text-align:center}
+.legende{margin:0 0 12px;font-size:12px;color:var(--gris);text-align:center}
+.petit{font-size:12px;color:var(--gris)}
+.centre{text-align:center}
+.puces{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.puce{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--bord);background:var(--creux);color:var(--txt2);font:500 13px Inter,sans-serif;cursor:pointer}
+.puce.on{background:var(--a);color:#0B1020;border-color:var(--a)}
+.lien{display:block;width:100%;margin-top:8px;text-align:center;font-size:14px;font-weight:600;padding:10px;text-decoration:none;color:var(--a2);background:none;border:none;cursor:pointer}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--trait);text-decoration:none;color:var(--txt);font-size:14px;cursor:pointer}
+.ligne:last-child{border-bottom:none}
+.ligne .d{display:flex;flex-direction:column;gap:2px;min-width:0}
+.match{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:8px;background:var(--creux);border-radius:12px;padding:9px 10px;font-size:14px;color:var(--txt);text-decoration:none;cursor:pointer;margin-bottom:8px}
+.match .g{text-align:right}.match .s{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.gagne{font-weight:700}
+.tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tuile{background:var(--creux);border-radius:16px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;border:none;color:var(--txt);cursor:pointer}
+.gros{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tuile .l{font-size:11px;color:var(--txt2)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{padding:8px 4px;border-bottom:1px solid var(--trait);text-align:left}
+table.t thead th{color:var(--gris);font-weight:500;font-size:12px}
+table.t tr:last-child td,table.t tr:last-child th{border-bottom:none}
+.n{text-align:right!important;font-variant-numeric:tabular-nums}
+.ecu{flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;border-style:solid}
+.pastilles{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.past{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0B1020}
+.V{background:var(--v)}.D{background:var(--d)}.N{background:var(--n)}
+.barre{height:8px;border-radius:4px;background:var(--trait);overflow:hidden}
+.barre>div{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--or))}
+.art{display:flex;gap:12px;background:var(--creux);border-radius:14px;padding:10px;margin-bottom:10px}
+.art img,.art .img{width:72px;height:72px;flex:none;border-radius:10px;object-fit:cover;background:var(--trait)}
+.art .c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.art .tt{font-size:14px;font-weight:600;line-height:1.3}
+.art .act{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.vide{padding:14px;text-align:center;color:var(--gris);font-size:13px}
+nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgba(15,22,40,.96);border-top:1px solid var(--trait);padding:6px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.onglets a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;justify-content:center;text-decoration:none;font-size:11px;color:var(--gris)}
+nav.onglets a i{width:6px;height:6px;border-radius:3px;background:currentColor}
+nav.onglets a.on{color:var(--a2)}
+input.champ,select.champ{width:100%;min-height:48px;background:var(--creux);border:1px solid var(--bord);border-radius:14px;padding:0 14px;color:var(--txt);font:500 16px Inter,sans-serif}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,8,18,.8);display:flex;align-items:flex-end;justify-content:center}
+.panneau{background:var(--carte);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bord);background:var(--creux);color:var(--txt);font-weight:600;cursor:pointer}
+.btn.plein{background:var(--a);border-color:var(--a);color:#0B1020}
+.btn.rouge{border-color:var(--d);color:#FF8A8A;background:transparent}
+.note{background:#2A1D12;border:1px solid #6B4A1F;color:#F7D9A8;border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0}
+.chargement{position:fixed;inset:0;z-index:30;background:var(--fond);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.jauge{width:220px;height:6px;border-radius:3px;background:var(--trait);overflow:hidden}.jauge>div{height:6px;width:0;background:var(--a);transition:width .2s}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--creux);border-radius:12px;padding:4px;margin:10px 0}
+.seg button{min-height:40px;border:none;border-radius:9px;background:transparent;color:var(--txt2);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--a);color:#0B1020}
+.cmp td,.cmp th{text-align:center}
+.photo{width:112px;height:112px;border-radius:56px;object-fit:cover;background:var(--trait);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;font-weight:700}
+.frise{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.frise span{height:20px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="onglets" id="nav"></nav>
+<div class="chargement" id="chargement"><div class="titre">H2H Rugby</div><div class="sous" id="etape">Démarrage…</div><div class="jauge"><div id="jauge"></div></div></div>
+<script>
+"use strict";
+/* ======================================================================
+   H2H Rugby · appli (GitHub Pages). Lit les fichiers produits par le
+   collecteur (donnees/), chiffrés : déchiffrés sur l'appareil avec le code
+   à 8 chiffres (même code que l'appli Tennis), gardés en cache.
+   Règle : l'appli n'affiche que des comptes et des sommes de résultats
+   réels ; jamais de classement recalculé, de note ou de pronostic.
+   ====================================================================== */
+const VERSION_APPLI = "0.1.0";
+const BASE = "./donnees/";
+const CACHE = "h2h-rugby-donnees";
+const LS_CODE = "h2h-code";                 // partagé avec l'appli Tennis (même code)
+const LS = "h2h-rugby-";
+const ETATS = {T: "terminé", A: "à venir", E: "en cours", R: "reporté ou annulé", D: "score incertain", F: "attribué sur tapis vert", X: "inconnu"};
+const TYPES = {E: "Essai", EP: "Essai de pénalité", T: "Transfo.", P: "Pénalité", D: "Drop"};
+const RUBRIQUES = ["International", "France", "Angleterre", "Irlande", "Écosse", "Galles", "Afrique du Sud", "Argentine"];
+
+const D = {idx: null, comps: [], compIdx: {}, eq: {}, M: [], parId: new Map(), parEq: new Map(), cls: {}, rec: {}, actus: null, photos: {},
+  jIndex: null, jComp: {}, fiches: {}, code: null};
+
+/* ---------------------------------------------------------------- outils */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const norm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const lsLire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsEcrire = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const lsJson = (k, def) => { try { return JSON.parse(lsLire(k)) ?? def; } catch (e) { return def; } };
+const nb = x => Number(x).toLocaleString("fr-FR");
+const enc = s => encodeURIComponent(s);
+const auj = () => new Date().toISOString().slice(0, 10);
+function plusJours(d, n) { const x = new Date(d.slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+function dateFr(d, avecAnnee = true) { if (!d) return ""; const j = jourParis(d); return avecAnnee ? `${j.slice(8, 10)}/${j.slice(5, 7)}/${j.slice(0, 4)}` : `${j.slice(8, 10)}/${j.slice(5, 7)}`; }
+const FMT_J = new Intl.DateTimeFormat("fr-CA", {timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"});
+const FMT_H = new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit"});
+const FMT_JS = new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "numeric"});
+function aHeure(d) { return d && d.length > 10; }
+function instant(d) { return new Date(d.length > 10 ? d + (d.length === 16 ? ":00Z" : "") : d + "T12:00:00Z"); }
+function jourParis(d) { return aHeure(d) ? FMT_J.format(instant(d)) : d.slice(0, 10); }
+function heureParis(d) { return aHeure(d) ? FMT_H.format(instant(d)).replace(":", " h ").replace(/ h 00$/, " h") : ""; }
+function quandLong(d) { return new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", weekday: "short"}).format(instant(d)) + " " + dateFr(d) + (aHeure(d) ? " · " + heureParis(d) : ""); }
+function quand(d) { return FMT_JS.format(instant(d)) + (aHeure(d) ? " · " + heureParis(d) : ""); }
+function age(n) { if (!n) return null; const a = new Date(), b = new Date(n); let x = a.getFullYear() - b.getFullYear(); if (a < new Date(a.getFullYear(), b.getMonth(), b.getDate())) x--; return x; }
+function initiales(nom) { const m = String(nom || "?").replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean); if (!m.length) return "?"; return (m.length > 1 ? m[0][0] + m[1][0] : m[0].slice(0, 2)).toUpperCase(); }
+const PALETTE = [["#B3122E", "#1A1A1A"], ["#0F6B3A", "#FFFFFF"], ["#1F3C88", "#F2C46B"], ["#5B1A3A", "#FFFFFF"], ["#B5121B", "#1A1A1A"], ["#00539F", "#FFFFFF"],
+  ["#6A1B9A", "#FFFFFF"], ["#E65100", "#1A1A1A"], ["#00695C", "#F2C46B"], ["#263238", "#E8ECF5"], ["#AD1457", "#FFFFFF"], ["#2E7D32", "#1A1A1A"]];
+function hash(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function ecu(cle, taille = 40) {
+  const nom = nomEq(cle); const [c1, c2] = PALETTE[hash(nom) % PALETTE.length];
+  return `<span class="ecu" style="width:${taille}px;height:${taille}px;border-radius:${Math.round(taille * .3)}px;background:${c1};border-color:${c2};border-width:${taille > 30 ? 3 : 2}px;font-size:${Math.round(taille * .32)}px">${esc(initiales(nom))}</span>`;
+}
+const nomEq = k => D.eq[k] || String(k || "?").replace(/^r:/, "").replace(/\b\w/g, c => c.toUpperCase());
+const nomComp = code => (D.compIdx[code]?.nom || code).replace(/\s*\(ex-[^)]*\)/, "");
+const cyc = (v, a, b) => v === a ? b : a;
+
+/* ---------------------------------------------------------------- chargement et chiffrement */
+function etape(txt, p) { $("#etape").textContent = txt; if (p != null) $("#jauge").style.width = Math.round(100 * p) + "%"; }
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let CLE = null;
+async function cleAes(code, env) {
+  if (CLE && CLE.code === code && CLE.sel === env.sel) return CLE.k;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: b64(env.sel), iterations: env.iterations}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  CLE = {code, sel: env.sel, k};
+  return k;
+}
+async function dechiffrer(env) {
+  const clair = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(env.iv)}, await cleAes(D.code, env), b64(env.donnees));
+  const flux = new Blob([clair]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(flux).text());
+}
+/* fichier chiffré : gardé en cache (chiffré) tant que son empreinte ne change pas */
+async function lireBrut(nom, emp) {
+  const url = new URL(BASE + nom + "?v=" + (emp || "x"), location.href).href;
+  let cache = null;
+  try { cache = await caches.open(CACHE); const r = await cache.match(url); if (r && emp) return r.json(); } catch (e) { cache = null; }
+  try {
+    const r = await fetch(BASE + nom + (emp ? "?v=" + emp : ""), {cache: emp ? "default" : "no-cache"});
+    if (!r.ok) throw new Error(nom + " : HTTP " + r.status);
+    if (cache) { try { await cache.put(url, r.clone()); } catch (e) { /* stockage plein */ } }
+    return r.json();
+  } catch (e) {
+    if (cache) { const r = await cache.match(url); if (r) return r.json(); }   // hors connexion
+    throw e;
+  }
+}
+async function lireChiffre(nom) {
+  const emp = D.idx?.fichiers?.[nom] || null;
+  const env = await lireBrut(nom, emp);
+  return env && env.format === "h2h-tml-1" ? dechiffrer(env) : env;
+}
+async function nettoyerCache() {
+  try {
+    const c = await caches.open(CACHE);
+    for (const req of await c.keys()) {
+      const u = new URL(req.url); const nom = u.pathname.split("/").pop(); const v = u.searchParams.get("v");
+      const emp = D.idx.fichiers[nom] || (D.idx.fiches && Object.values(D.idx.fiches).flat().some(f => f[1] === nom) ? D.idx.fichiers[nom] : null);
+      if (D.idx.fichiers[nom] && emp !== v) await c.delete(req);
+    }
+  } catch (e) { /* sans importance */ }
+}
+function demanderCode(erreur) {
+  return new Promise(resolve => {
+    const m = document.createElement("div");
+    m.className = "modal";
+    m.innerHTML = `<div class="panneau"><div class="h2">Code des données</div>
+      <p class="legende">Les données sont chiffrées dans le dépôt public. Saisis le code à 8 chiffres (secret CODE_TML, le même que pour l'appli Tennis). Il reste sur cet appareil.</p>
+      ${erreur ? `<div class="note">${esc(erreur)}</div>` : ""}
+      <input class="champ" id="code" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code à 8 chiffres">
+      <div style="display:flex;gap:10px;margin-top:14px"><button class="btn plein" id="ok" style="flex:1">Valider</button></div></div>`;
+    document.body.appendChild(m);
+    const fin = () => { const v = m.querySelector("#code").value.trim(); if (!v) return; m.remove(); resolve(v); };
+    m.querySelector("#ok").onclick = fin;
+    m.querySelector("#code").onkeydown = e => { if (e.key === "Enter") fin(); };
+    setTimeout(() => m.querySelector("#code").focus(), 50);
+  });
+}
+
+async function charger() {
+  etape("Liste des fichiers…", 0.02);
+  try {
+    const r = await fetch(BASE + "index.json", {cache: "no-store"});
+    D.idx = await r.json();
+    lsEcrire(LS + "index", JSON.stringify(D.idx));
+  } catch (e) {
+    D.idx = lsJson(LS + "index", null);
+    if (!D.idx) throw new Error("Pas de connexion et aucune copie locale.");
+  }
+  D.comps = D.idx.competitions || [];
+  for (const c of D.comps) D.compIdx[c.code] = c;
+  D.code = lsLire(LS_CODE);
+  let erreur = null;
+  for (;;) {
+    if (!D.code) D.code = await demanderCode(erreur);
+    try { etape("Déchiffrement…", 0.08); const e = await lireChiffre("equipes.json"); D.eq = e.equipes || {}; lsEcrire(LS_CODE, D.code); break; }
+    catch (e) {
+      if (e.name === "OperationError") { erreur = "Code refusé : les données n'ont pas pu être déchiffrées."; D.code = null; lsEcrire(LS_CODE, null); CLE = null; continue; }
+      throw e;
+    }
+  }
+  const noms = Object.keys(D.idx.fichiers).filter(n => /^matchs-/.test(n));
+  let fait = 0;
+  const lus = await Promise.all(noms.map(async n => { const x = await lireChiffre(n); fait++; etape(`Matchs : ${fait} / ${noms.length}`, 0.1 + 0.6 * fait / noms.length); return [n, x]; }));
+  for (const [n, f] of lus) {
+    const code = n.slice(7, -5);
+    for (const m of f.matchs) {
+      const o = {id: m[0], code, d: m[1], s: m[2], j: m[3], dom: m[4], ext: m[5], sd: m[6], se: m[7], et: m[8], ed: m[9], ee: m[10], src: m[11], autre: m[12]};
+      D.M.push(o);
+    }
+  }
+  D.M.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  for (const m of D.M) {
+    D.parId.set(m.code + "|" + m.id, m);
+    for (const k of [m.dom, m.ext]) { let l = D.parEq.get(k); if (!l) D.parEq.set(k, l = []); l.push(m); }
+  }
+  etape("Classements et records…", 0.75);
+  const [cls, rec] = await Promise.all([lireChiffre("classements.json").catch(() => null), lireChiffre("records.json").catch(() => null)]);
+  D.cls = cls?.classements || {}; D.rec = rec?.competitions || {}; D.seuil = rec?.seuil_approche || 0.95;
+  etape("Actualités et photos…", 0.88);
+  const [ac, ph] = await Promise.all([lireChiffre("actualites.json").catch(() => null), lireChiffre("photos.json").catch(() => null)]);
+  D.actus = ac; D.photos = ph?.joueurs || {}; D.photosMaj = ph?.maj;
+  nettoyerCache();
+  etape("Prêt", 1);
+}
+async function chargerJoueursIndex() {
+  if (!D.jIndex) { const x = await lireChiffre("joueurs-index.json"); D.jIndex = x.joueurs || []; for (const j of D.jIndex) j.k = norm(j.nom); }
+  return D.jIndex;
+}
+async function chargerJoueursComp(code) {
+  if (!D.jComp[code]) D.jComp[code] = lireChiffre("joueurs-" + code + ".json");
+  return D.jComp[code];
+}
+async function chargerFiches(code, saison) {
+  const f = (D.idx.fiches?.[code] || []).find(x => x[0] === saison);
+  if (!f) return null;
+  if (!D.fiches[f[1]]) D.fiches[f[1]] = lireChiffre(f[1]);
+  return D.fiches[f[1]];
+}
+
+/* ---------------------------------------------------------------- calculs (comptes et sommes de résultats réels) */
+const av = m => m.et === "A" || (m.et === "X" && !Number.isInteger(m.sd) && jourParis(m.d) >= auj());   // à venir
+const compte = m => m.et === "T" && Number.isInteger(m.sd) && Number.isInteger(m.se);   // D, F, R exclus
+function resultat(m, k) { if (!compte(m)) return null; const p = m.dom === k ? m.sd : m.se, c = m.dom === k ? m.se : m.sd; return p > c ? "V" : p < c ? "D" : "N"; }
+function bilan(liste, k) {
+  const b = {m: 0, V: 0, N: 0, D: 0, pp: 0, pc: 0, ess: 0, essM: 0, domM: 0, domV: 0, extM: 0, extV: 0, large: null, lourde: null, serie: null};
+  for (const m of liste) {
+    if (!compte(m)) continue;
+    const dom = m.dom === k, p = dom ? m.sd : m.se, c = dom ? m.se : m.sd, r = p > c ? "V" : p < c ? "D" : "N";
+    b.m++; b[r]++; b.pp += p; b.pc += c;
+    const e = dom ? m.ed : m.ee; if (Number.isInteger(e) && Number.isInteger(dom ? m.ee : m.ed)) { b.ess += e; b.essM++; }
+    if (dom) { b.domM++; if (r === "V") b.domV++; } else { b.extM++; if (r === "V") b.extV++; }
+    if (r === "V" && (!b.large || p - c > b.large.e)) b.large = {e: p - c, m};
+    if (r === "D" && (!b.lourde || c - p > b.lourde.e)) b.lourde = {e: c - p, m};
+  }
+  // série en cours (liste du plus récent au plus ancien)
+  for (const m of liste) { const r = resultat(m, k); if (!r) continue; if (!b.serie) b.serie = {r, n: 1}; else if (b.serie.r === r) b.serie.n++; else break; }
+  return b;
+}
+const matchsEq = (k, code) => (D.parEq.get(k) || []).filter(m => !code || m.code === code);
+function saisonsDe(code) { return [...new Set(D.M.filter(m => m.code === code).map(m => m.s))].sort().reverse(); }
+function saisonCourante(code) {
+  const r = D.rec[code]?.saison_en_cours; if (r) return r;
+  return saisonsDe(code)[0];
+}
+function rangDe(k) {
+  const out = [];
+  for (const [code, par] of Object.entries(D.cls)) {
+    const s = Object.keys(par).sort().reverse()[0]; const c = par[s]; if (!c || c.final) continue;
+    for (const g of c.groupes) for (const l of g.lignes) if (l[1] === k) out.push({code, s, rang: l[0], pts: l[8], lu: c.lu, groupe: g.nom});
+  }
+  return out;
+}
+function prochain(k) { const t = new Date().toISOString().slice(0, 16); return (D.parEq.get(k) || []).filter(m => av(m) && m.d >= t.slice(0, 10)).sort((a, b) => a.d < b.d ? -1 : 1)[0]; }
+function dernier(k) { return (D.parEq.get(k) || []).find(m => m.et === "T" || m.et === "D" || m.et === "F"); }
+function scoreTxt(m) { return Number.isInteger(m.sd) && Number.isInteger(m.se) ? `${m.sd} - ${m.se}` : (av(m) ? heureParis(m.d) || "à venir" : "–"); }
+function marque(m) { return m.et === "D" ? ` <span title="Score incertain" style="color:var(--or)">?</span>` : m.et === "F" ? ` <span title="Attribué sur tapis vert" style="color:var(--or)">F</span>` : m.et === "R" ? ` <span style="color:var(--gris)">R</span>` : ""; }
+
+/* ---------------------------------------------------------------- rendu commun */
+const APP = () => $("#app");
+function haut(titre, sous, retour) {
+  return `<header class="haut">${retour ? `<a class="rond" href="${retour}" aria-label="Retour">‹</a>` : ""}<div style="display:flex;flex-direction:column;min-width:0"><span class="titre">${titre}</span>${sous ? `<span class="sous">${sous}</span>` : ""}</div></header>`;
+}
+function ligneMatch(m, k) {
+  const r = k ? resultat(m, k) : null;
+  const gd = compte(m) && m.sd > m.se, ge = compte(m) && m.se > m.sd;
+  return `<a class="match" href="#match/${m.code}/${enc(m.id)}">
+    <span class="g ${gd ? "gagne" : ""}">${esc(nomEq(m.dom))}</span><span class="s">${scoreTxt(m)}${marque(m)}</span><span class="${ge ? "gagne" : ""}">${esc(nomEq(m.ext))}</span></a>`;
+}
+function ligneListe(m, k) {
+  const r = k ? resultat(m, k) : null;
+  return `<a class="ligne" href="#match/${m.code}/${enc(m.id)}">${r ? `<span class="past ${r}">${r}</span>` : ""}
+    <span class="d" style="flex:1"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${dateFr(m.d)} · ${esc(nomComp(m.code))}${m.j ? " · J" + m.j : ""}</span></span>
+    <strong style="white-space:nowrap">${scoreTxt(m)}${marque(m)}</strong></a>`;
+}
+function puces(liste, actif, attr) { return `<div class="puces">${liste.map(([v, l]) => `<button class="puce ${String(v) === String(actif) ? "on" : ""}" ${attr}="${esc(v)}">${esc(l)}</button>`).join("")}</div>`; }
+function majNav(onglet) {
+  const t = [["accueil", "Accueil"], ["comp", "Compét."], ["equipe", "Équipe"], ["duel", "Duel"], ["joueurs", "Joueurs"], ["donnees", "Données"]];
+  $("#nav").innerHTML = t.map(([id, l]) => `<a href="#${id}" class="${id === onglet ? "on" : ""}"><i></i>${l}</a>`).join("");
+}
+
+/* ---------------------------------------------------------------- actualités */
+function articles(rubrique) { const a = D.actus?.articles || []; return rubrique && rubrique !== "Tout" ? a.filter(x => x.rubriques.includes(rubrique)) : a; }
+function depuis(iso) {
+  const h = (Date.now() - new Date(iso.length === 17 ? iso.replace("Z", ":00Z") : iso).getTime()) / 3600000;
+  if (!(h >= 0)) return dateFr(iso.slice(0, 10));
+  if (h < 1) return "il y a moins d'une heure"; if (h < 24) return `il y a ${Math.floor(h)} h`; if (h < 48) return "hier";
+  return dateFr(iso.slice(0, 10));
+}
+function carteArticle(a) {
+  const titre = a.titre_fr || a.titre;
+  const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'img'}))">` : `<span class="img"></span>`;
+  const lang = {en: "en anglais", es: "en espagnol", it: "en italien"}[a.langue];
+  return `<div class="art">${img}<div class="c"><span class="tt">${esc(titre)}</span>
+    <span class="petit">${esc(a.source)} · ${depuis(a.date)}${a.titre_fr ? " · traduction automatique" : lang ? " · " + lang : ""}</span>
+    ${a.titre_fr ? `<span class="petit" style="font-style:italic">${esc(a.titre)}</span>` : ""}
+    <span class="act"><a href="${esc(a.lien)}" target="_blank" rel="noopener">Lire ›</a>${a.traduction === "article" && a.lien_traduction ? `<a href="${esc(a.lien_traduction)}" target="_blank" rel="noopener">Lire en français ›</a>` : ""}</span></div></div>`;
+}
+const MOTS_VIDES = new Set(["rugby", "club", "stade", "union", "racing", "sporting", "olympique", "section", "the", "and", "les", "fc", "rc", "rfc"]);
+function articlesComp(code, saison) {
+  const eqs = new Set(D.M.filter(m => m.code === code && m.s === saison).flatMap(m => [m.dom, m.ext]));
+  const motifs = [...eqs].map(k => norm(nomEq(k)).split(" ").filter(w => w.length >= 4 && !MOTS_VIDES.has(w))).filter(x => x.length);
+  return (D.actus?.articles || []).filter(a => { const t = " " + norm(a.titre_fr || a.titre) + " " ; return motifs.some(ws => ws.some(w => t.includes(" " + w + " "))); });
+}
+
+/* ---------------------------------------------------------------- écran : accueil */
+function vueAccueil() {
+  const t = auj(), deb = plusJours(t, -2), fin = plusJours(t, 7);
+  const we = D.M.filter(m => { const j = jourParis(m.d); return j >= deb && j <= fin; });
+  const parComp = {};
+  for (const m of we) (parComp[m.code] ||= []).push(m);
+  const ordre = D.comps.map(c => c.code).filter(c => parComp[c]);
+  let h = haut("H2H Rugby", "Mise à jour le " + dateFr(D.idx.collecte) + " à " + heureParis(D.idx.collecte.replace("Z", "")), "../");
+  h += `<div class="pile">`;
+  h += `<section class="carte une"><div class="petit centre" style="letter-spacing:.08em;text-transform:uppercase">Du ${dateFr(deb, false)} au ${dateFr(fin, false)}</div>`;
+  if (!ordre.length) h += `<div class="vide">Aucun match sur cette période.</div>`;
+  for (const c of ordre) {
+    const l = parComp[c].slice().sort((a, b) => a.d < b.d ? -1 : 1);
+    const faits = l.filter(m => !av(m)), avenir = l.filter(m => av(m));
+    h += `<h2 class="h2" style="margin-top:12px">${esc(nomComp(c))}</h2>`;
+    h += faits.map(m => ligneMatch(m)).join("");
+    if (avenir.length) h += avenir.map(m => `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>`).join("");
+  }
+  h += `</section>`;
+  // mes équipes
+  const suivies = lsJson(LS + "suivies", []);
+  h += `<section class="carte"><h2 class="h2">Mes équipes</h2>`;
+  if (!suivies.length) h += `<div class="vide">Aucune équipe suivie.</div><button class="lien" data-choisir-suivie>Choisir mes équipes ›</button>`;
+  for (const k of suivies) {
+    const r = rangDe(k)[0], der = dernier(k), pro = prochain(k);
+    h += `<a href="#equipe/${enc(k)}" style="display:flex;gap:12px;align-items:center;background:var(--creux);border-radius:16px;padding:12px;margin-top:10px;text-decoration:none;color:var(--txt)">${ecu(k, 46)}
+      <span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1"><span style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(nomEq(k))}</strong>${r ? `<span style="font-size:13px;color:var(--or)">${esc(nomComp(r.code))} · ${r.rang}${r.rang === 1 ? "er" : "e"} · ${r.pts} pts</span>` : ""}</span>
+      ${der ? `<span style="font-size:13px;color:var(--txt2)">Dernier : ${esc(nomEq(der.dom))} ${scoreTxt(der)} ${esc(nomEq(der.ext))}</span>` : ""}
+      ${pro ? `<span style="font-size:13px;color:var(--gris)">Prochain : ${esc(nomEq(pro.dom))} - ${esc(nomEq(pro.ext))}, ${quand(pro.d)}</span>` : ""}</span></a>`;
+  }
+  if (suivies.length) h += `<button class="lien" data-choisir-suivie>Modifier ›</button>`;
+  h += `</section>`;
+  // records en approche
+  const app = [];
+  for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code});
+  app.sort((a, b) => (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record) || b.valeur - a.valeur);
+  h += `<section class="carte"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels)</p>`;
+  h += app.length ? app.slice(0, 6).map(carteApproche).join("") : `<div class="vide">Aucun joueur ni équipe en approche d'un record.</div>`;
+  if (app.length > 6) h += `<a class="lien" href="#joueurs">Tous les records en approche (${app.length}) ›</a>`;
+  h += `</section>`;
+  // classements
+  const enCours = Object.entries(D.cls).map(([code, par]) => { const s = Object.keys(par).sort().reverse()[0]; return {code, s, c: par[s]}; })
+    .filter(x => x.c && !x.c.final && x.c.groupes?.length === 1).sort((a, b) => (D.comps.findIndex(c => c.code === a.code)) - (D.comps.findIndex(c => c.code === b.code)));
+  for (const x of enCours.slice(0, 4)) {
+    h += `<section class="carte"><h2 class="h2">${esc(nomComp(x.code))}</h2><p class="legende">Classement officiel au ${dateFr(x.c.lu)} · source : ${esc(x.c.source || "Highlightly")}</p>`;
+    h += tableClassement(x.c.groupes[0].lignes.slice(0, 5), true);
+    h += `<a class="lien" href="#comp/${x.code}/${enc(x.s)}">Classement complet ›</a></section>`;
+  }
+  // actualités
+  const rub = lsLire(LS + "rubrique") || "Tout";
+  const dispo = ["Tout", ...RUBRIQUES.filter(r => articles(r).length)];
+  h += `<section class="carte"><h2 class="h2">Actualités</h2>`;
+  if (!D.actus) h += `<div class="vide">Actualités indisponibles.</div>`;
+  else {
+    h += puces(dispo.map(r => [r, r]), rub, "data-rubrique") + `<div style="height:12px"></div>`;
+    const l = articles(rub);
+    h += l.length ? l.slice(0, 5).map(carteArticle).join("") : `<div class="vide">Aucun article.</div>`;
+    h += `<a class="lien" href="#actus">Toutes les actus ›</a>`;
+  }
+  h += `</section></div>`;
+  APP().innerHTML = h;
+  APP().querySelectorAll("[data-rubrique]").forEach(b => b.onclick = () => { lsEcrire(LS + "rubrique", b.dataset.rubrique); vueAccueil(); });
+  APP().querySelectorAll("[data-choisir-suivie]").forEach(b => b.onclick = () => choisirEquipe("Équipe à suivre", k => { const s = lsJson(LS + "suivies", []); if (!s.includes(k)) s.push(k); lsEcrire(LS + "suivies", JSON.stringify(s)); vueAccueil(); }));
+}
+function carteApproche(a) {
+  const p = Math.min(100, Math.round(100 * a.valeur / a.record));
+  const lien = a.type.startsWith("equipe") ? `#equipe/${enc(cleParNom(a.nom) || "")}` : `#joueur/${enc(a.nom)}`;
+  return `<a href="${lien}" style="display:block;background:var(--creux);border-radius:14px;padding:12px;margin-bottom:10px;text-decoration:none;color:var(--txt)">
+    <span style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><strong>${esc(a.nom)}</strong><span style="color:var(--or);font-weight:600;white-space:nowrap">${a.detenteur ? "Détenteur" : p + " %"}</span></span>
+    <span style="display:block;font-size:12px;color:var(--gris);margin:2px 0 8px">${esc(a.libelle)} · ${esc(nomComp(a.code))}</span>
+    <span class="barre" style="display:block"><div style="width:${p}%"></div></span>
+    <span style="display:block;font-size:12px;color:var(--txt2);margin-top:6px">${nb(a.valeur)} / ${nb(a.record)}${a.detenteur ? " · record de la base" : a.ecart ? " · encore " + nb(a.ecart) : ""}</span></a>`;
+}
+function cleParNom(nom) { const n = norm(nom); for (const [k, v] of Object.entries(D.eq)) if (norm(v) === n && D.parEq.has(k)) return k; return null; }
+function tableClassement(lignes, court) {
+  if (court) return `<table class="t"><thead><tr><th style="width:12%">#</th><th>Équipe</th><th class="n" style="width:14%">J</th><th class="n" style="width:16%">Pts</th></tr></thead><tbody>${lignes.map(l =>
+    `<tr><td style="font-weight:700;color:${l[0] === 1 ? "var(--or)" : "var(--txt2)"}">${l[0] ?? ""}</td><th><a href="#equipe/${enc(l[1])}" style="color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:8px">${ecu(l[1], 22)}${esc(nomEq(l[1]))}</a></th><td class="n">${l[2] ?? ""}</td><td class="n" style="font-weight:700">${l[8] ?? ""}</td></tr>`).join("")}</tbody></table>`;
+  return `<table class="t" style="font-size:12px"><thead><tr><th style="width:7%">#</th><th>Équipe</th><th class="n">J</th><th class="n">G</th><th class="n">N</th><th class="n">P</th><th class="n">PP</th><th class="n">PC</th><th class="n">Pts</th></tr></thead><tbody>${lignes.map(l =>
+    `<tr><td style="font-weight:700;color:${l[0] === 1 ? "var(--or)" : "var(--txt2)"}">${l[0] ?? ""}</td><th><a href="#equipe/${enc(l[1])}" style="color:var(--txt);text-decoration:none">${esc(nomEq(l[1]))}</a></th>${[2, 3, 4, 5, 6, 7].map(i => `<td class="n">${l[i] ?? ""}</td>`).join("")}<td class="n" style="font-weight:700">${l[8] ?? ""}</td></tr>`).join("")}</tbody></table>
+    <p class="petit centre" style="margin:8px 0 0">J joués · G gagnés · N nuls · P perdus · PP points marqués · PC points encaissés. Bonus : non fournis par la source.</p>`;
+}
+
+/* ---------------------------------------------------------------- écran : actualités */
+function vueActus() {
+  const rub = lsLire(LS + "rubrique") || "Tout";
+  const dispo = ["Tout", ...RUBRIQUES.filter(r => articles(r).length)];
+  let h = haut("Actualités", D.actus ? "Mise à jour le " + dateFr(D.actus.mise_a_jour) : "", "#accueil") + `<div class="pile"><section class="carte">`;
+  h += puces(dispo.map(r => [r, r]), rub, "data-rubrique") + `<div style="height:12px"></div>`;
+  const l = articles(rub);
+  h += l.length ? l.map(carteArticle).join("") : `<div class="vide">Aucun article.</div>`;
+  h += `<p class="petit centre">Titres et liens des flux des éditeurs ; chaque article s'ouvre sur leur site.</p></section></div>`;
+  APP().innerHTML = h;
+  APP().querySelectorAll("[data-rubrique]").forEach(b => b.onclick = () => { lsEcrire(LS + "rubrique", b.dataset.rubrique); vueActus(); });
+}
+
+/* ---------------------------------------------------------------- écran : compétitions */
+function vueComp(code, saison, jSel) {
+  code = code || lsLire(LS + "comp") || D.comps.find(c => c.matchs)?.code || "top14";
+  if (!D.compIdx[code]) code = D.comps[0].code;
+  lsEcrire(LS + "comp", code);
+  const saisons = saisonsDe(code);
+  saison = saison && saisons.includes(saison) ? saison : saisonCourante(code) || saisons[0];
+  const zone = D.compIdx[code]?.zone;
+  const zones = [...new Set(D.comps.filter(c => c.matchs).map(c => c.zone))];
+  let h = haut("Compétitions", esc(nomComp(code)) + (saison ? " · saison " + esc(saison) : ""));
+  h += `<div class="pile"><section class="carte" style="display:flex;flex-direction:column;gap:10px">`;
+  h += puces(zones.map(z => [z, z]), zone, "data-zone");
+  h += puces(D.comps.filter(c => c.zone === zone && c.matchs).map(c => [c.code, nomComp(c.code)]), code, "data-comp");
+  const prem = D.M.filter(m => m.code === code).map(m => m.d).sort()[0];
+  h += `<div style="display:flex;gap:10px;align-items:center"><select class="champ" id="saison" aria-label="Saison" style="flex:1">${saisons.map(s => `<option ${s === saison ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+    <span class="petit" style="white-space:nowrap">${nb(D.compIdx[code].matchs)} matchs${prem ? " depuis " + prem.slice(0, 4) : ""}</span></div></section>`;
+  // classement
+  const c = D.cls[code]?.[saison];
+  h += `<section class="carte"><h2 class="h2">Classement officiel</h2>`;
+  if (c) {
+    h += `<p class="legende">${c.final ? "Final" : "Au " + dateFr(c.lu)} · source : ${esc(c.source || "Highlightly")}</p>`;
+    for (const g of c.groupes) h += (c.groupes.length > 1 ? `<div class="petit" style="margin:12px 0 4px;font-weight:600;color:var(--txt2)">${esc(g.nom || "")}</div>` : "") + tableClassement(g.lignes, false);
+  } else h += `<div class="vide">Classement non disponible pour cette saison. Il n'est jamais recalculé.</div>`;
+  h += `</section>`;
+  // résultats par journée (ou par semaine)
+  const ms = D.M.filter(m => m.code === code && m.s === saison).sort((a, b) => a.d < b.d ? -1 : 1);
+  const cleJ = m => m.j != null ? "J" + String(m.j).padStart(3, "0") : "S" + lundiParis(m.d);
+  const groupes = [...new Set(ms.map(cleJ))].sort();
+  let g = jSel && groupes.includes(jSel) ? jSel : null;
+  if (!g) { const t = auj(); const prochainG = ms.find(m => av(m) && jourParis(m.d) >= t); const dernierT = [...ms].reverse().find(m => !av(m)); g = dernierT ? cleJ(dernierT) : prochainG ? cleJ(prochainG) : groupes[groupes.length - 1]; }
+  const i = groupes.indexOf(g);
+  const libG = g ? (g[0] === "J" ? (+g.slice(1) === 1 ? "1re journée" : +g.slice(1) + "e journée") : "Semaine du " + dateFr(g.slice(1), false)) : "";
+  h += `<section class="carte"><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:10px">
+    <button class="rond" style="background:var(--creux)" data-g="${esc(groupes[i - 1] || "")}" ${i > 0 ? "" : "disabled"} aria-label="Précédent">‹</button><h2 class="h2" style="margin:0">${libG}</h2>
+    <button class="rond" style="background:var(--creux)" data-g="${esc(groupes[i + 1] || "")}" ${i < groupes.length - 1 ? "" : "disabled"} aria-label="Suivant">›</button></div>`;
+  const lg = ms.filter(m => cleJ(m) === g);
+  h += lg.length ? lg.map(m => av(m) ? `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>` : ligneMatch(m)).join("") : `<div class="vide">Aucun match.</div>`;
+  h += `<p class="petit centre" style="margin:8px 0 0">Toucher un match ouvre sa fiche ; un match à venir, le face-à-face</p></section>`;
+  // actualités de la compétition
+  if (D.actus && saison === saisonCourante(code)) {
+    const l = articlesComp(code, saison);
+    h += `<section class="carte"><h2 class="h2">Actus · ${esc(nomComp(code))}</h2><p class="legende">Articles dont le titre cite une équipe de la compétition</p>`;
+    h += l.length ? l.slice(0, 5).map(carteArticle).join("") : `<div class="vide">Aucun article récent.</div>`;
+    h += `</section>`;
+  }
+  h += `</div>`;
+  APP().innerHTML = h;
+  APP().querySelectorAll("[data-zone]").forEach(b => b.onclick = () => { const c2 = D.comps.find(c => c.zone === b.dataset.zone && c.matchs); location.hash = "#comp/" + c2.code; });
+  APP().querySelectorAll("[data-comp]").forEach(b => b.onclick = () => { location.hash = "#comp/" + b.dataset.comp; });
+  $("#saison").onchange = e => { location.hash = `#comp/${code}/${enc(e.target.value)}`; };
+  APP().querySelectorAll("[data-g]").forEach(b => b.onclick = () => { if (b.dataset.g) vueComp(code, saison, b.dataset.g); });
+}
+function lundiParis(d) { const j = jourParis(d); const x = new Date(j + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); }
+
+/* ---------------------------------------------------------------- choix d'une équipe */
+function equipesConnues() { return [...D.parEq.keys()].map(k => ({k, n: nomEq(k), c: norm(nomEq(k)), nb: D.parEq.get(k).length})).sort((a, b) => a.n.localeCompare(b.n, "fr")); }
+function choisirEquipe(titre, ok) {
+  const tous = equipesConnues();
+  const recents = lsJson(LS + "recents", []).filter(k => D.parEq.has(k));
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="panneau"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="h2" style="margin:0">${esc(titre)}</div><button class="rond" id="fermer" aria-label="Fermer">×</button></div>
+    <input class="champ" id="q" placeholder="Nom de l'équipe" autocomplete="off" aria-label="Rechercher une équipe"><div id="liste" style="margin-top:8px"></div></div>`;
+  document.body.appendChild(m);
+  const rendre = () => {
+    const q = norm(m.querySelector("#q").value);
+    const l = q ? tous.filter(x => x.c.includes(q)).slice(0, 40) : recents.map(k => tous.find(x => x.k === k)).filter(Boolean);
+    m.querySelector("#liste").innerHTML = (q ? "" : recents.length ? `<div class="petit" style="margin:6px 0">Récentes</div>` : `<div class="vide">Tape au moins une lettre.</div>`) +
+      l.map(x => `<button class="ligne" style="width:100%;background:none;border:none;border-bottom:1px solid var(--trait);text-align:left" data-k="${esc(x.k)}"><span style="display:flex;align-items:center;gap:10px">${ecu(x.k, 30)}${esc(x.n)}</span><span class="petit">${x.nb} matchs</span></button>`).join("");
+    m.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; lsEcrire(LS + "recents", JSON.stringify([k, ...recents.filter(x => x !== k)].slice(0, 12))); m.remove(); ok(k); });
+  };
+  m.querySelector("#q").oninput = rendre; m.querySelector("#fermer").onclick = () => m.remove();
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  rendre(); setTimeout(() => m.querySelector("#q").focus(), 50);
+}
+
+/* ---------------------------------------------------------------- écran : équipe */
+async function vueEquipe(k) {
+  k = k || lsLire(LS + "equipe");
+  if (!k || !D.parEq.has(k)) { APP().innerHTML = haut("Équipe", "") + `<div class="pile"><section class="carte"><div class="vide">Aucune équipe choisie.</div><button class="lien" id="choix">Choisir une équipe ›</button></section></div>`; $("#choix").onclick = () => choisirEquipe("Choisir une équipe", x => location.hash = "#equipe/" + enc(x)); return; }
+  lsEcrire(LS + "equipe", k);
+  const f = lsJson(LS + "filtreEq", {code: "", n: 20});
+  const tous = matchsEq(k);
+  const comps = [...new Set(tous.map(m => m.code))];
+  if (f.code && !comps.includes(f.code)) f.code = "";
+  const passes = matchsEq(k, f.code).filter(m => !av(m));
+  const sel = f.n ? passes.slice(0, f.n) : passes;
+  const b = bilan(sel, k);
+  const suivies = lsJson(LS + "suivies", []);
+  const rangs = rangDe(k);
+  let h = `<header class="haut">${ecu(k, 56)}<div style="display:flex;flex-direction:column;flex:1;min-width:0"><span class="titre">${esc(nomEq(k))}</span>
+    ${rangs.map(r => `<span style="font-size:13px;color:var(--or)">${esc(nomComp(r.code))} · ${r.rang}${r.rang === 1 ? "er" : "e"} · ${r.pts} pts (au ${dateFr(r.lu, false)})</span>`).join("")}</div>
+    <button class="rond" id="suivre" aria-label="${suivies.includes(k) ? "Ne plus suivre" : "Suivre"}" style="color:${suivies.includes(k) ? "var(--or)" : "var(--gris)"}">★</button>
+    <button class="rond" id="autre" aria-label="Changer d'équipe">⌕</button></header><div class="pile">`;
+  h += `<section class="carte" style="display:flex;flex-direction:column;gap:12px">`;
+  h += puces([["", "Toutes"], ...comps.map(c => [c, nomComp(c)])], f.code, "data-fc");
+  h += puces([[10, "10"], [20, "20"], [50, "50"], [100, "100"], [0, "Tous"]], f.n, "data-fn");
+  h += `<div class="tuiles">${[[b.m, "matchs", "var(--txt)"], [b.V, "victoires", "var(--v)"], [b.N, b.N > 1 ? "nuls" : "nul", "var(--n)"], [b.D, "défaites", "var(--d)"], [nb(b.pp), "points marqués", "var(--a2)"], [nb(b.pc), "points encaissés", "var(--b2)"]]
+    .map(([v, l, c]) => `<div class="tuile"><span class="gros" style="color:${c}">${v}</span><span class="l">${l}</span></div>`).join("")}</div>`;
+  if (b.essM) h += `<p class="petit centre" style="margin:0">${nb(b.ess)} essais marqués sur les ${b.essM} matchs où la source les donne</p>`;
+  const forme = sel.filter(compte).slice(0, 20).reverse();
+  if (forme.length) h += `<div><div class="petit centre" style="margin-bottom:6px">Résultats dans l'ordre, du plus ancien au plus récent</div><div class="pastilles">${forme.map(m => { const r = resultat(m, k); return `<a class="past ${r}" href="#match/${m.code}/${enc(m.id)}" title="${esc(nomEq(m.dom) + " " + scoreTxt(m) + " " + nomEq(m.ext))}" style="text-decoration:none">${r}</a>`; }).join("")}</div></div>`;
+  h += `<table class="t"><tbody>
+    <tr><th>À domicile</th><td class="n">${b.domV} victoires sur ${b.domM}</td></tr>
+    <tr><th>À l'extérieur</th><td class="n">${b.extV} victoires sur ${b.extM}</td></tr>
+    <tr><th>Série en cours</th><td class="n">${b.serie ? b.serie.n + " " + {V: b.serie.n > 1 ? "victoires" : "victoire", D: b.serie.n > 1 ? "défaites" : "défaite", N: b.serie.n > 1 ? "nuls" : "nul"}[b.serie.r] : "–"}</td></tr>
+    <tr><th>Plus large victoire</th><td class="n">${b.large ? `<a href="#match/${b.large.m.code}/${enc(b.large.m.id)}">${esc(nomEq(b.large.m.dom))} ${scoreTxt(b.large.m)} ${esc(nomEq(b.large.m.ext))}</a>` : "–"}</td></tr>
+    <tr><th>Plus lourde défaite</th><td class="n">${b.lourde ? `<a href="#match/${b.lourde.m.code}/${enc(b.lourde.m.id)}">${esc(nomEq(b.lourde.m.dom))} ${scoreTxt(b.lourde.m)} ${esc(nomEq(b.lourde.m.ext))}</a>` : "–"}</td></tr></tbody></table>`;
+  h += `<p class="petit centre" style="margin:0">Scores incertains, matchs sur tapis vert et matchs reportés : exclus des totaux.</p></section>`;
+  // prochains matchs
+  const avenir = tous.filter(m => av(m) && jourParis(m.d) >= auj()).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 3);
+  if (avenir.length) h += `<section class="carte"><h2 class="h2">Prochains matchs</h2>${avenir.map(m => `<a class="ligne" href="#duel/${enc(m.dom)}/${enc(m.ext)}"><span class="d"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${esc(nomComp(m.code))}${m.j ? " · J" + m.j : ""}</span></span><span class="petit" style="white-space:nowrap">${quand(m.d)}</span></a>`).join("")}</section>`;
+  // derniers matchs
+  const nAff = +(sessionStorage.getItem("nAff-" + k) || 20);
+  h += `<section class="carte"><h2 class="h2">Derniers matchs</h2><p class="legende">${sel.length} matchs dans la sélection</p>${sel.slice(0, nAff).map(m => ligneListe(m, k)).join("")}
+    ${sel.length > nAff ? `<button class="lien" id="plus">Afficher 20 de plus ›</button>` : ""}</section>`;
+  // joueurs de la saison
+  h += `<section class="carte" id="joueursEq"><h2 class="h2">Joueurs de la saison</h2><div class="vide">Chargement…</div></section>`;
+  // records détenus
+  const recs = [];
+  for (const [code, r] of Object.entries(D.rec)) for (const x of r.records || []) if (x.type.startsWith("equipe") && x.detenteurs.some(d => norm(d.nom) === norm(nomEq(k)))) recs.push({...x, code});
+  if (recs.length) h += `<section class="carte"><h2 class="h2">Records de la base détenus</h2>${recs.map(x => `<div class="ligne"><span class="d"><span>${esc(x.libelle)}</span><span class="petit">${esc(nomComp(x.code))} · depuis ${esc(x.periode?.debut || "")}</span></span><strong>${esc(x.detenteurs.find(d => norm(d.nom) === norm(nomEq(k))).score || x.valeur)}</strong></div>`).join("")}</section>`;
+  h += `</div>`;
+  APP().innerHTML = h;
+  $("#suivre").onclick = () => { const s = lsJson(LS + "suivies", []); const i = s.indexOf(k); i >= 0 ? s.splice(i, 1) : s.push(k); lsEcrire(LS + "suivies", JSON.stringify(s)); vueEquipe(k); };
+  $("#autre").onclick = () => choisirEquipe("Choisir une équipe", x => location.hash = "#equipe/" + enc(x));
+  APP().querySelectorAll("[data-fc]").forEach(x => x.onclick = () => { f.code = x.dataset.fc; lsEcrire(LS + "filtreEq", JSON.stringify(f)); vueEquipe(k); });
+  APP().querySelectorAll("[data-fn]").forEach(x => x.onclick = () => { f.n = +x.dataset.fn; lsEcrire(LS + "filtreEq", JSON.stringify(f)); vueEquipe(k); });
+  if ($("#plus")) $("#plus").onclick = () => { sessionStorage.setItem("nAff-" + k, nAff + 20); vueEquipe(k); };
+  joueursEquipe(k, f.code || (tous.find(m => !av(m)) || tous[0]).code);
+}
+async function joueursEquipe(k, code) {
+  const box = $("#joueursEq"); if (!box) return;
+  try {
+    const j = await chargerJoueursComp(code);
+    const par = j.equipes?.[k]; if (!$("#joueursEq")) return;
+    const saisons = par ? Object.keys(par).sort().reverse() : [];
+    let s = sessionStorage.getItem("saisonJ-" + k + code); if (!saisons.includes(s)) s = saisons[0];
+    if (!s) { box.innerHTML = `<h2 class="h2">Joueurs de la saison</h2><div class="vide">Aucune feuille de match pour ${esc(nomComp(code))}.</div>`; return; }
+    const ch = j.champs, I = n => ch.indexOf(n);
+    const liste = par[s].joueurs.slice().sort((a, b) => b[I("feuilles_de_match")] - a[I("feuilles_de_match")] || (b[I("points")] || 0) - (a[I("points")] || 0));
+    const nAff = +(sessionStorage.getItem("nJ-" + k) || 15);
+    box.innerHTML = `<h2 class="h2">Joueurs · ${esc(nomComp(code))}</h2><p class="legende">Inscrits sur au moins une feuille de match (pas un effectif officiel)</p>
+      <select class="champ" id="saisonJ" aria-label="Saison">${saisons.map(x => `<option ${x === s ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
+      <table class="t" style="margin-top:8px"><thead><tr><th>Joueur</th><th class="n">Feuil.</th><th class="n">Titu.</th><th class="n">Essais</th><th class="n">Pts</th></tr></thead><tbody>
+      ${liste.slice(0, nAff).map(p => `<tr><th style="font-weight:600"><a href="#joueur/${enc(p[0])}" style="color:var(--txt);text-decoration:none">${esc(p[0])}</a>${p[I("poste")] || p[I("naissance")] ? `<div class="petit">${esc(p[I("poste")] || "")}${p[I("naissance")] ? (p[I("poste")] ? " · " : "") + age(p[I("naissance")]) + " ans" : ""}</div>` : ""}</th>
+        <td class="n">${p[I("feuilles_de_match")] ?? ""}</td><td class="n">${p[I("titularisations")] ?? ""}</td><td class="n">${p[I("essais")] ?? ""}</td><td class="n" style="font-weight:700">${p[I("points")] ?? ""}</td></tr>`).join("")}</tbody></table>
+      ${liste.length > nAff ? `<button class="lien" id="plusJ">Les ${liste.length} joueurs ›</button>` : ""}`;
+    $("#saisonJ").onchange = e => { sessionStorage.setItem("saisonJ-" + k + code, e.target.value); joueursEquipe(k, code); };
+    if ($("#plusJ")) $("#plusJ").onclick = () => { sessionStorage.setItem("nJ-" + k, 999); joueursEquipe(k, code); };
+  } catch (e) { box.innerHTML = `<h2 class="h2">Joueurs de la saison</h2><div class="vide">Liste indisponible.</div>`; }
+}
+
+/* ---------------------------------------------------------------- écran : face-à-face */
+function vueDuel(a, b) {
+  const dern = lsJson(LS + "duel", null);
+  if (!a && dern) [a, b] = dern;
+  if (!a || !b || !D.parEq.has(a) || !D.parEq.has(b)) {
+    APP().innerHTML = haut("Face-à-face", "Deux équipes") + `<div class="pile"><section class="carte"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="tuile" id="ca" style="min-height:110px">${a && D.parEq.has(a) ? ecu(a, 46) + `<strong>${esc(nomEq(a))}</strong>` : `<span class="gros">+</span><span class="l">Équipe A</span>`}</button>
+      <button class="tuile" id="cb" style="min-height:110px">${b && D.parEq.has(b) ? ecu(b, 46) + `<strong>${esc(nomEq(b))}</strong>` : `<span class="gros">+</span><span class="l">Équipe B</span>`}</button></div></section></div>`;
+    $("#ca").onclick = () => choisirEquipe("Équipe A", x => location.hash = `#duel/${enc(x)}/${enc(b && D.parEq.has(b) ? b : "")}`);
+    $("#cb").onclick = () => choisirEquipe("Équipe B", x => location.hash = `#duel/${enc(a && D.parEq.has(a) ? a : "")}/${enc(x)}`);
+    return;
+  }
+  lsEcrire(LS + "duel", JSON.stringify([a, b]));
+  const f = lsJson(LS + "filtreDuel", {code: "", n: 0, lieu: ""});
+  const tous = (D.parEq.get(a) || []).filter(m => m.dom === b || m.ext === b);
+  const comps = [...new Set(tous.map(m => m.code))];
+  if (f.code && !comps.includes(f.code)) f.code = "";
+  let passes = tous.filter(m => !av(m) && (!f.code || m.code === f.code) && (!f.lieu || m.dom === (f.lieu === "a" ? a : b)));
+  if (f.n) passes = passes.slice(0, f.n);
+  const ba = bilan(passes, a), bb = bilan(passes, b);
+  const premier = passes.filter(compte).slice(-1)[0];
+  const pro = tous.filter(m => av(m) && jourParis(m.d) >= auj()).sort((x, y) => x.d < y.d ? -1 : 1)[0];
+  let h = `<header class="haut"><a class="rond" href="#accueil" aria-label="Retour">‹</a><span class="titre" style="flex:1;text-align:center;font-size:19px">${esc(nomEq(a))} · ${esc(nomEq(b))}</span><button class="rond" id="inv" aria-label="Échanger les équipes">⇄</button></header><div class="pile">`;
+  h += `<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <a href="#equipe/${enc(a)}" class="tuile" style="background:#16264A;text-decoration:none;align-items:center">${ecu(a, 40)}<span class="gros" style="font-size:32px;color:var(--a2)">${ba.V}</span><span class="l">victoires ${esc(nomEq(a))}</span></a>
+    <div class="tuile" style="background:var(--carte);justify-content:center"><span class="l">${ba.m} matchs</span><span class="gros" style="color:var(--n)">${ba.N}</span><span class="l">${ba.N > 1 ? "nuls" : "nul"}</span>${premier ? `<span class="petit">depuis ${premier.d.slice(0, 4)}</span>` : ""}</div>
+    <a href="#equipe/${enc(b)}" class="tuile" style="background:#3A2418;text-decoration:none;align-items:center">${ecu(b, 40)}<span class="gros" style="font-size:32px;color:var(--b2)">${bb.V}</span><span class="l">victoires ${esc(nomEq(b))}</span></a></section>`;
+  h += `<section class="carte" style="display:flex;flex-direction:column;gap:8px">${puces([["", "Toutes compét."], ...comps.map(c => [c, nomComp(c)])], f.code, "data-fc")}
+    ${puces([[0, "Tous les matchs"], [10, "10"], [20, "20"], [50, "50"]], f.n, "data-fn")}
+    ${puces([["", "Tous les lieux"], ["a", "Chez " + nomEq(a)], ["b", "Chez " + nomEq(b)]], f.lieu, "data-fl")}</section>`;
+  if (!ba.m) h += `<section class="carte"><div class="vide">Aucun match terminé avec ces filtres.</div></section>`;
+  else {
+    const essais = passes.filter(m => compte(m) && Number.isInteger(m.ed) && Number.isInteger(m.ee));
+    const ea = essais.reduce((s, m) => s + (m.dom === a ? m.ed : m.ee), 0), eb = essais.reduce((s, m) => s + (m.dom === b ? m.ed : m.ee), 0);
+    const chezA = passes.filter(m => compte(m) && m.dom === a), chezB = passes.filter(m => compte(m) && m.dom === b);
+    const v = (l, k) => l.filter(m => resultat(m, k) === "V").length;
+    const larg = x => x ? `<a href="#match/${x.m.code}/${enc(x.m.id)}">${x.m.dom === a || x.m.dom === b ? (x.m.sd > x.m.se ? x.m.sd + " - " + x.m.se : x.m.se + " - " + x.m.sd) : ""}</a>` : "–";
+    h += `<section class="carte"><table class="t cmp" style="font-size:14px"><thead><tr><th style="width:24%;color:var(--a2);text-align:left">${esc(nomEq(a))}</th><th style="width:52%">Statistique</th><th style="width:24%;color:var(--b2);text-align:right">${esc(nomEq(b))}</th></tr></thead><tbody>
+      <tr><td style="text-align:left;font-weight:700">${nb(ba.pp)}</td><th style="font-weight:500;color:var(--txt2)">Points marqués</th><td style="text-align:right;font-weight:700">${nb(bb.pp)}</td></tr>
+      ${essais.length ? `<tr><td style="text-align:left;font-weight:700">${ea}</td><th style="font-weight:500;color:var(--txt2)">Essais (${essais.length} matchs)</th><td style="text-align:right;font-weight:700">${eb}</td></tr>` : ""}
+      ${chezA.length ? `<tr><td style="text-align:left;font-weight:700">${v(chezA, a)}</td><th style="font-weight:500;color:var(--txt2)">Victoires chez ${esc(nomEq(a))} (${chezA.length})</th><td style="text-align:right;font-weight:700">${v(chezA, b)}</td></tr>` : ""}
+      ${chezB.length ? `<tr><td style="text-align:left;font-weight:700">${v(chezB, a)}</td><th style="font-weight:500;color:var(--txt2)">Victoires chez ${esc(nomEq(b))} (${chezB.length})</th><td style="text-align:right;font-weight:700">${v(chezB, b)}</td></tr>` : ""}
+      <tr><td style="text-align:left;font-weight:700">${larg(ba.large)}</td><th style="font-weight:500;color:var(--txt2)">Plus large victoire</th><td style="text-align:right;font-weight:700">${larg(bb.large)}</td></tr>
+      <tr><td style="text-align:left;font-weight:700">${ba.serie && ba.serie.r === "V" ? ba.serie.n : "–"}</td><th style="font-weight:500;color:var(--txt2)">Série de victoires en cours</th><td style="text-align:right;font-weight:700">${bb.serie && bb.serie.r === "V" ? bb.serie.n : "–"}</td></tr>
+      </tbody></table></section>`;
+    const chrono = passes.filter(compte).slice().reverse();
+    h += `<section class="carte"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gris);margin-bottom:10px"><span>Chronologie des ${chrono.length} matchs</span><span>${chrono[0].d.slice(0, 4)} → ${chrono[chrono.length - 1].d.slice(0, 4)}</span></div>
+      <div class="frise">${chrono.map(m => { const r = resultat(m, a); return `<a href="#match/${m.code}/${enc(m.id)}" title="${esc(nomEq(m.dom) + " " + scoreTxt(m) + " " + nomEq(m.ext) + ", " + dateFr(m.d))}" style="height:20px;border-radius:5px;background:${r === "V" ? "var(--a)" : r === "D" ? "var(--b)" : "var(--n)"}"></a>`; }).join("")}</div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:11px;color:var(--txt2)"><span>■ <span style="color:var(--a2)">${esc(nomEq(a))}</span></span><span>■ <span style="color:var(--b2)">${esc(nomEq(b))}</span></span><span>■ nul</span></div></section>`;
+  }
+  h += `<section class="carte"><h2 class="h2">Matchs</h2>${passes.slice(0, 30).map(m => ligneListe(m)).join("") || `<div class="vide">Aucun.</div>`}
+    <p class="petit centre" style="margin:8px 0 0">${pro ? `Prochain : ${esc(nomEq(pro.dom))} - ${esc(nomEq(pro.ext))}, ${quand(pro.d)}` : "Prochain match entre eux : pas encore programmé"}</p></section>`;
+  h += `<button class="lien" id="changer">Changer d'équipes ›</button></div>`;
+  APP().innerHTML = h;
+  $("#inv").onclick = () => location.hash = `#duel/${enc(b)}/${enc(a)}`;
+  $("#changer").onclick = () => choisirEquipe("Équipe A", x => choisirEquipe("Équipe B", y => location.hash = `#duel/${enc(x)}/${enc(y)}`));
+  APP().querySelectorAll("[data-fc]").forEach(x => x.onclick = () => { f.code = x.dataset.fc; lsEcrire(LS + "filtreDuel", JSON.stringify(f)); vueDuel(a, b); });
+  APP().querySelectorAll("[data-fn]").forEach(x => x.onclick = () => { f.n = +x.dataset.fn; lsEcrire(LS + "filtreDuel", JSON.stringify(f)); vueDuel(a, b); });
+  APP().querySelectorAll("[data-fl]").forEach(x => x.onclick = () => { f.lieu = x.dataset.fl; lsEcrire(LS + "filtreDuel", JSON.stringify(f)); vueDuel(a, b); });
+}
+
+/* ---------------------------------------------------------------- écran : fiche de match */
+async function vueMatch(code, id) {
+  const m = D.parId.get(code + "|" + id);
+  if (!m) { APP().innerHTML = haut("Fiche de match", "", "#accueil") + `<div class="pile"><section class="carte"><div class="vide">Match introuvable.</div></section></div>`; return; }
+  const titreJ = m.j ? (m.j === 1 ? "1re journée" : m.j + "e journée") : "";
+  let h = `<header class="haut"><a class="rond" href="javascript:history.back()" aria-label="Retour">‹</a><div style="display:flex;flex-direction:column"><span class="titre">Fiche de match</span><span class="sous">${esc(nomComp(code))}${titreJ ? " · " + titreJ : ""} · ${esc(m.s)}</span></div></header><div class="pile">`;
+  h += `<section class="carte une"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px">
+    <a href="#equipe/${enc(m.dom)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center">${ecu(m.dom, 48)}<strong>${esc(nomEq(m.dom))}</strong></a>
+    <span class="gros" style="font-size:36px">${scoreTxt(m)}</span>
+    <a href="#equipe/${enc(m.ext)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center">${ecu(m.ext, 48)}<strong>${esc(nomEq(m.ext))}</strong></a></div>
+    <div id="infos" class="petit centre" style="margin-top:12px;line-height:1.6;color:var(--txt2)">${quandLong(m.d)}</div>
+    ${m.et !== "T" && !av(m) ? `<div class="note">${esc(ETATS[m.et] || m.et)}${m.et === "D" && m.autre ? ` : l'autre source donne ${esc(Array.isArray(m.autre) ? m.autre.join(" - ") : m.autre)}. Match exclu des statistiques.` : m.et === "F" ? " : exclu des statistiques de score." : ""}</div>` : ""}
+    <a class="lien" href="#duel/${enc(m.dom)}/${enc(m.ext)}">Face-à-face ${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))} ›</a></section>`;
+  h += `<div id="fiche"><section class="carte"><div class="vide">Chargement de la fiche…</div></section></div></div>`;
+  APP().innerHTML = h;
+  let fiche = null;
+  try { const f = await chargerFiches(code, m.s); fiche = f?.fiches?.[id] || null; } catch (e) { fiche = null; }
+  if (!$("#fiche")) return;
+  const src = {r: "rugby-data", h: "Highlightly", rh: "rugby-data et Highlightly"};
+  $("#infos").innerHTML = `${quandLong(m.d)}${fiche?.s ? "<br>" + esc(fiche.s) : ""}${fiche?.a ? " · " + nb(fiche.a) + " spectateurs" : ""}${fiche?.arbitre ? "<br>Arbitre : " + esc(fiche.arbitre) : ""}`;
+  if (!fiche) { $("#fiche").innerHTML = `<section class="carte"><div class="vide">Fiche non disponible pour ce match (compositions et marqueurs absents des sources).</div></section>`; return; }
+  let x = "";
+  const md = (fiche.md || []).map(r => ({min: r[0], type: r[1], j: r[2], v: r[3], cote: "d"})), me = (fiche.me || []).map(r => ({min: r[0], type: r[1], j: r[2], v: r[3], cote: "e"}));
+  const tous = [...md, ...me].sort((p, q) => (p.min ?? 999) - (q.min ?? 999));
+  if (tous.length) {
+    let sd = 0, se = 0;
+    x += `<section class="carte"><h2 class="h2">Marqueurs</h2><p class="legende">Minute, type, joueur et score</p>${tous.map(t => { if (t.cote === "d") sd += t.v || 0; else se += t.v || 0;
+      return `<div style="display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--trait);font-size:13px">
+        <span style="color:var(--gris)">${t.min != null ? t.min + "'" : ""}</span><span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="flex:none;width:8px;height:8px;border-radius:4px;background:${t.cote === "d" ? "var(--a)" : "var(--b)"}"></span><span><strong>${esc(TYPES[t.type] || t.type)}</strong>${t.j ? ` · <a href="#joueur/${enc(t.j)}" style="color:var(--txt);text-decoration:none">${esc(t.j)}</a>` : ""}</span></span>
+        <span style="text-align:right;color:var(--txt2)">${sd} - ${se}</span></div>`; }).join("")}
+      ${sd !== m.sd || se !== m.se ? `<p class="petit centre">Le total des marqueurs (${sd} - ${se}) ne correspond pas au score : marqueurs incomplets dans la source.</p>` : ""}
+      <div style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12px;color:var(--txt2)"><span style="color:var(--a2)">● ${esc(nomEq(m.dom))}</span><span style="color:var(--b2)">● ${esc(nomEq(m.ext))}</span></div></section>`;
+  }
+  const cartons = [];
+  for (const [cote, l] of [["dom", fiche.d || []], ["ext", fiche.e || []]]) for (const p of l) { for (const mn of p[4] || []) cartons.push({mn, c: "J", n: p[1], e: m[cote]}); for (const mn of p[5] || []) cartons.push({mn, c: "R", n: p[1], e: m[cote]}); }
+  if (cartons.length) x += `<section class="carte"><h2 class="h2">Cartons</h2>${cartons.sort((p, q) => p.mn - q.mn).map(c => `<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px"><span style="width:12px;height:16px;border-radius:2px;background:${c.c === "J" ? "var(--or)" : "var(--d)"}"></span>${c.mn}' · ${esc(c.n)} (${esc(nomEq(c.e))})</div>`).join("")}</section>`;
+  if ((fiche.d || []).length || (fiche.e || []).length) {
+    x += `<section class="carte"><h2 class="h2">Compositions</h2><div class="seg"><button class="on" data-cote="d">${esc(nomEq(m.dom))}</button><button data-cote="e">${esc(nomEq(m.ext))}</button></div><div id="compo"></div>
+      <p class="petit centre" style="margin:8px 0 0">▼ sortie · ▲ entrée · source : ${esc(src[fiche.src] || fiche.src || "")}</p></section>`;
+  }
+  $("#fiche").innerHTML = x || `<section class="carte"><div class="vide">Fiche vide.</div></section>`;
+  const compo = cote => {
+    const l = (cote === "d" ? fiche.d : fiche.e) || [];
+    $("#compo").innerHTML = l.map(p => { const entre = (p[2] || []).filter(v => v > 0), sort = p[3] || [];
+      const mvt = [...sort.map(v => `▼ ${v}'`), ...entre.map(v => `▲ ${v}'`)].join(" ");
+      return `<a class="ligne" href="#joueur/${enc(p[1])}" style="padding:7px 0;font-size:13px"><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:7px;background:${p[0] <= 15 ? "var(--trait)" : "var(--creux)"};display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${p[0] ?? ""}</span>${esc(p[1])}${p[6] ? `<span class="petit">${esc(p[6])}</span>` : ""}</span><span class="petit" style="color:${entre.length ? "var(--v)" : "var(--gris)"};white-space:nowrap">${mvt}</span></a>`; }).join("");
+    APP().querySelectorAll("[data-cote]").forEach(b => b.classList.toggle("on", b.dataset.cote === cote));
+  };
+  if ($("#compo")) { compo("d"); APP().querySelectorAll("[data-cote]").forEach(b => b.onclick = () => compo(b.dataset.cote)); }
+}
+
+/* ---------------------------------------------------------------- écran : joueurs */
+async function vueJoueurs() {
+  const mode = lsLire(LS + "modeJ") || "nom";
+  let h = haut("Joueurs", "Recherche, fiches et records") + `<div class="pile"><section class="carte" style="display:flex;flex-direction:column;gap:10px">`;
+  h += puces([["nom", "Par nom"], ["pays", "Par nationalité"], ["club", "Par club"]], mode, "data-mode");
+  h += `<div id="zoneRech"><div class="vide">Chargement de la liste des joueurs…</div></div></section><div id="resultats"></div>`;
+  const app = []; for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code});
+  app.sort((a, b) => (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record));
+  h += `<section class="carte"><h2 class="h2">Records en approche</h2><p class="legende">Joueurs et équipes en activité à ${Math.round(D.seuil * 100)} % ou plus d'un record de la base</p>${app.length ? app.map(carteApproche).join("") : `<div class="vide">Aucun.</div>`}</section></div>`;
+  APP().innerHTML = h;
+  APP().querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { lsEcrire(LS + "modeJ", b.dataset.mode); vueJoueurs(); });
+  let idx;
+  try { idx = await chargerJoueursIndex(); } catch (e) { $("#zoneRech").innerHTML = `<div class="vide">Liste des joueurs indisponible.</div>`; return; }
+  if (!$("#zoneRech")) return;
+  const res = l => $("#resultats").innerHTML = l === null ? "" : `<section class="carte"><p class="legende" style="margin-bottom:4px">${l.length > 100 ? "100 premiers sur " + nb(l.length) : nb(l.length) + " joueur" + (l.length > 1 ? "s" : "")}</p>${l.slice(0, 100).map(j => { const e = j.equipes[0];
+    return `<a class="ligne" href="#joueur/${enc(j.nom)}"><span style="display:flex;align-items:center;gap:10px;min-width:0">${vignette(j.nom, 36)}<span class="d"><span>${esc(j.nom)}</span><span class="petit">${esc([j.pays, e ? nomEq(e[2]) + " · " + e[1] : ""].filter(Boolean).join(" · "))}</span></span></span><span class="petit">›</span></a>`; }).join("") || `<div class="vide">Aucun joueur.</div>`}</section>`;
+  if (mode === "nom") {
+    $("#zoneRech").innerHTML = `<input class="champ" id="q" type="search" placeholder="Nom du joueur" autocomplete="off" aria-label="Rechercher un joueur" value="${esc(sessionStorage.getItem("qJ") || "")}">`;
+    const go = () => { const q = norm($("#q").value); sessionStorage.setItem("qJ", $("#q").value); if (q.length < 2) return res(null); const r = idx.filter(j => j.k.includes(q)); r.sort((a, b) => (b.equipes[0]?.[1] || "").localeCompare(a.equipes[0]?.[1] || "")); res(r); };
+    $("#q").oninput = go; go();
+  } else if (mode === "pays") {
+    const pays = [...new Set(idx.map(j => j.pays).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+    const p0 = sessionStorage.getItem("paysJ") || "";
+    $("#zoneRech").innerHTML = pays.length ? `<select class="champ" id="p" aria-label="Nationalité"><option value="">Choisir une nationalité</option>${pays.map(p => `<option ${p === p0 ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><p class="petit centre" style="margin:6px 0 0">Nationalité connue seulement quand une source la donne (saison en cours surtout).</p>` : `<div class="vide">Aucune nationalité dans les sources.</div>`;
+    const go = () => { const p = $("#p")?.value; sessionStorage.setItem("paysJ", p || ""); res(p ? idx.filter(j => j.pays === p).sort((a, b) => (b.equipes[0]?.[1] || "").localeCompare(a.equipes[0]?.[1] || "")) : null); };
+    if ($("#p")) { $("#p").onchange = go; go(); }
+  } else {
+    const k0 = sessionStorage.getItem("clubJ");
+    $("#zoneRech").innerHTML = `<button class="btn" id="club" style="width:100%">${k0 ? esc(nomEq(k0)) + " · changer" : "Choisir un club ou une sélection"}</button><div id="saisonsClub" style="margin-top:8px"></div>`;
+    $("#club").onclick = () => choisirEquipe("Club ou sélection", k => { sessionStorage.setItem("clubJ", k); sessionStorage.removeItem("saisonClubJ"); vueJoueurs(); });
+    if (k0) {
+      const saisons = [...new Set(idx.flatMap(j => j.equipes.filter(e => e[2] === k0).map(e => e[1])))].sort().reverse();
+      let s = sessionStorage.getItem("saisonClubJ"); if (!saisons.includes(s)) s = saisons[0];
+      $("#saisonsClub").innerHTML = saisons.length ? `<select class="champ" id="sc" aria-label="Saison">${saisons.map(x => `<option ${x === s ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>` : `<div class="vide">Aucun joueur connu pour cette équipe.</div>`;
+      const go = () => { const s2 = $("#sc")?.value; sessionStorage.setItem("saisonClubJ", s2 || ""); res(s2 ? idx.filter(j => j.equipes.some(e => e[2] === k0 && e[1] === s2)).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) : null); };
+      if ($("#sc")) { $("#sc").onchange = go; go(); }
+    }
+  }
+}
+function photoDe(nom) {
+  const k = norm(nom), perso = lsLire(LS + "photo-" + k);
+  if (perso) return {src: perso, perso: true};
+  const p = D.photos[k]; return p ? {src: p.image, p} : null;
+}
+function vignette(nom, t) {
+  const p = photoDe(nom);
+  return p ? `<img src="${esc(p.src)}" alt="" loading="lazy" style="width:${t}px;height:${t}px;border-radius:${t / 2}px;object-fit:cover;flex:none;background:var(--trait)" referrerpolicy="no-referrer">`
+    : `<span style="width:${t}px;height:${t}px;border-radius:${t / 2}px;flex:none;background:var(--trait);display:inline-flex;align-items:center;justify-content:center;font-size:${Math.round(t * .36)}px;font-weight:700;color:var(--txt2)">${esc(initiales(nom))}</span>`;
+}
+async function vueJoueur(nom) {
+  let h = `<header class="haut"><a class="rond" href="javascript:history.back()" aria-label="Retour">‹</a><span class="titre">Joueur</span></header><div class="pile" id="fj"><section class="carte"><div class="vide">Chargement…</div></section></div>`;
+  APP().innerHTML = h;
+  let idx; try { idx = await chargerJoueursIndex(); } catch (e) { idx = []; }
+  const j = idx.find(x => x.nom === nom) || idx.find(x => x.k === norm(nom)) || {nom, pays: null, naissance: null, equipes: []};
+  const p = photoDe(j.nom);
+  let x = `<section class="carte" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+    ${p ? `<img class="photo" src="${esc(p.src)}" alt="Photo de ${esc(j.nom)}" referrerpolicy="no-referrer">` : `<div class="photo">${esc(initiales(j.nom))}</div>`}
+    ${p?.p ? `<span class="petit">Photo : ${esc(p.p.auteur || "auteur inconnu")} · ${p.p.licence_url ? `<a href="${esc(p.p.licence_url)}" target="_blank" rel="noopener">${esc(p.p.licence)}</a>` : esc(p.p.licence || "")} · <a href="${esc(p.p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></span>` : p?.perso ? `<span class="petit">Photo ajoutée sur cet appareil</span>` : ""}
+    <span class="titre" style="font-size:24px;margin-top:4px">${esc(j.nom)}</span>
+    <span style="font-size:13px;color:var(--txt2)">${esc([j.pays, j.equipes[0] ? nomEq(j.equipes[0][2]) : ""].filter(Boolean).join(" · "))}</span>
+    ${j.naissance ? `<span class="petit">Né le ${dateFr(j.naissance)} · ${age(j.naissance)} ans</span>` : ""}
+    <div style="display:flex;gap:8px;margin-top:6px"><label class="btn" style="display:inline-flex;align-items:center;font-size:13px">${p?.perso ? "Changer ma photo" : "Ajouter une photo"}<input type="file" accept="image/*" id="fichierPhoto" hidden></label>${p?.perso ? `<button class="btn" id="retirerPhoto" style="font-size:13px">Retirer</button>` : ""}</div></section>`;
+  x += `<div id="statsJ"><section class="carte"><div class="vide">Calcul des statistiques…</div></section></div>`;
+  // records
+  const recs = [];
+  for (const [code, r] of Object.entries(D.rec)) {
+    for (const rc of r.records || []) { if (!rc.type.startsWith("joueur")) continue; const i = (rc.suivants || []).findIndex(s => s.nom === j.nom); if (i >= 0) recs.push({code, rc, rang: i + 1, v: rc.suivants[i]}); }
+  }
+  const apps = []; for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) if (a.nom === j.nom) apps.push({...a, code});
+  if (apps.length || recs.length) {
+    x += `<section class="carte"><h2 class="h2">Records de la base</h2><p class="legende">Pas des records officiels</p>${apps.map(carteApproche).join("")}
+      ${recs.map(r => `<div class="ligne"><span class="d"><span>${esc(r.rc.libelle)}</span><span class="petit">${esc(nomComp(r.code))} · depuis ${esc(r.rc.periode?.debut || "")}${r.v.saison ? " · " + esc(r.v.saison) : ""}</span></span><strong style="white-space:nowrap">${r.rang === 1 ? "Record" : r.rang + "e"} · ${nb(r.v.valeur)}</strong></div>`).join("")}</section>`;
+  }
+  $("#fj").innerHTML = x;
+  $("#fichierPhoto").onchange = e => ajouterPhoto(e.target.files[0], j.nom);
+  if ($("#retirerPhoto")) $("#retirerPhoto").onclick = () => { lsEcrire(LS + "photo-" + norm(j.nom), null); vueJoueur(nom); };
+  // statistiques par compétition et saison
+  const codes = [...new Set(j.equipes.map(e => e[0]))];
+  const parComp = [];
+  for (const code of codes) {
+    let f; try { f = await chargerJoueursComp(code); } catch (e) { continue; }
+    const ch = f.champs, I = n => ch.indexOf(n);
+    const lignes = [];
+    for (const [, s, k] of j.equipes.filter(e => e[0] === code)) {
+      const row = f.equipes?.[k]?.[s]?.joueurs?.find(r => r[0] === j.nom); if (!row) continue;
+      lignes.push({s, k, f: row[I("feuilles_de_match")], t: row[I("titularisations")], e: row[I("essais")], p: row[I("points")], min: row[I("minutes")], cj: row[I("cartons_jaunes")], cr: row[I("cartons_rouges")]});
+    }
+    if (lignes.length) parComp.push({code, lignes: lignes.sort((a, b) => b.s.localeCompare(a.s))});
+  }
+  if (!$("#statsJ")) return;
+  const somme = (l, c) => { const v = l.map(x => x[c]).filter(Number.isInteger); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+  $("#statsJ").innerHTML = parComp.length ? parComp.map(c => `<section class="carte"><h2 class="h2">${esc(nomComp(c.code))}</h2><p class="legende">Toutes les saisons de la base. Les records ne comptent que les saisons dont au moins 80 % des matchs ont compositions ou marqueurs${D.rec[c.code]?.couverture_marqueurs?.length ? " (depuis " + esc(D.rec[c.code].couverture_marqueurs[0]) + ")" : ""} : leurs totaux peuvent être plus faibles.</p>
+    <div class="tuiles">${[[somme(c.lignes, "f"), "feuilles"], [somme(c.lignes, "e"), "essais"], [somme(c.lignes, "p"), "points"]].map(([v, l]) => `<div class="tuile"><span class="gros">${v == null ? "–" : nb(v)}</span><span class="l">${l}</span></div>`).join("")}</div>
+    <table class="t" style="margin-top:10px"><thead><tr><th>Saison</th><th>Équipe</th><th class="n">Feuil.</th><th class="n">Ess.</th><th class="n">Pts</th></tr></thead><tbody>${c.lignes.map(l => `<tr><th style="font-weight:600">${esc(l.s)}</th><td><a href="#equipe/${enc(l.k)}" style="color:var(--txt);text-decoration:none">${esc(nomEq(l.k))}</a></td><td class="n">${l.f ?? ""}</td><td class="n">${l.e ?? "–"}</td><td class="n" style="font-weight:700">${l.p ?? "–"}</td></tr>`).join("")}</tbody></table></section>`).join("")
+    : `<section class="carte"><div class="vide">Aucune statistique dans la base.</div></section>`;
+}
+function ajouterPhoto(fichier, nom) {
+  if (!fichier) return;
+  const img = new Image(), url = URL.createObjectURL(fichier);
+  img.onload = () => {
+    const t = 240, c = document.createElement("canvas"); c.width = c.height = t;
+    const s = Math.min(img.width, img.height), ctx = c.getContext("2d");
+    ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, t, t);
+    URL.revokeObjectURL(url);
+    if (!lsEcrire(LS + "photo-" + norm(nom), c.toDataURL("image/jpeg", 0.82))) alert("Stockage plein : photo non enregistrée.");
+    vueJoueur(nom);
+  };
+  img.src = url;
+}
+
+/* ---------------------------------------------------------------- écran : données */
+function vueDonnees() {
+  const incertains = D.M.filter(m => m.et === "D");
+  const suivies = lsJson(LS + "suivies", []);
+  let h = haut("Données", "Sources, collecte et réglages") + `<div class="pile">`;
+  h += `<section class="carte"><h2 class="h2">Dernières mises à jour</h2>
+    <div class="ligne" style="cursor:default"><span>Matchs et classements</span><span class="petit">${dateFr(D.idx.collecte)} à ${heureParis(D.idx.collecte.replace("Z", ""))}</span></div>
+    <div class="ligne" style="cursor:default"><span>Actualités</span><span class="petit">${D.actus ? dateFr(D.actus.mise_a_jour) + " à " + heureParis(D.actus.mise_a_jour.replace("Z", "")) : "indisponibles"}</span></div>
+    <div class="ligne" style="cursor:default"><span>Photos des joueurs</span><span class="petit">${D.photosMaj ? dateFr(D.photosMaj) + " · " + nb(Object.keys(D.photos).length) + " photos" : "indisponibles"}</span></div></section>`;
+  h += `<section class="carte"><h2 class="h2">Matchs dans la base</h2><table class="t"><thead><tr><th>Compétition</th><th class="n">Matchs</th><th class="n">Depuis</th></tr></thead><tbody>${D.comps.filter(c => c.matchs).map(c => { const p = D.M.filter(m => m.code === c.code).map(m => m.d).sort()[0];
+    return `<tr><th style="font-weight:500"><a href="#comp/${c.code}" style="color:var(--txt);text-decoration:none">${esc(nomComp(c.code))}</a></th><td class="n">${nb(c.matchs)}</td><td class="n" style="color:var(--gris)">${p ? p.slice(0, 4) : ""}</td></tr>`; }).join("")}</tbody></table></section>`;
+  h += `<section class="carte"><h2 class="h2">Scores incertains · ${incertains.length}</h2><p class="legende">Les deux sources diffèrent : matchs exclus des statistiques</p>${incertains.map(m => `<a class="ligne" href="#match/${m.code}/${enc(m.id)}"><span class="d"><span>${esc(nomEq(m.dom))} - ${esc(nomEq(m.ext))}</span><span class="petit">${dateFr(m.d)} · ${esc(nomComp(m.code))}</span></span><span class="petit" style="text-align:right">${scoreTxt(m)}<br>autre : ${esc(Array.isArray(m.autre) ? m.autre.join(" - ") : m.autre ?? "?")}</span></a>`).join("") || `<div class="vide">Aucun.</div>`}</section>`;
+  h += `<section class="carte"><h2 class="h2">Sources et licences</h2>
+    ${[["Highlightly", "Saison en cours, classements officiels, feuilles de match (usage personnel, données chiffrées)"], ["rugby-data", "Historique, compositions, marqueurs · licence MIT, Daniel Williams et contributeurs"],
+      ["Wikidata et Wikimedia Commons", "Photos des joueurs · auteur et licence affichés sur chaque fiche"], ["Actualités", (D.actus?.sources || []).map(s => s.source).filter((v, i, a) => a.indexOf(v) === i).join(", ") + " · titres et liens seulement"],
+      ["Traduction", "MyMemory (titres RTÉ) · Google Traduction (articles, à la demande)"]].map(([n, d]) => `<div style="padding:10px 0;border-bottom:1px solid var(--trait);font-size:13px"><strong>${esc(n)}</strong><div class="petit" style="margin-top:2px">${esc(d)}</div></div>`).join("")}</section>`;
+  h += `<section class="carte"><h2 class="h2">Réglages</h2>
+    <div class="ligne" style="cursor:default"><span>Équipes suivies</span><span class="petit">${suivies.map(nomEq).join(", ") || "aucune"}</span></div>
+    ${suivies.map(k => `<div class="ligne" style="cursor:default"><span style="display:flex;align-items:center;gap:10px">${ecu(k, 26)}${esc(nomEq(k))}</span><button class="btn" data-retirer="${esc(k)}" style="min-height:36px;font-size:13px">Retirer</button></div>`).join("")}
+    <button class="lien" id="ajSuivie">Ajouter une équipe suivie ›</button>
+    <button class="btn" id="code" style="width:100%;margin-top:10px">Saisir le code à nouveau</button>
+    <button class="btn rouge" id="vider" style="width:100%;margin-top:10px">Effacer la copie locale des données</button>
+    <p class="petit centre" style="margin:12px 0 0">H2H Rugby · appli ${VERSION_APPLI} · collecteur ${esc(D.idx.version_collecteur || "")}</p></section></div>`;
+  APP().innerHTML = h;
+  APP().querySelectorAll("[data-retirer]").forEach(b => b.onclick = () => { lsEcrire(LS + "suivies", JSON.stringify(suivies.filter(x => x !== b.dataset.retirer))); vueDonnees(); });
+  $("#ajSuivie").onclick = () => choisirEquipe("Équipe à suivre", k => { if (!suivies.includes(k)) suivies.push(k); lsEcrire(LS + "suivies", JSON.stringify(suivies)); vueDonnees(); });
+  $("#code").onclick = () => { lsEcrire(LS_CODE, null); location.reload(); };
+  $("#vider").onclick = async () => { try { await caches.delete(CACHE); } catch (e) { } lsEcrire(LS + "index", null); location.reload(); };
+}
+
+/* ---------------------------------------------------------------- navigation */
+function route() {
+  const [vue, ...arg] = location.hash.slice(1).split("/").map(decodeURIComponent);
+  const onglet = {accueil: "accueil", actus: "accueil", comp: "comp", equipe: "equipe", duel: "duel", match: "", joueurs: "joueurs", joueur: "joueurs", donnees: "donnees"}[vue || "accueil"] ?? "accueil";
+  majNav(onglet);
+  window.scrollTo(0, 0);
+  try {
+    if (vue === "comp") vueComp(arg[0], arg[1]);
+    else if (vue === "equipe") vueEquipe(arg[0]);
+    else if (vue === "duel") vueDuel(arg[0], arg[1]);
+    else if (vue === "match") vueMatch(arg[0], arg[1]);
+    else if (vue === "joueurs") vueJoueurs();
+    else if (vue === "joueur") vueJoueur(arg[0]);
+    else if (vue === "donnees") vueDonnees();
+    else if (vue === "actus") vueActus();
+    else vueAccueil();
+  } catch (e) { console.error(e); APP().innerHTML = haut("Erreur", "") + `<div class="pile"><section class="carte"><div class="note">${esc(e.message)}</div></section></div>`; }
+}
+window.addEventListener("hashchange", route);
+(async () => {
+  try { await charger(); $("#chargement").remove(); route(); }
+  catch (e) { console.error(e); etape("Erreur : " + e.message); }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
