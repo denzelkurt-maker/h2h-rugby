@@ -201,7 +201,7 @@ body{font-feature-settings:"tnum" 1}
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.3.3";
+const VERSION_APPLI = "0.3.5";
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -251,7 +251,11 @@ const NATIONS_FR = {"england": "Angleterre", "wales": "Pays de Galles", "ireland
   "belgium": "Belgique", "netherlands": "Pays-Bas", "brazil": "Brésil", "south korea": "Corée du Sud", "switzerland": "Suisse", "poland": "Pologne", "kenya": "Kenya"};
 const nomBrut = k => D.eq[k] || String(k || "?").replace(/^r:/, "").replace(/\b\w/g, c => c.toUpperCase());
 const nomEq = k => { const n = nomBrut(k); return NATIONS_FR[norm(n)] || n; };
-const nomComp = code => (D.compIdx[code]?.nom || code).replace(/\s*\(ex-[^)]*\)/, "");
+/* un drapeau par pays engagé (Irlande : trèfle, l'équipe représentant toute l'île) ; globe pour les compétitions mondiales */
+const COMP_DRAP = {top14: "🇫🇷", prod2: "🇫🇷", prem: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", urc: "☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦", ccup: "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦", chal: "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇮🇹🇿🇦🇬🇪",
+  "6n": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🇫🇷☘️🇮🇹🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿", trc: "🇳🇿🇿🇦🇦🇺🇦🇷", nc: "🌍", sr: "🇳🇿🇦🇺🇫🇯", cdm: "🌍", tests: "🌍", pnc: "🇫🇯🇯🇵🇼🇸🇹🇴🇨🇦🇺🇸", jpn: "🇯🇵", sra: "🌎"};
+const nomCompSeul = code => (D.compIdx[code]?.nom || code).replace(/\s*\(ex-[^)]*\)/, "");
+const nomComp = code => (COMP_DRAP[code] ? COMP_DRAP[code] + "\u00a0" : "") + nomCompSeul(code);
 const cyc = (v, a, b) => v === a ? b : a;
 
 /* ---------------------------------------------------------------- chargement et chiffrement */
@@ -510,11 +514,9 @@ function vueAccueil() {
   }
   if (suivies.length) h += `<button class="lien" data-choisir-suivie>Modifier ›</button>`;
   h += `</section>`;
-  // records en approche
-  const app = [];
-  for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code});
-  app.sort((a, b) => (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record) || b.valeur - a.valeur);
-  h += `<section class="carte"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels)</p>`;
+  // records en approche (joueurs connus d'abord)
+  const app = approchesTriees();
+  h += `<section class="carte" id="blocApproches"><h2 class="h2">Records en approche</h2><p class="legende">Records de la base, à partir de ${Math.round(D.seuil * 100)} % (pas des records officiels). Joueurs internationaux et connus d'abord.</p>`;
   h += app.length ? app.slice(0, 6).map(carteApproche).join("") : videIllu("Aucun joueur ni équipe en approche d'un record.");
   if (app.length > 6) h += `<a class="lien" href="#joueurs">Tous les records en approche (${app.length}) ›</a>`;
   h += `</section>`;
@@ -540,6 +542,11 @@ function vueAccueil() {
   h += `</section></div>`;
   APP().innerHTML = h;
   APP().querySelectorAll("[data-rubrique]").forEach(b => b.onclick = () => { lsEcrire(LS + "rubrique", b.dataset.rubrique); vueAccueil(); });
+  if (!D.jIndex && app.some(a => !a.type.startsWith("equipe"))) setTimeout(() => chargerJoueursIndex().then(() => {
+    const bloc = $("#blocApproches"); if (!bloc || !location.hash.match(/^(#accueil)?$/)) return;
+    const l = approchesTriees(); bloc.querySelectorAll(".app2").forEach(e => e.remove());
+    bloc.querySelector(".legende").insertAdjacentHTML("afterend", l.slice(0, 6).map(carteApproche).join(""));
+  }).catch(() => {}), 1500);
   APP().querySelectorAll("[data-ouvrir]").forEach(b => b.onclick = () => { const k = "ouvert-" + b.dataset.ouvrir; sessionStorage.getItem(k) === "1" ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, "1"); const y = SC().scrollTop; vueAccueil(); SC().scrollTop = y; });
   APP().querySelectorAll("[data-choisir-suivie]").forEach(b => b.onclick = () => choisirEquipe("Équipe à suivre", k => { const s = lsJson(LS + "suivies", []); if (!s.includes(k)) s.push(k); lsEcrire(LS + "suivies", JSON.stringify(s)); vueAccueil(); }));
 }
@@ -672,7 +679,7 @@ async function vueEquipe(k) {
   const c1 = fondEq(k);
   let h = `<div class="pile" style="padding-top:14px"><section class="hero" id="teteEq" data-sec="Équipe" style="--h1:${c1};--h2:#0B1730">${terrain()}
     <div style="display:flex;align-items:center;gap:14px">${ecu(k, 64)}<div style="flex:1;min-width:0"><div class="gt" style="font-size:24px">${esc(nomEq(k))}</div>
-    <div class="chips" style="justify-content:flex-start;margin-top:8px">${rangs.map(r => `<span class="chip"><span style="color:${compCoul(r.code)}">●</span>${esc(nomComp(r.code))} · <b>${r.rang}${r.rang === 1 ? "er" : "e"}</b> · ${r.pts} pts</span>`).join("") || `<span class="chip">${tous.length} matchs dans la base</span>`}</div></div></div>
+    <div class="chips" style="justify-content:flex-start;margin-top:8px">${rangs.map(r => `<span class="chip"><span style="color:${compCoul(r.code)}">●</span>${esc(nomCompSeul(r.code))} · <b>${r.rang}${r.rang === 1 ? "er" : "e"}</b> · ${r.pts} pts</span>`).join("") || `<span class="chip">${tous.length} matchs dans la base</span>`}</div></div></div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="suivre" style="flex:1;background:rgba(5,10,25,.4);border-color:rgba(255,255,255,.15);color:${suivies.includes(k) ? "var(--or)" : "#fff"}">${suivies.includes(k) ? "★ Suivie" : "☆ Suivre"}</button>
     <button class="btn" id="autre" style="flex:1;background:rgba(5,10,25,.4);border-color:rgba(255,255,255,.15);color:#fff">⌕ Changer</button></div></section>`;
   h += `<section class="carte" data-sec="Bilan" style="display:flex;flex-direction:column;gap:12px">`;
@@ -860,14 +867,15 @@ async function vueJoueurs() {
   let h = haut("Joueurs", "Recherche, fiches et records") + `<div class="pile"><section class="carte" style="display:flex;flex-direction:column;gap:10px">`;
   h += puces([["nom", "Par nom"], ["pays", "Par nationalité"], ["club", "Par club"]], mode, "data-mode");
   h += `<div id="zoneRech"><div class="vide">Chargement de la liste des joueurs…</div></div></section><div id="resultats"></div>`;
-  const app = []; for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code});
-  app.sort((a, b) => (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record));
-  h += `<section class="carte"><h2 class="h2">Records en approche</h2><p class="legende">Joueurs et équipes en activité à ${Math.round(D.seuil * 100)} % ou plus d'un record de la base</p>${app.length ? app.map(carteApproche).join("") : `<div class="vide">Aucun.</div>`}</section></div>`;
+  const app = approchesTriees();
+  h += `<section class="carte" id="blocApprochesJ"><h2 class="h2">Records en approche</h2><p class="legende">Joueurs et équipes en activité à ${Math.round(D.seuil * 100)} % ou plus d'un record de la base. Joueurs internationaux et connus d'abord.</p>${app.length ? app.map(carteApproche).join("") : `<div class="vide">Aucun.</div>`}</section></div>`;
   APP().innerHTML = h;
   APP().querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { lsEcrire(LS + "modeJ", b.dataset.mode); vueJoueurs(); });
   let idx;
   try { idx = await chargerJoueursIndex(); } catch (e) { $("#zoneRech").innerHTML = `<div class="vide">Liste des joueurs indisponible.</div>`; return; }
   if (!$("#zoneRech")) return;
+  const blocJ = $("#blocApprochesJ");
+  if (blocJ) { blocJ.querySelectorAll(".app2").forEach(e => e.remove()); blocJ.querySelector(".legende").insertAdjacentHTML("afterend", approchesTriees().map(carteApproche).join("")); }
   const res = l => $("#resultats").innerHTML = l === null ? "" : `<section class="carte"><p class="legende" style="margin-bottom:4px">${l.length > 100 ? "100 premiers sur " + nb(l.length) : nb(l.length) + " joueur" + (l.length > 1 ? "s" : "")}</p>${l.slice(0, 100).map(j => { const e = j.equipes[0];
     return `<a class="ligne" href="#joueur/${enc(j.nom)}"><span style="display:flex;align-items:center;gap:10px;min-width:0">${vignette(j.nom, 36)}<span class="d"><span>${esc(j.nom)}</span><span class="petit">${j.pays && drapeau(j.pays) ? drapeau(j.pays) + " " : ""}${esc([j.pays, e ? nomEq(e[2]) + " · " + e[1] : ""].filter(Boolean).join(" · "))}</span></span></span><span class="petit">›</span></a>`; }).join("") || `<div class="vide">Aucun joueur.</div>`}</section>`;
   if (mode === "nom") {
@@ -1092,11 +1100,32 @@ function anneau(p, t = 52, c = "#F2C46B") {
     <circle cx="${t / 2}" cy="${t / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${L * v / 100} ${L}" transform="rotate(-90 ${t / 2} ${t / 2})"/>
     <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="${t * .26}" font-weight="800" fill="#E8ECF5">${Math.round(v)}</text></svg>`;
 }
+/* « Joueur connu » : international (a joué pour une sélection dans la base) et/ou présent dans
+   Wikidata avec une photo. Les équipes passent entre les deux. Ce n'est qu'un ordre d'affichage. */
+const COMPS_SELECTIONS = new Set(["6n", "cdm", "tests", "trc", "nc", "pnc"]);
+function saisonsSelection(nom) {
+  const j = D.jIndex && D.jIndex.find(x => x.nom === nom);
+  return j ? new Set(j.equipes.filter(e => COMPS_SELECTIONS.has(e[0])).map(e => String(e[1]).slice(0, 4))).size : 0;
+}
+function notoriete(a) {
+  // couverture courte (ex. Japan League One depuis 2021) : records peu parlants, placés après
+  const deb = parseInt(String(D.rec[a.code]?.couverture_compositions?.[0] || D.rec[a.code]?.couverture_marqueurs?.[0] || "2000").slice(0, 4), 10);
+  const recul = new Date().getFullYear() - deb >= 10 ? 1 : 0;
+  if (a.type.startsWith("equipe")) return 2 + recul;
+  a.sel = saisonsSelection(a.nom);
+  return (D.photos[norm(a.nom)] ? 1 : 0) + Math.min(a.sel, 8) / 2 + recul + (/points|essais/i.test(a.libelle) ? 0.5 : 0);
+}
+function approchesTriees() {
+  const app = [];
+  for (const [code, r] of Object.entries(D.rec)) for (const a of r.approches || []) app.push({...a, code, connu: 0});
+  for (const a of app) a.connu = notoriete(a);
+  return app.sort((a, b) => b.connu - a.connu || (a.detenteur - b.detenteur) || (b.valeur / b.record) - (a.valeur / a.record) || b.valeur - a.valeur);
+}
 function carteApproche(a) {
   const p = 100 * a.valeur / a.record;
   const lien = a.type.startsWith("equipe") ? `#equipe/${enc(cleParNom(a.nom) || "")}` : `#joueur/${enc(a.nom)}`;
   const vis = a.type.startsWith("equipe") ? (cleParNom(a.nom) ? ecu(cleParNom(a.nom), 40) : "") : vignette(a.nom, 44);
-  return `<a class="app2" href="${lien}">${vis}<span class="t"><strong style="font-size:14.5px">${esc(a.nom)}</strong>
+  return `<a class="app2" href="${lien}">${vis}<span class="t"><strong style="font-size:14.5px">${esc(a.nom)}${a.sel ? ` <span class="badge avenir" style="font-size:10px;padding:2px 6px;vertical-align:1px">International</span>` : ""}</strong>
     <span class="petit">${esc(a.libelle)}</span><span class="petit"><span style="color:${compCoul(a.code)}">●</span> ${esc(nomComp(a.code))} · ${nb(a.valeur)} / ${nb(a.record)}${a.detenteur ? " · <b style='color:var(--or)'>détenteur</b>" : a.ecart ? " · encore " + nb(a.ecart) : ""}</span></span>
     ${anneau(p, 50, a.detenteur ? "#F2C46B" : compCoul(a.code))}</a>`;
 }
