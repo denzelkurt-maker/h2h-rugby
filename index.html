@@ -201,7 +201,7 @@ body{font-feature-settings:"tnum" 1}
    Règle : l'appli n'affiche que des comptes et des sommes de résultats
    réels ; jamais de classement recalculé, de note ou de pronostic.
    ====================================================================== */
-const VERSION_APPLI = "0.3.2";
+const VERSION_APPLI = "0.3.3";
 const POSTES = {Back: "Arrière", Forward: "Avant", Backs: "Arrière", Forwards: "Avant"};
 const poste = p => POSTES[p] || p || "";
 const BASE = "./donnees/";
@@ -669,7 +669,7 @@ async function vueEquipe(k) {
   const b = bilan(sel, k);
   const suivies = lsJson(LS + "suivies", []);
   const rangs = rangDe(k);
-  const [c1] = couleursEq(k);
+  const c1 = fondEq(k);
   let h = `<div class="pile" style="padding-top:14px"><section class="hero" id="teteEq" data-sec="Équipe" style="--h1:${c1};--h2:#0B1730">${terrain()}
     <div style="display:flex;align-items:center;gap:14px">${ecu(k, 64)}<div style="flex:1;min-width:0"><div class="gt" style="font-size:24px">${esc(nomEq(k))}</div>
     <div class="chips" style="justify-content:flex-start;margin-top:8px">${rangs.map(r => `<span class="chip"><span style="color:${compCoul(r.code)}">●</span>${esc(nomComp(r.code))} · <b>${r.rang}${r.rang === 1 ? "er" : "e"}</b> · ${r.pts} pts</span>`).join("") || `<span class="chip">${tous.length} matchs dans la base</span>`}</div></div></div>
@@ -758,7 +758,7 @@ function vueDuel(a, b) {
   const ba = bilan(passes, a), bb = bilan(passes, b);
   const premier = passes.filter(compte).slice(-1)[0];
   const pro = tous.filter(m => av(m) && jourParis(m.d) >= auj()).sort((x, y) => x.d < y.d ? -1 : 1)[0];
-  const [ca] = couleursEq(a), [cb] = couleursEq(b);
+  const ca = fondEq(a), cb = fondEq(b);
   let h = `<div class="pile" style="padding-top:14px"><section class="hero" id="teteDuel" data-sec="Face-à-face" style="background:linear-gradient(110deg,${ca} 0%,#0B1730 50%,${cb} 100%)">${terrain()}
     <div class="vs"><a href="#equipe/${enc(a)}">${ecu(a, 58)}<span>${esc(nomEq(a))}</span></a><button class="x" id="inv" aria-label="Échanger les équipes" style="border:none;color:#fff;cursor:pointer">⇄</button><a href="#equipe/${enc(b)}">${ecu(b, 58)}<span>${esc(nomEq(b))}</span></a></div>
     ${ba.m ? `<div class="repart"><i style="width:${100 * ba.V / ba.m}%;background:var(--a)"></i><i style="width:${100 * ba.N / ba.m}%;background:var(--n)"></i><i style="width:${100 * bb.V / ba.m}%;background:var(--b)"></i></div>
@@ -909,7 +909,7 @@ async function vueJoueur(nom) {
   let idx; try { idx = await chargerJoueursIndex(); } catch (e) { idx = []; }
   const j = idx.find(x => x.nom === nom) || idx.find(x => x.k === norm(nom)) || {nom, pays: null, naissance: null, equipes: []};
   const p = photoDe(j.nom);
-  const eq0 = j.equipes[0]?.[2], [cj] = eq0 ? couleursEq(eq0) : ["#1B3E7C"];
+  const eq0 = j.equipes[0]?.[2], cj = eq0 ? fondEq(eq0) : "#1B3E7C";
   let x = `<section class="hero" data-sec="Joueur" style="--h1:${cj};--h2:#0B1730;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">${terrain()}
     ${p ? `<img class="photo" src="${esc(p.src)}" alt="Photo de ${esc(j.nom)}" referrerpolicy="no-referrer" style="width:128px;height:128px;border-radius:64px;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 12px 30px rgba(0,0,0,.5)">` : `<div class="photo" style="width:128px;height:128px;border-radius:64px;box-shadow:0 0 0 4px rgba(255,255,255,.5)">${esc(initiales(j.nom))}</div>`}
     ${p?.p ? `<span class="petit" style="color:rgba(255,255,255,.75)">Photo : ${esc(p.p.auteur || "auteur inconnu")} · ${p.p.licence_url ? `<a href="${esc(p.p.licence_url)}" target="_blank" rel="noopener">${esc(p.p.licence)}</a>` : esc(p.p.licence || "")} · <a href="${esc(p.p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></span>` : p?.perso ? `<span class="petit">Photo ajoutée sur cet appareil</span>` : ""}
@@ -1041,10 +1041,11 @@ const DRAPEAUX = {"france": "🇫🇷", "england": "🏴󠁧󠁢󠁥󠁮󠁧󠁿
   "madagascar": "🇲🇬", "uganda": "🇺🇬", "cook islands": "🇨🇰", "papua new guinea": "🇵🇬", "philippines": "🇵🇭", "pays bas": "🇳🇱", "coree du sud": "🇰🇷", "suisse": "🇨🇭", "pologne": "🇵🇱", "sri lanka": "🇱🇰", "malaysia": "🇲🇾"};
 const drapeau = nom => DRAPEAUX[norm(nom)] || null;
 /* couleurs officielles du club (Wikidata, P6364) quand elles sont connues, sinon couleurs choisies d'après le nom */
+const fondEq = k => { const [c1, c2] = couleursEq(k); return clair(c1) && !clair(c2) ? c2 : c1; };   // fond des bandeaux : jamais clair
 const clair = h => { const n = parseInt(String(h).slice(1, 7), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
 function couleursEq(k) {
   const c = D.corrCouleurs?.[norm(nomBrut(k))]?.couleurs || D.couleurs?.[k]?.couleurs;   // corrections validées d'abord
-  if (c && c.length) { const c1 = c[0], c2 = c[1] || (clair(c1) ? "#1A1A1A" : "#FFFFFF"); return clair(c1) && c[1] && !clair(c[1]) ? [c[1], c1] : [c1, c2]; }
+  if (c && c.length) return [c[0], c[1] || (clair(c[0]) ? "#1A1A1A" : "#FFFFFF")];
   return PALETTE[hash(nomEq(k)) % PALETTE.length];
 }
 function ecu(cle, taille = 40) {
