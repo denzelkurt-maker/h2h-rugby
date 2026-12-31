@@ -1,37 +1,37 @@
 {
  "version_collecteur": "1.2.1 du 28/12/2026",
- "collecte": "2026-12-30T09:23Z",
+ "collecte": "2026-12-31T13:28Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
   "matchs-urc.json": "6037da92d80424c5",
-  "matchs-tests.json": "12fa4dbf7333dcca",
+  "matchs-tests.json": "46d260c706a55b32",
   "matchs-chal.json": "bf378590c64e5a2d",
   "matchs-ccup.json": "ad91de3ac830b309",
   "matchs-6n.json": "666b3db6789cc230",
   "matchs-jpn.json": "26c9397de9ae2cd2",
-  "matchs-prem.json": "a4bd227a96ca98af",
-  "matchs-prod2.json": "95c107372417cc14",
+  "matchs-prem.json": "aaf412ed2beeb10b",
+  "matchs-prod2.json": "dfc3ad8a66999305",
   "matchs-trc.json": "daaf0e7331fd5e07",
   "matchs-cdm.json": "b12753a5bec67aee",
-  "matchs-sr.json": "8ff9498653216ec8",
+  "matchs-sr.json": "714b555d52ec5699",
   "matchs-top14.json": "ef93165b753bf7a7",
   "matchs-nc.json": "cfaee07b1372126c",
   "matchs-pnc.json": "8ac2a620fe5a27b7",
-  "equipes.json": "48801dbba9f8c378",
-  "joueurs-chal.json": "bba1c52d25fdb5f3",
-  "joueurs-tests.json": "6913aafc180a538e",
-  "joueurs-jpn.json": "58137d7cea05d9a0",
-  "joueurs-ccup.json": "5eca72e15bf8cc6d",
-  "joueurs-6n.json": "dd8dad7220dedde6",
-  "joueurs-cdm.json": "9d97cdeeb3c9fa41",
-  "joueurs-top14.json": "8a96b17405a3af7e",
-  "joueurs-trc.json": "91da99a9c56b1a9d",
-  "joueurs-prem.json": "65f01d67ad3cbb5f",
-  "joueurs-sr.json": "841687e7c9eb3522",
-  "joueurs-urc.json": "41cdc4e3a1532839",
-  "joueurs-prod2.json": "c6519d84f658258a",
+  "equipes.json": "127abb835681758a",
+  "joueurs-jpn.json": "da37ef47c22ef45f",
+  "joueurs-urc.json": "bb484ac262055403",
+  "joueurs-tests.json": "556b35882db143ad",
+  "joueurs-prem.json": "df9abc9aa67725ac",
+  "joueurs-prod2.json": "a4a14ce3f35fc809",
+  "joueurs-top14.json": "c4e28915ff5fb6e8",
+  "joueurs-chal.json": "7f91a077e1297852",
+  "joueurs-cdm.json": "5a03514993016733",
   "joueurs-nc.json": "e50424db36e7578b",
-  "joueurs-index.json": "8ef45e205f23edfb",
+  "joueurs-sr.json": "219d599506eef6d8",
+  "joueurs-trc.json": "b1011e0ab2194bd4",
+  "joueurs-6n.json": "4f1a292671361217",
+  "joueurs-ccup.json": "0d3d303ceba6cc87",
+  "joueurs-index.json": "0948f979dd5bfe35",
   "fiches-6n-2000.json": "1bfa6b2fba5d0e6e",
   "fiches-6n-2001.json": "17ec84d808079562",
   "fiches-6n-2002.json": "b4b7944189719385",
@@ -44,7 +44,7 @@
   "fiches-6n-2009.json": "ee6bd76bce8836ca",
   "fiches-6n-2010.json": "8b30619789d5f214",
   "fiches-6n-2011.json": "c9f3b4d783e7b453",
-  "fiches-6n-2012.json": "fe1e6746b16f8bec",
+  "fiches-6n-2012.json": "9a1eb0da1e277c4b",
   "fiches-6n-2013.json": "dadc07610b056ceb",
   "fiches-6n-2014.json": "44151ec7f5711b5e",
   "fiches-6n-2015.json": "5e5cd71b048166d5",
@@ -63,18 +63,18 @@
   "fiches-ccup-2004-05.json": "5eb86cb20b7838b8",
   "fiches-ccup-2005-06.json": "1089e95c62945fe1",
   "fiches-ccup-2006-07.json": "7742b0f7815244b9",
-  "fiches-ccup-2007-08.json": "d83e22367c194e1c",
-  "fiches-ccup-2008-09.json": "f7c63475dff6e72f",
-  "fiches-ccup-2009-10.json": "65f22bfb7dd27e74",
-  "fiches-ccup-2010-11.json": "c454630a99467e5e",
-  "fiches-ccup-2011-12.json": "e9f1ca8724625e82",
-  "fiches-ccup-2012-13.json": "a635051ab5896e7d",
+  "fiches-ccup-2007-08.json": "84255c79d4872a5e",
+  "fiches-ccup-2008-09.json": "b770321be74bce35",
+  "fiches-ccup-2009-10.json": "7f33226b87ce1e3c",
+  "fiches-ccup-2010-11.json": "894d647aaf9e00bc",
+  "fiches-ccup-2011-12.json": "effa3adab33a5656",
+  "fiches-ccup-2012-13.json": "3d4959379332cb4d",
   "fiches-ccup-2013-14.json": "0619bb3104be487c",
   "fiches-ccup-2014-15.json": "e20ca31439a60bd6",
   "fiches-ccup-2015-16.json": "743deebaa189fcb0",
   "fiches-ccup-2016-17.json": "bf97f0bf4664782b",
   "fiches-ccup-2017-18.json": "64d98b4195ffcf99",
-  "fiches-ccup-2018-19.json": "332e556bc792626c",
+  "fiches-ccup-2018-19.json": "bbf2a60b1fbae722",
   "fiches-ccup-2019-20.json": "4d9b8fae52c119a8",
   "fiches-ccup-2020-21.json": "ca10f4532dd99972",
   "fiches-ccup-2021-22.json": "0df921981b3acb94",
@@ -86,28 +86,28 @@
   "fiches-cdm-1987.json": "2bfe15e0c7110659",
   "fiches-cdm-1991.json": "a33b7103b7c2a491",
   "fiches-cdm-1995.json": "ea95d3d3b118ee7f",
-  "fiches-cdm-1999.json": "176cc523ce604c1a",
+  "fiches-cdm-1999.json": "3ab4c12b55a7d48a",
   "fiches-cdm-2003.json": "dddee486d77e7fe5",
   "fiches-cdm-2007.json": "8c611a6dfe65e766",
-  "fiches-cdm-2011.json": "93f5816a0a325495",
+  "fiches-cdm-2011.json": "665aa4cadce6e003",
   "fiches-cdm-2015.json": "1e5385e5afd9ac66",
   "fiches-cdm-2019.json": "b080db8d7d731d36",
   "fiches-cdm-2023.json": "67e5c99b143e7c5e",
   "fiches-chal-2004-05.json": "6daf5e9ecad26d6f",
-  "fiches-chal-2006-07.json": "35a18bdefc1f2f8e",
-  "fiches-chal-2007-08.json": "f2440e45df820a4d",
-  "fiches-chal-2008-09.json": "e3897411b467e918",
-  "fiches-chal-2009-10.json": "cb11cc6033f5f771",
-  "fiches-chal-2010-11.json": "548c31d6b5d473b3",
-  "fiches-chal-2011-12.json": "fe26237d6a934def",
-  "fiches-chal-2012-13.json": "319923ff878157b3",
-  "fiches-chal-2013-14.json": "f02592bdc58fd3c0",
-  "fiches-chal-2014-15.json": "61b473158e1488f3",
-  "fiches-chal-2015-16.json": "18d4e36b7a3ecee1",
+  "fiches-chal-2006-07.json": "04c8102e985d49ca",
+  "fiches-chal-2007-08.json": "ee2b71f5fbce74a9",
+  "fiches-chal-2008-09.json": "fce92f78edf0de9d",
+  "fiches-chal-2009-10.json": "63cd05a272cd3aa6",
+  "fiches-chal-2010-11.json": "4b3d5aa86fc0d5cf",
+  "fiches-chal-2011-12.json": "45b038cb44d207ec",
+  "fiches-chal-2012-13.json": "45e0bb494c4b0c6b",
+  "fiches-chal-2013-14.json": "9e6d06982ffe18d6",
+  "fiches-chal-2014-15.json": "f0a665515d8b50ef",
+  "fiches-chal-2015-16.json": "ac0147594c520865",
   "fiches-chal-2016-17.json": "9e2c4ae5cf9f8aed",
-  "fiches-chal-2017-18.json": "b591b03d420d630a",
-  "fiches-chal-2018-19.json": "150549d451552c87",
-  "fiches-chal-2019-20.json": "0467da2e780104cd",
+  "fiches-chal-2017-18.json": "ad84f6a8e566be43",
+  "fiches-chal-2018-19.json": "466bde41598d94ce",
+  "fiches-chal-2019-20.json": "41fc1389c5fd71f1",
   "fiches-chal-2020-21.json": "93244294efae512e",
   "fiches-chal-2021-22.json": "e313a2bcc0339684",
   "fiches-chal-2022-23.json": "1a403723ea4e3d42",
@@ -119,7 +119,7 @@
   "fiches-jpn-2022-23.json": "fea3819b292e6d02",
   "fiches-jpn-2023-24.json": "4f233b9e3a3b79b3",
   "fiches-jpn-2024-25.json": "337f59fca7bfc642",
-  "fiches-jpn-2025-26.json": "62b1dfd86b005908",
+  "fiches-jpn-2025-26.json": "76cec38dbf0f788e",
   "fiches-jpn-2026-27.json": "dce6d25d10094a60",
   "fiches-nc-2026.json": "09880b02f53102cc",
   "fiches-prem-1997-98.json": "fc9e85c96efeefaa",
@@ -143,7 +143,7 @@
   "fiches-prem-2015-16.json": "187654d25ed877dc",
   "fiches-prem-2016-17.json": "9c15fe721f33dca7",
   "fiches-prem-2017-18.json": "7a556b71ffc305fb",
-  "fiches-prem-2018-19.json": "088a0558d1286bb3",
+  "fiches-prem-2018-19.json": "fdb50f4f227a43e7",
   "fiches-prem-2019-20.json": "76a0f4eb31200fc5",
   "fiches-prem-2020-21.json": "39e7a4a85fe477da",
   "fiches-prem-2021-22.json": "fe5855108c913389",
@@ -152,41 +152,47 @@
   "fiches-prem-2024-25.json": "486d043c74434d13",
   "fiches-prem-2025-26.json": "b731acb490c2c612",
   "fiches-prem-2026-27.json": "b89d28185ffc7726",
-  "fiches-prod2-2009-10.json": "fc9e206edfbad329",
-  "fiches-prod2-2010-11.json": "d0b78f2355bb1812",
-  "fiches-prod2-2011-12.json": "3709f5bcfed626a6",
-  "fiches-prod2-2012-13.json": "839d5c576ce14f8c",
-  "fiches-prod2-2013-14.json": "f47804f45c7012d7",
-  "fiches-prod2-2014-15.json": "a775485f04af6146",
-  "fiches-prod2-2015-16.json": "7256eba9d37cc235",
-  "fiches-prod2-2016-17.json": "eac4f989ccd2d786",
-  "fiches-prod2-2017-18.json": "b87fff47e27ef767",
-  "fiches-prod2-2022-23.json": "c2fa53bc1000ac9f",
-  "fiches-prod2-2023-24.json": "d21b9aa23d6da9cc",
+  "fiches-prod2-2007-08.json": "591144f1f9be0914",
+  "fiches-prod2-2008-09.json": "cb19308c4de28b15",
+  "fiches-prod2-2009-10.json": "807bdf78e1d77159",
+  "fiches-prod2-2010-11.json": "5cbe7b642c8e216e",
+  "fiches-prod2-2011-12.json": "9709c02810dd8ed6",
+  "fiches-prod2-2012-13.json": "1e605a70c2d2941d",
+  "fiches-prod2-2013-14.json": "0fd0657671153f20",
+  "fiches-prod2-2014-15.json": "b57ddb127e23b2e6",
+  "fiches-prod2-2015-16.json": "9922f121a8bdd451",
+  "fiches-prod2-2016-17.json": "0677133b1bcebdef",
+  "fiches-prod2-2017-18.json": "12a00fa425f7f8fa",
+  "fiches-prod2-2018-19.json": "9000aebde38bce7f",
+  "fiches-prod2-2019-20.json": "a7dbf66b0532a7d6",
+  "fiches-prod2-2020-21.json": "d42700ab200f2a06",
+  "fiches-prod2-2021-22.json": "b5b4adc45db3dc62",
+  "fiches-prod2-2022-23.json": "c2fea5425474ae1a",
+  "fiches-prod2-2023-24.json": "97b70c2806e31b7c",
   "fiches-prod2-2024-25.json": "cd3687e67d453e4f",
   "fiches-prod2-2025-26.json": "1e451911ea9b0d2d",
   "fiches-prod2-2026-27.json": "992301287553f4b9",
-  "fiches-sr-2003.json": "94bd6358b709854b",
+  "fiches-sr-2003.json": "a19b5aa27367a05c",
   "fiches-sr-2006.json": "2956488e3a63b08f",
   "fiches-sr-2008.json": "e39c425edaf19eda",
-  "fiches-sr-2009.json": "9e02fa456dabb420",
-  "fiches-sr-2010.json": "dc3f7db8e5e00ce6",
-  "fiches-sr-2011.json": "d2a32ff82eb14bf3",
+  "fiches-sr-2009.json": "918a832a7b05046e",
+  "fiches-sr-2010.json": "7c93161dc045da7c",
+  "fiches-sr-2011.json": "3664172803db2ef9",
   "fiches-sr-2012.json": "9bcbc85c44792426",
   "fiches-sr-2013.json": "787f50d72d65ffb7",
-  "fiches-sr-2014.json": "faab0ce9e9ebaf3b",
+  "fiches-sr-2014.json": "53a318a91f1fe12d",
   "fiches-sr-2015.json": "d0dbfb4d2467d6e9",
-  "fiches-sr-2016.json": "d042da34c2e5900a",
-  "fiches-sr-2017.json": "f9bece77747ed4c1",
+  "fiches-sr-2016.json": "6583a2771d26ca17",
+  "fiches-sr-2017.json": "052509b0fe3a638f",
   "fiches-sr-2018.json": "817fa74eeed3a0b5",
-  "fiches-sr-2019.json": "75ad315780e80ad5",
-  "fiches-sr-2020.json": "8e0c07f6836951d7",
-  "fiches-sr-2021.json": "fbcc7bfd4ffff2df",
-  "fiches-sr-2022.json": "2923337391a052f6",
-  "fiches-sr-2023.json": "3a649356acf0e02c",
-  "fiches-sr-2024.json": "14329f7ae280fb99",
-  "fiches-sr-2025.json": "aa4068b20c91ed3e",
-  "fiches-sr-2026.json": "3a4ac10f67972f84",
+  "fiches-sr-2019.json": "0e353c7fc59de942",
+  "fiches-sr-2020.json": "7d93dba3dc9d49f1",
+  "fiches-sr-2021.json": "e249ca46bfb2952e",
+  "fiches-sr-2022.json": "e33e1d66a65d9993",
+  "fiches-sr-2023.json": "f555611a2b952abb",
+  "fiches-sr-2024.json": "3d0d47405eecb294",
+  "fiches-sr-2025.json": "779f28c332f44820",
+  "fiches-sr-2026.json": "4bd88ac5c8d83a7f",
   "fiches-tests-2003.json": "90cd52a858127820",
   "fiches-tests-2004.json": "a0f899a65fb12b68",
   "fiches-tests-2005.json": "7d0be856ee005375",
@@ -194,37 +200,37 @@
   "fiches-tests-2007.json": "8ecee339c6b4e5b7",
   "fiches-tests-2008.json": "ffbcbbdb3b2ea8ee",
   "fiches-tests-2009.json": "b84b9a739b1e589d",
-  "fiches-tests-2010.json": "c9632bef7304d1f8",
+  "fiches-tests-2010.json": "27563b7c4a4cd880",
   "fiches-tests-2011.json": "6cddb6a78e56fab3",
-  "fiches-tests-2012.json": "412d4f6793a4db87",
+  "fiches-tests-2012.json": "cb241fde64b1b1e4",
   "fiches-tests-2013.json": "1000fb6cab5c3f18",
   "fiches-tests-2014.json": "e4bd875aed7081ed",
   "fiches-tests-2015.json": "0c8f7707c693e063",
-  "fiches-tests-2016.json": "ca5b93a1b7d36a5d",
-  "fiches-tests-2017.json": "4e8218c21c1673e2",
+  "fiches-tests-2016.json": "b1edeac32a6143c1",
+  "fiches-tests-2017.json": "57f57ec626ebad91",
   "fiches-tests-2018.json": "bd427c45be0c9a52",
-  "fiches-tests-2019.json": "da1aa37277e0620b",
+  "fiches-tests-2019.json": "7f6e613a114d8c0a",
   "fiches-tests-2020.json": "98cafbc8939847eb",
   "fiches-tests-2021.json": "d259f50f68d81a52",
-  "fiches-tests-2022.json": "42f838f57b5dc745",
+  "fiches-tests-2022.json": "b19a719d89fb2ac5",
   "fiches-tests-2023.json": "43d43b58446d3e30",
-  "fiches-tests-2024.json": "9d4681cb20e6a6da",
+  "fiches-tests-2024.json": "3f52bd5bdc660fca",
   "fiches-tests-2025.json": "3df058ae5e1c99ba",
   "fiches-tests-2026.json": "ff7e945c44d3e5b0",
   "fiches-top14-2001-02.json": "d2f202b362b82c85",
   "fiches-top14-2003-04.json": "ed57f13d5f593911",
   "fiches-top14-2004-05.json": "f6e9a6bd782b9ff5",
-  "fiches-top14-2005-06.json": "ac11cc7ec6075e3d",
+  "fiches-top14-2005-06.json": "17f98a89d417f058",
   "fiches-top14-2006-07.json": "a252c577f3f73538",
-  "fiches-top14-2008-09.json": "5f676592b07d27d6",
-  "fiches-top14-2009-10.json": "2cb68f8e5549401c",
-  "fiches-top14-2010-11.json": "d42623ec4453f9b5",
-  "fiches-top14-2011-12.json": "47c28c266b6d0a2d",
-  "fiches-top14-2014-15.json": "dcaa3b56524a62a4",
-  "fiches-top14-2015-16.json": "4df22be94d714acc",
+  "fiches-top14-2008-09.json": "d12b64c5c3926b88",
+  "fiches-top14-2009-10.json": "080bd94afad06fb2",
+  "fiches-top14-2010-11.json": "36e929baf47c9971",
+  "fiches-top14-2011-12.json": "7635fa9aee5b9817",
+  "fiches-top14-2014-15.json": "f660cdb952e34632",
+  "fiches-top14-2015-16.json": "1907e223dd573990",
   "fiches-top14-2016-17.json": "f0ebff274a81c599",
-  "fiches-top14-2017-18.json": "d2a336e472d6a381",
-  "fiches-top14-2018-19.json": "50976e0fb14fb208",
+  "fiches-top14-2017-18.json": "659597a519780a00",
+  "fiches-top14-2018-19.json": "17b0b5598e3bf2ec",
   "fiches-top14-2019-20.json": "ce34340dfff13b2d",
   "fiches-top14-2020-21.json": "c7e9fd66f8e4433f",
   "fiches-top14-2021-22.json": "9f96417ed0fc1622",
@@ -232,7 +238,7 @@
   "fiches-top14-2023-24.json": "da219a45d112ee30",
   "fiches-top14-2024-25.json": "b411d76b51c3a15c",
   "fiches-top14-2025-26.json": "a1020fcdf36b6c2f",
-  "fiches-top14-2026-27.json": "b5e564f0fe155933",
+  "fiches-top14-2026-27.json": "82ddb86eb4301248",
   "fiches-trc-1996.json": "f8f79c2d5086abc7",
   "fiches-trc-1997.json": "b7304f73f36960f2",
   "fiches-trc-1998.json": "60732e02154db0c0",
@@ -262,15 +268,15 @@
   "fiches-trc-2022.json": "274ae43c7b66c35c",
   "fiches-trc-2023.json": "bd8b637b2203b933",
   "fiches-trc-2024.json": "24d0dd775fe5ef6b",
-  "fiches-trc-2025.json": "b7a3c93b3dacdd8c",
-  "fiches-urc-2001-02.json": "650bd2647a43caf6",
-  "fiches-urc-2002-03.json": "6a67911f5d3bee29",
-  "fiches-urc-2003-04.json": "6665dd42154bfdff",
-  "fiches-urc-2004-05.json": "c35cd97c8c41f053",
-  "fiches-urc-2005-06.json": "6fcab4b8df96d0af",
-  "fiches-urc-2006-07.json": "0d1ca0631e8ed7a9",
-  "fiches-urc-2007-08.json": "f6b209db53c1d409",
-  "fiches-urc-2008-09.json": "c27307d33343cfba",
+  "fiches-trc-2025.json": "2e3f330f7ba43f2a",
+  "fiches-urc-2001-02.json": "fd971c06fec47db8",
+  "fiches-urc-2002-03.json": "c0e8432a942a47f4",
+  "fiches-urc-2003-04.json": "bd44fcd88c800cbb",
+  "fiches-urc-2004-05.json": "d17889bbb086d6d1",
+  "fiches-urc-2005-06.json": "0cc47905913591d5",
+  "fiches-urc-2006-07.json": "25b58356df1ed7ae",
+  "fiches-urc-2007-08.json": "0fc99dee9f174dbc",
+  "fiches-urc-2008-09.json": "12eac0d694f9256a",
   "fiches-urc-2009-10.json": "2f7df06825d93929",
   "fiches-urc-2010-11.json": "09a7cb24bbcc5640",
   "fiches-urc-2011-12.json": "4610fcfb978b5036",
@@ -289,8 +295,8 @@
   "fiches-urc-2024-25.json": "1e4fb6c5eb3beb8d",
   "fiches-urc-2025-26.json": "a43e8e369b97282b",
   "fiches-urc-2026-27.json": "47f48afb0cc436d8",
-  "records.json": "7c96db14739b93e5",
-  "classements.json": "8d2187b8e82e7829"
+  "records.json": "a658f889cc5a3475",
+  "classements.json": "ac0a2a7867a1b047"
  },
  "fiches": {
   "6n": [
@@ -909,49 +915,79 @@
   ],
   "prod2": [
    [
+    "2007-08",
+    "fiches-prod2-2007-08.json",
+    169
+   ],
+   [
+    "2008-09",
+    "fiches-prod2-2008-09.json",
+    243
+   ],
+   [
     "2009-10",
     "fiches-prod2-2009-10.json",
-    3
+    229
    ],
    [
     "2010-11",
     "fiches-prod2-2010-11.json",
-    3
+    230
    ],
    [
     "2011-12",
     "fiches-prod2-2011-12.json",
-    3
+    243
    ],
    [
     "2012-13",
     "fiches-prod2-2012-13.json",
-    3
+    243
    ],
    [
     "2013-14",
     "fiches-prod2-2013-14.json",
-    3
+    242
    ],
    [
     "2014-15",
     "fiches-prod2-2014-15.json",
-    1
+    240
    ],
    [
     "2015-16",
     "fiches-prod2-2015-16.json",
-    1
+    243
    ],
    [
     "2016-17",
     "fiches-prod2-2016-17.json",
-    3
+    240
    ],
    [
     "2017-18",
     "fiches-prod2-2017-18.json",
-    1
+    244
+   ],
+   [
+    "2018-19",
+    "fiches-prod2-2018-19.json",
+    241
+   ],
+   [
+    "2019-20",
+    "fiches-prod2-2019-20.json",
+    178
+   ],
+   [
+    "2020-21",
+    "fiches-prod2-2020-21.json",
+    244
+   ],
+   [
+    "2021-22",
+    "fiches-prod2-2021-22.json",
+    245
    ],
    [
     "2022-23",
@@ -1003,12 +1039,12 @@
    [
     "2010",
     "fiches-sr-2010.json",
-    90
+    93
    ],
    [
     "2011",
     "fiches-sr-2011.json",
-    119
+    124
    ],
    [
     "2012",
@@ -1023,7 +1059,7 @@
    [
     "2014",
     "fiches-sr-2014.json",
-    120
+    125
    ],
    [
     "2015",
@@ -1053,7 +1089,7 @@
    [
     "2020",
     "fiches-sr-2020.json",
-    46
+    87
    ],
    [
     "2021",
@@ -1063,27 +1099,27 @@
    [
     "2022",
     "fiches-sr-2022.json",
-    78
+    91
    ],
    [
     "2023",
     "fiches-sr-2023.json",
-    78
+    91
    ],
    [
     "2024",
     "fiches-sr-2024.json",
-    66
+    91
    ],
    [
     "2025",
     "fiches-sr-2025.json",
-    62
+    83
    ],
    [
     "2026",
     "fiches-sr-2026.json",
-    73
+    83
    ]
   ],
   "tests": [
@@ -1618,7 +1654,7 @@
    "nom": "Pro D2",
    "zone": "France",
    "type_saison": "saison",
-   "matchs": 3534
+   "matchs": 4691
   },
   {
    "code": "prem",
@@ -1674,7 +1710,7 @@
    "nom": "Super Rugby",
    "zone": "Hémisphère Sud",
    "type_saison": "annee",
-   "matchs": 2770
+   "matchs": 2825
   },
   {
    "code": "cdm",

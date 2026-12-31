@@ -1,17 +1,17 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 30/12/2026 09:23 UTC, durée 15 s
+- Date : 31/12/2026 13:28 UTC, durée 86 s
 - Version du collecteur : 1.2.1 du 28/12/2026
 - État : **OK**
-- Highlightly : 5 requêtes, quota restant 15 sur 100, arrêt : réserve atteinte (quota restant 15)
-- rugby-data : inchangé (26588 matchs dans le périmètre)
+- Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
+- rugby-data : relu (28376 matchs dans le périmètre)
 
 ## Matchs par compétition
 
 | Compétition | Matchs | dont Highlightly | dont rugby-data seul | Première date | Dernière date terminée | Historique Highlightly (saisons faites / disponibles) |
 |---|---|---|---|---|---|---|
 | Top 14 | 3982 | 1225 | 2757 | 2002-06-01 | 2026-12-27 | 7 / 7 |
-| Pro D2 | 3534 | 1610 | 1924 | 2007-10-27 | 2026-12-18 | 7 / 7 |
+| Pro D2 | 4691 | 1610 | 3081 | 2007-10-27 | 2026-12-18 | 7 / 7 |
 | Premiership | 4734 | 768 | 3966 | 1987-09-05 | 2026-12-28 | 7 / 7 |
 | URC (ex-Celtic League, Pro12, Pro14) | 3134 | 924 | 2210 | 2001-08-17 | 2026-12-27 | 7 / 7 |
 | Champions Cup | 2107 | 400 | 1707 | 1995-10-31 | 2026-12-13 | 7 / 7 |
@@ -19,7 +19,7 @@
 | Six Nations (ex-Home Nations, Five Nations) | 1327 | 90 | 1237 | 1871-03-27 | 2026-03-14 | 6 / 6 |
 | Rugby Championship (ex-Tri-Nations) | 254 | 60 | 194 | 1996-07-06 | 2025-10-04 | 6 / 6 |
 | Nations Championship | 42 | 42 | 0 | 2026-07-04 | 2026-11-29 | 1 / 1 |
-| Super Rugby | 2770 | 510 | 2260 | 1996-05-18 | 2026-06-20 | 6 / 6 |
+| Super Rugby | 2825 | 510 | 2315 | 1996-05-18 | 2026-06-20 | 6 / 6 |
 | Coupe du monde | 441 | 60 | 381 | 1987-05-22 | 2025-11-18 | 2 / 2 |
 | Tests internationaux | 2378 | 387 | 1991 | 1891-07-30 | 2026-11-29 | 8 / 14 |
 | Pacific Nations Cup | 38 | 38 | 0 | 2022-07-02 | 2026-09-19 | 5 / 5 |
@@ -31,7 +31,7 @@
 | Compétition | Saisons avec fiches | Fiches | Compositions ≥ 80 % | Marqueurs ≥ 80 % | Records | Approches (95 %) |
 |---|---|---|---|---|---|---|
 | Top 14 | 22 | 2930 | 2008-09 à 2026-27 | 2008-09 à 2026-27 | 10 | 3 |
-| Pro D2 | 14 | 940 | 2022-23 à 2026-27 | 2011-12 à 2026-27 | 10 | 4 |
+| Pro D2 | 20 | 4393 | 2008-09 à 2026-27 | 2008-09 à 2026-27 | 10 | 0 |
 | Premiership | 30 | 3849 | 1997-98 à 2026-27 | 2008-09 à 2026-27 | 10 | 2 |
 | URC (ex-Celtic League, Pro12, Pro14) | 26 | 3102 | 2001-02 à 2026-27 | 2002-03 à 2026-27 | 10 | 0 |
 | Champions Cup | 24 | 1322 | 2006-07 à 2026-27 | 2008-09 à 2026-27 | 10 | 1 |
@@ -39,7 +39,7 @@
 | Six Nations (ex-Home Nations, Five Nations) | 27 | 404 | 2000 à 2026 | 2000 à 2026 | 10 | 1 |
 | Rugby Championship (ex-Tri-Nations) | 30 | 247 | 1996 à 2025 | 2006 à 2025 | 10 | 0 |
 | Nations Championship | 1 | 39 | 2026 à 2026 | - | 4 | 42 |
-| Super Rugby | 21 | 1833 | 2009 à 2023 | 2009 à 2026 | 10 | 1 |
+| Super Rugby | 21 | 1969 | 2009 à 2026 | 2009 à 2026 | 10 | 5 |
 | Coupe du monde | 10 | 426 | 1987 à 2023 | 2011 à 2023 | 10 | 0 |
 | Tests internationaux | 24 | 1056 | 2004 à 2024 | 2012 à 2025 | 10 | 1 |
 | Pacific Nations Cup | 0 | 0 | - | - | 3 | 0 |
@@ -50,25 +50,26 @@ Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont 
 
 ## Contrôles
 
-- ecarts_de_score : 12
-- feuilles_a_lire_apres : 74
+- ecarts_de_score : 13
+- feuilles_a_lire_apres : 11
 - feuilles_a_lire_avant : 74
-- fiches_de_match : 17889
-- fiches_rattachees_a_un_doublon : 60
-- hl_dates_incompletes : 5
-- hl_matchs_par_date : 2
-- joueurs_completes_par_l_autre_source : 3602
+- feuilles_lues : 63
+- fiches_de_match : 21478
+- fiches_rattachees_a_un_doublon : 91
+- hl_classements_lus : 7
+- hl_matchs_par_date : 21
+- joueurs_completes_par_l_autre_source : 4044
 - joueurs_equipes_saisons_highlightly : 78
-- joueurs_equipes_saisons_rugby_data : 3202
-- marques_rattachees_a_un_nom_complet : 69277
-- matchs_score_incertain : 12
-- noms_abreges_rapproches : 17318
-- noms_appris : 133
+- joueurs_equipes_saisons_rugby_data : 3451
+- marques_rattachees_a_un_nom_complet : 70156
+- matchs_score_incertain : 13
+- noms_abreges_rapproches : 17532
+- noms_appris : 134
 - rd_a_venir_non_ajoute : 320
-- rd_doublon_probable_non_ajoute : 61
-- rd_rattache_a_hl : 5728
-- rd_seul : 20459
-- rd_trou_highlightly_comble : 202
+- rd_doublon_probable_non_ajoute : 92
+- rd_rattache_a_hl : 6272
+- rd_seul : 21671
+- rd_trou_highlightly_comble : 203
 - score_complete_par_rugby_data : 13
 - scores_corriges_par_source_officielle : 8
 - saison Highlightly différente de la convention de date : Coupe du monde : 12 sur 60; Japan League One (ex-Top League) : 340 sur 378
@@ -78,7 +79,7 @@ Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont 
 Fichier `etat/corrections-scores.json`. Le score officiel n'est appliqué que s'il est celui de l'une des deux sources.
 
 
-## Écarts de score entre les sources (12)
+## Écarts de score entre les sources (13)
 
 Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.
 
@@ -94,25 +95,27 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 - Champions Cup 2026-12-13 Racing 92 - Gloucester Rugby : Highlightly 52-22, rugby-data 52-24
 - Japan League One (ex-Top League) 2026-12-27 Mie Heat - Yokohama Canon Eagles : Highlightly 33-28, rugby-data 31-28
 - Premiership 2026-01-24 Harlequins - Leicester Tigers : Highlightly 7-36, rugby-data 7-34
+- Super Rugby 2026-03-07 Brumbies - Reds : Highlightly 31-27, rugby-data 31-34
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 0 ; vides : 0 ; restant à lire : 74 (sur 74)
-- feuilles gardées au total : 403
+- lues ce passage : 63 ; vides : 0 ; restant à lire : 11 (sur 74)
+- feuilles gardées au total : 466
 
-## Matchs rugby-data écartés comme doublons probables (61)
+## Matchs rugby-data écartés comme doublons probables (92)
 
-Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. Matchs joués absents de Highlightly, ajoutés depuis rugby-data : 202.
+Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. Matchs joués absents de Highlightly, ajoutés depuis rugby-data : 203.
 
 - Challenge Cup 2024-25 : 1
 - Challenge Cup 2025-26 : 3
 - Challenge Cup 2026-27 : 2
 - Premiership 2025-26 : 15
 - Premiership 2026-27 : 8
+- Pro D2 2020-21 : 32
 - Tests internationaux 2021 : 2
 - Tests internationaux 2022 : 2
 - Tests internationaux 2023 : 1
-- Tests internationaux 2024 : 3
+- Tests internationaux 2024 : 2
 - Tests internationaux 2025 : 3
 - Rugby Championship (ex-Tri-Nations) 2020 : 1
 - Rugby Championship (ex-Tri-Nations) 2025 : 4
@@ -150,49 +153,50 @@ Exemples :
 
 Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui correspond à une équipe actuelle s'ajoute dans `etat/alias-equipes.json`.
 
+- Tarbes (Pro D2) : 267 matchs
+- Albi (Pro D2) : 245 matchs
+- Auch (Pro D2) : 180 matchs
 - Yorkshire Carnegie (Premiership) : 175 matchs
 - Bourgoin (Top 14) : 164 matchs
+- Bourgoin (Pro D2) : 150 matchs
 - Orrell (Premiership) : 145 matchs
-- Tarbes (Pro D2) : 123 matchs
 - British & Irish Lions (Tests internationaux) : 119 matchs
-- Albi (Pro D2) : 108 matchs
+- Cats (Super Rugby) : 101 matchs
 - West Hartlepool (Premiership) : 96 matchs
-- Auch (Pro D2) : 90 matchs
 - Jaguares (Super Rugby) : 82 matchs
 - Sunwolves (Super Rugby) : 78 matchs
 - Albi (Top 14) : 78 matchs
-- Bourgoin (Pro D2) : 73 matchs
 - Borders (URC (ex-Celtic League, Pro12, Pro14)) : 69 matchs
-- Northern Bulls (Super Rugby) : 69 matchs
-- Auckland Blues (Super Rugby) : 68 matchs
-- Queensland Reds (Super Rugby) : 67 matchs
-- ACT Brumbies (Super Rugby) : 67 matchs
-- Wellington Hurricanes (Super Rugby) : 67 matchs
-- Otago Highlanders (Super Rugby) : 66 matchs
-- Waikato Chiefs (Super Rugby) : 66 matchs
 - Bedford Blues (Premiership) : 61 matchs
 - Rovigo (Challenge Cup) : 60 matchs
 - Bucuresti (Challenge Cup) : 57 matchs
 - Nottingham (Premiership) : 57 matchs
 - Kings (URC (ex-Celtic League, Pro12, Pro14)) : 55 matchs
-- Coastal Sharks (Super Rugby) : 55 matchs
-- Golden Cats (Super Rugby) : 55 matchs
 - London Wasps (Champions Cup) : 51 matchs
 - Llanelli (Champions Cup) : 48 matchs
 - Richmond (Premiership) : 48 matchs
 - Bourgoin (Challenge Cup) : 46 matchs
 - Rosslyn Park (Premiership) : 46 matchs
-- Cats (Super Rugby) : 46 matchs
 - Southern Kings (Super Rugby) : 46 matchs
 - Bourgoin (Champions Cup) : 45 matchs
 - Moseley (Premiership) : 45 matchs
 - Aironi (URC (ex-Celtic League, Pro12, Pro14)) : 44 matchs
 - Rotherham Titans (Premiership) : 44 matchs
 - London Welsh (Premiership) : 44 matchs
-- NSW Waratahs (Super Rugby) : 44 matchs
+- Llanelli Scarlets (URC (ex-Celtic League, Pro12, Pro14)) : 42 matchs
+- Newport Gwent Dragons (URC (ex-Celtic League, Pro12, Pro14)) : 42 matchs
+- Parma (Challenge Cup) : 41 matchs
+- Calvisano (Champions Cup) : 40 matchs
+- London Scottish (Premiership) : 38 matchs
+- Calvisano (Challenge Cup) : 37 matchs
+- Petrarca (Challenge Cup) : 35 matchs
+- Viadana (Challenge Cup) : 34 matchs
+- Swansea (Champions Cup) : 34 matchs
+- Ebbw Vale (Challenge Cup) : 32 matchs
 
 ## Déroulement
 
 ```
-   3.4s  rugby-data inchangé (17d96ef) : copie locale
+  20.4s  rugby-data : clonage partiel du dossier json
+  70.1s  rugby-data relu : affiches_a_determiner=50, essais_certains=17604, feuilles_rugby_data=42606, fiches_rugby_data=21442, fichiers_hors_perimetre=343, matchs=28376, matchs_incomplets=24
 ```
