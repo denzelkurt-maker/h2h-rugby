@@ -1,37 +1,38 @@
 {
  "version_collecteur": "1.2.1 du 28/12/2026",
- "collecte": "2026-12-31T13:28Z",
+ "collecte": "2027-01-01T13:57Z",
  "format_chiffrement": "h2h-tml-1",
  "fichiers": {
   "matchs-urc.json": "6037da92d80424c5",
-  "matchs-tests.json": "46d260c706a55b32",
+  "matchs-tests.json": "6a461b752431f4e9",
   "matchs-chal.json": "bf378590c64e5a2d",
   "matchs-ccup.json": "ad91de3ac830b309",
-  "matchs-6n.json": "666b3db6789cc230",
-  "matchs-jpn.json": "26c9397de9ae2cd2",
-  "matchs-prem.json": "aaf412ed2beeb10b",
+  "matchs-6n.json": "3089ffb52dd41134",
+  "matchs-jpn.json": "f40cd64f4502e27b",
+  "matchs-prem.json": "03a13ebdf1395e37",
   "matchs-prod2.json": "dfc3ad8a66999305",
   "matchs-trc.json": "daaf0e7331fd5e07",
   "matchs-cdm.json": "b12753a5bec67aee",
-  "matchs-sr.json": "714b555d52ec5699",
+  "matchs-sr.json": "ea993a0b9b1cad38",
   "matchs-top14.json": "ef93165b753bf7a7",
   "matchs-nc.json": "cfaee07b1372126c",
   "matchs-pnc.json": "8ac2a620fe5a27b7",
-  "equipes.json": "127abb835681758a",
-  "joueurs-jpn.json": "da37ef47c22ef45f",
-  "joueurs-urc.json": "bb484ac262055403",
-  "joueurs-tests.json": "556b35882db143ad",
-  "joueurs-prem.json": "df9abc9aa67725ac",
+  "matchs-sra.json": "52d8afd770a358ff",
+  "equipes.json": "a998ee5a87ac1411",
+  "joueurs-tests.json": "cfb9a3a88ed110bb",
+  "joueurs-prem.json": "c8644f07301e09e2",
   "joueurs-prod2.json": "a4a14ce3f35fc809",
-  "joueurs-top14.json": "c4e28915ff5fb6e8",
+  "joueurs-jpn.json": "fd5096ce117b16d4",
+  "joueurs-sr.json": "500a670a13de5b23",
   "joueurs-chal.json": "7f91a077e1297852",
-  "joueurs-cdm.json": "5a03514993016733",
-  "joueurs-nc.json": "e50424db36e7578b",
-  "joueurs-sr.json": "219d599506eef6d8",
-  "joueurs-trc.json": "b1011e0ab2194bd4",
-  "joueurs-6n.json": "4f1a292671361217",
+  "joueurs-6n.json": "e2ba09bf25f4ee1b",
   "joueurs-ccup.json": "0d3d303ceba6cc87",
-  "joueurs-index.json": "0948f979dd5bfe35",
+  "joueurs-urc.json": "bb484ac262055403",
+  "joueurs-cdm.json": "5a03514993016733",
+  "joueurs-top14.json": "c4e28915ff5fb6e8",
+  "joueurs-trc.json": "cb113ffbc57be8aa",
+  "joueurs-nc.json": "e50424db36e7578b",
+  "joueurs-index.json": "f8c72f7b2ad0534d",
   "fiches-6n-2000.json": "1bfa6b2fba5d0e6e",
   "fiches-6n-2001.json": "17ec84d808079562",
   "fiches-6n-2002.json": "b4b7944189719385",
@@ -58,7 +59,7 @@
   "fiches-6n-2023.json": "4181123c39381b2a",
   "fiches-6n-2024.json": "163f04da25cf276a",
   "fiches-6n-2025.json": "43dca5701d306b41",
-  "fiches-6n-2026.json": "f68e2dd6f3a5cb83",
+  "fiches-6n-2026.json": "fe5bf7100da8ffea",
   "fiches-ccup-2003-04.json": "ad33ab988c55982f",
   "fiches-ccup-2004-05.json": "5eb86cb20b7838b8",
   "fiches-ccup-2005-06.json": "1089e95c62945fe1",
@@ -115,10 +116,10 @@
   "fiches-chal-2024-25.json": "42ba89d4ce621401",
   "fiches-chal-2025-26.json": "e0fd4838c7c4b8f9",
   "fiches-chal-2026-27.json": "9629d851167f8b82",
-  "fiches-jpn-2021-22.json": "8adee1b43e5f3b1f",
-  "fiches-jpn-2022-23.json": "fea3819b292e6d02",
-  "fiches-jpn-2023-24.json": "4f233b9e3a3b79b3",
-  "fiches-jpn-2024-25.json": "337f59fca7bfc642",
+  "fiches-jpn-2021-22.json": "ad264545b936fafd",
+  "fiches-jpn-2022-23.json": "6d1e5bb354ddcd5a",
+  "fiches-jpn-2023-24.json": "a1750540ca971ea7",
+  "fiches-jpn-2024-25.json": "a8312e3b2f0902a0",
   "fiches-jpn-2025-26.json": "76cec38dbf0f788e",
   "fiches-jpn-2026-27.json": "dce6d25d10094a60",
   "fiches-nc-2026.json": "09880b02f53102cc",
@@ -151,7 +152,7 @@
   "fiches-prem-2023-24.json": "d23588452fdbc76a",
   "fiches-prem-2024-25.json": "486d043c74434d13",
   "fiches-prem-2025-26.json": "b731acb490c2c612",
-  "fiches-prem-2026-27.json": "b89d28185ffc7726",
+  "fiches-prem-2026-27.json": "c2c14351568e41ba",
   "fiches-prod2-2007-08.json": "591144f1f9be0914",
   "fiches-prod2-2008-09.json": "cb19308c4de28b15",
   "fiches-prod2-2009-10.json": "807bdf78e1d77159",
@@ -192,7 +193,7 @@
   "fiches-sr-2023.json": "f555611a2b952abb",
   "fiches-sr-2024.json": "3d0d47405eecb294",
   "fiches-sr-2025.json": "779f28c332f44820",
-  "fiches-sr-2026.json": "4bd88ac5c8d83a7f",
+  "fiches-sr-2026.json": "ce8a400dfd21d9a7",
   "fiches-tests-2003.json": "90cd52a858127820",
   "fiches-tests-2004.json": "a0f899a65fb12b68",
   "fiches-tests-2005.json": "7d0be856ee005375",
@@ -216,7 +217,7 @@
   "fiches-tests-2023.json": "43d43b58446d3e30",
   "fiches-tests-2024.json": "3f52bd5bdc660fca",
   "fiches-tests-2025.json": "3df058ae5e1c99ba",
-  "fiches-tests-2026.json": "ff7e945c44d3e5b0",
+  "fiches-tests-2026.json": "52cc1b08b0ca5fb9",
   "fiches-top14-2001-02.json": "d2f202b362b82c85",
   "fiches-top14-2003-04.json": "ed57f13d5f593911",
   "fiches-top14-2004-05.json": "f6e9a6bd782b9ff5",
@@ -268,7 +269,7 @@
   "fiches-trc-2022.json": "274ae43c7b66c35c",
   "fiches-trc-2023.json": "bd8b637b2203b933",
   "fiches-trc-2024.json": "24d0dd775fe5ef6b",
-  "fiches-trc-2025.json": "2e3f330f7ba43f2a",
+  "fiches-trc-2025.json": "86518effbfdd2a83",
   "fiches-urc-2001-02.json": "fd971c06fec47db8",
   "fiches-urc-2002-03.json": "c0e8432a942a47f4",
   "fiches-urc-2003-04.json": "bd44fcd88c800cbb",
@@ -295,8 +296,8 @@
   "fiches-urc-2024-25.json": "1e4fb6c5eb3beb8d",
   "fiches-urc-2025-26.json": "a43e8e369b97282b",
   "fiches-urc-2026-27.json": "47f48afb0cc436d8",
-  "records.json": "a658f889cc5a3475",
-  "classements.json": "ac0a2a7867a1b047"
+  "records.json": "10c16e3baeafa764",
+  "classements.json": "2a47c740c84e710e"
  },
  "fiches": {
   "6n": [
@@ -726,22 +727,22 @@
    [
     "2021-22",
     "fiches-jpn-2021-22.json",
-    90
+    4
    ],
    [
     "2022-23",
     "fiches-jpn-2022-23.json",
-    112
+    90
    ],
    [
     "2023-24",
     "fiches-jpn-2023-24.json",
-    3
+    108
    ],
    [
     "2024-25",
     "fiches-jpn-2024-25.json",
-    109
+    110
    ],
    [
     "2025-26",
@@ -1738,14 +1739,14 @@
    "nom": "Japan League One (ex-Top League)",
    "zone": "Japon",
    "type_saison": "saison",
-   "matchs": 592
+   "matchs": 682
   },
   {
    "code": "sra",
    "nom": "Super Rugby Américas (ex-Súper Liga Americana)",
    "zone": "Amériques",
    "type_saison": "annee",
-   "matchs": 0
+   "matchs": 260
   }
  ],
  "sources": [

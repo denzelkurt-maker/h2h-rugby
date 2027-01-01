@@ -1,10 +1,10 @@
 # Rapport de collecte H2H Rugby
 
-- Date : 31/12/2026 13:28 UTC, durée 86 s
+- Date : 01/01/2027 13:57 UTC, durée 88 s
 - Version du collecteur : 1.2.1 du 28/12/2026
 - État : **OK**
-- Highlightly : 80 requêtes, quota restant 20 sur 100, arrêt : plafond de 80 requêtes par passage atteint
-- rugby-data : relu (28376 matchs dans le périmètre)
+- Highlightly : 48 requêtes, quota restant 52 sur 100
+- rugby-data : relu (28360 matchs dans le périmètre)
 
 ## Matchs par compétition
 
@@ -23,8 +23,8 @@
 | Coupe du monde | 441 | 60 | 381 | 1987-05-22 | 2025-11-18 | 2 / 2 |
 | Tests internationaux | 2378 | 387 | 1991 | 1891-07-30 | 2026-11-29 | 8 / 14 |
 | Pacific Nations Cup | 38 | 38 | 0 | 2022-07-02 | 2026-09-19 | 5 / 5 |
-| Japan League One (ex-Top League) | 592 | 378 | 214 | 2022-01-08 | 2026-12-27 | 3 / 6 |
-| Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | 0 | - | - | 0 / 6 |
+| Japan League One (ex-Top League) | 682 | 663 | 19 | 2021-02-20 | 2026-12-27 | 6 / 6 |
+| Super Rugby Américas (ex-Súper Liga Americana) | 260 | 260 | 0 | 2021-03-16 | 2026-06-19 | 6 / 6 |
 
 ## Fiches de match, joueurs et records
 
@@ -39,47 +39,48 @@
 | Six Nations (ex-Home Nations, Five Nations) | 27 | 404 | 2000 à 2026 | 2000 à 2026 | 10 | 1 |
 | Rugby Championship (ex-Tri-Nations) | 30 | 247 | 1996 à 2025 | 2006 à 2025 | 10 | 0 |
 | Nations Championship | 1 | 39 | 2026 à 2026 | - | 4 | 42 |
-| Super Rugby | 21 | 1969 | 2009 à 2026 | 2009 à 2026 | 10 | 5 |
+| Super Rugby | 21 | 1969 | 2009 à 2026 | 2009 à 2026 | 10 | 3 |
 | Coupe du monde | 10 | 426 | 1987 à 2023 | 2011 à 2023 | 10 | 0 |
 | Tests internationaux | 24 | 1056 | 2004 à 2024 | 2012 à 2025 | 10 | 1 |
 | Pacific Nations Cup | 0 | 0 | - | - | 3 | 0 |
-| Japan League One (ex-Top League) | 6 | 572 | 2021-22 à 2026-27 | 2021-22 à 2026-27 | 10 | 12 |
-| Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | - | - | 0 | 0 |
+| Japan League One (ex-Top League) | 6 | 570 | 2022-23 à 2026-27 | 2022-23 à 2026-27 | 10 | 12 |
+| Super Rugby Américas (ex-Súper Liga Americana) | 0 | 0 | - | - | 3 | 0 |
 
 Aucun nom de joueur n'est écrit ici (le dépôt est public) : les records sont dans `donnees/records.json`, chiffré.
 
 ## Contrôles
 
-- ecarts_de_score : 13
-- feuilles_a_lire_apres : 11
-- feuilles_a_lire_avant : 74
-- feuilles_lues : 63
-- fiches_de_match : 21478
-- fiches_rattachees_a_un_doublon : 91
-- hl_classements_lus : 7
-- hl_matchs_par_date : 21
-- joueurs_completes_par_l_autre_source : 4044
-- joueurs_equipes_saisons_highlightly : 78
-- joueurs_equipes_saisons_rugby_data : 3451
-- marques_rattachees_a_un_nom_complet : 70156
-- matchs_score_incertain : 13
-- noms_abreges_rapproches : 17532
-- noms_appris : 134
+- ecarts_de_score : 12
+- feuilles_a_lire_apres : 0
+- feuilles_a_lire_avant : 11
+- feuilles_lues : 11
+- fiches_de_match : 21476
+- fiches_rattachees_a_un_doublon : 92
+- hl_classements_lus : 11
+- hl_matchs_par_date : 31
+- hl_saisons_rattrapees : 9
+- joueurs_completes_par_l_autre_source : 3728
+- joueurs_equipes_saisons_highlightly : 80
+- joueurs_equipes_saisons_rugby_data : 3449
+- marques_rattachees_a_un_nom_complet : 70170
+- matchs_score_incertain : 12
+- noms_abreges_rapproches : 17537
+- noms_appris : 136
 - rd_a_venir_non_ajoute : 320
-- rd_doublon_probable_non_ajoute : 92
-- rd_rattache_a_hl : 6272
-- rd_seul : 21671
-- rd_trou_highlightly_comble : 203
+- rd_doublon_probable_non_ajoute : 93
+- rd_rattache_a_hl : 6451
+- rd_seul : 21476
+- rd_trou_highlightly_comble : 213
 - score_complete_par_rugby_data : 13
 - scores_corriges_par_source_officielle : 8
-- saison Highlightly différente de la convention de date : Coupe du monde : 12 sur 60; Japan League One (ex-Top League) : 340 sur 378
+- saison Highlightly différente de la convention de date : Coupe du monde : 12 sur 60; Japan League One (ex-Top League) : 625 sur 663
 
 ## Scores départagés par une source officielle vérifiée (8)
 
 Fichier `etat/corrections-scores.json`. Le score officiel n'est appliqué que s'il est celui de l'une des deux sources.
 
 
-## Écarts de score entre les sources (13)
+## Écarts de score entre les sources (12)
 
 Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien n'est tranché.
 
@@ -95,20 +96,20 @@ Ces matchs sont marqués « score incertain » et exclus des statistiques ; rien
 - Champions Cup 2026-12-13 Racing 92 - Gloucester Rugby : Highlightly 52-22, rugby-data 52-24
 - Japan League One (ex-Top League) 2026-12-27 Mie Heat - Yokohama Canon Eagles : Highlightly 33-28, rugby-data 31-28
 - Premiership 2026-01-24 Harlequins - Leicester Tigers : Highlightly 7-36, rugby-data 7-34
-- Super Rugby 2026-03-07 Brumbies - Reds : Highlightly 31-27, rugby-data 31-34
 
 ## Feuilles de match (saison en cours)
 
-- lues ce passage : 63 ; vides : 0 ; restant à lire : 11 (sur 74)
-- feuilles gardées au total : 466
+- lues ce passage : 11 ; vides : 0 ; restant à lire : 0 (sur 11)
+- feuilles gardées au total : 477
 
-## Matchs rugby-data écartés comme doublons probables (92)
+## Matchs rugby-data écartés comme doublons probables (93)
 
-Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. Matchs joués absents de Highlightly, ajoutés depuis rugby-data : 203.
+Saison lue chez Highlightly, même jour et même score sous d'autres noms d'équipe : non ajoutés. Matchs joués absents de Highlightly, ajoutés depuis rugby-data : 213.
 
 - Challenge Cup 2024-25 : 1
 - Challenge Cup 2025-26 : 3
 - Challenge Cup 2026-27 : 2
+- Japan League One (ex-Top League) 2023-24 : 1
 - Premiership 2025-26 : 15
 - Premiership 2026-27 : 8
 - Pro D2 2020-21 : 32
@@ -197,6 +198,15 @@ Normal pour les équipes disparues ou absentes de Highlightly. Un nom qui corres
 ## Déroulement
 
 ```
-  20.4s  rugby-data : clonage partiel du dossier json
-  70.1s  rugby-data relu : affiches_a_determiner=50, essais_certains=17604, feuilles_rugby_data=42606, fiches_rugby_data=21442, fichiers_hors_perimetre=343, matchs=28376, matchs_incomplets=24
+  17.3s  Rattrapage jpn 2023 : 106 matchs (saison close)
+  18.1s  Rattrapage jpn 2022 : 104 matchs (saison close)
+  19.1s  Rattrapage jpn 2021 : 75 matchs (saison close)
+  20.8s  Rattrapage sra 2026 : 59 matchs (saison close)
+  21.6s  Rattrapage sra 2025 : 45 matchs (saison close)
+  22.5s  Rattrapage sra 2024 : 45 matchs (saison close)
+  23.7s  Rattrapage sra 2023 : 45 matchs (saison close)
+  24.0s  Rattrapage sra 2022 : 33 matchs (saison close)
+  24.4s  Rattrapage sra 2021 : 33 matchs (saison close)
+  24.5s  rugby-data : clonage partiel du dossier json
+  73.3s  rugby-data relu : affiches_a_determiner=50, essais_certains=17650, feuilles_rugby_data=42442, fiches_rugby_data=21427, fichiers_hors_perimetre=343, matchs=28360, matchs_incomplets=24
 ```
